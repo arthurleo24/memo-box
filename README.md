@@ -1,63 +1,64 @@
 <div align="center">
 
+[**English**](README.md) | [简体中文](README.zh-CN.md)
+
 <img src="docs/icon.png" width="110" alt="MemoBox icon" />
 
-# MemoBox · 摸鱼小游戏盒
+# MemoBox
 
-**藏在办公桌角落的极简半透明小游戏合集**
+**A tiny translucent mini-game box tucked into the corner of your desktop**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f97316?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#-下载)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#-download)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/arthurleo24/memo-box/main/latest.json&query=$.version&label=Version&color=f97316&style=flat-square)](https://github.com/arthurleo24/memo-box/releases/latest)
-[![10 Games](https://img.shields.io/badge/Games-10%20款-10b981?style=flat-square)](#-10-款小游戏)
+[![10 Games](https://img.shields.io/badge/Games-10-10b981?style=flat-square)](#-10-mini-games)
 [![Built with Tauri](https://img.shields.io/badge/Built%20with-Tauri%202-24c8db?style=flat-square)](https://tauri.app)
 
 <img src="docs/banner.png" alt="MemoBox banner" width="860" />
 
 </div>
 
-## ✨ 这是什么
+## What is this
 
-一个放在桌面角落、看起来像**办公小工具**的摸鱼游戏合集：窗口只有 **308 × 396**，透明磨砂小卡片，跟随系统深/浅色主题，图标是一枚普通的计算器，默认无声音，不联网也能玩。
+A **minimal, semi-transparent mini-game collection** that looks like an ordinary office utility: a **308 x 396** frosted-glass card that follows your system light/dark theme, wears a plain calculator icon, makes no sound, and works completely offline.
 
-> 上班累了玩两分钟，老板走过来按一下 **Alt+T**，整窗瞬间消失；再按一下原样回来。
-> 窗口失焦或隐藏时游戏会自动暂停，不用怕回来已经 Game Over。
+> Play for two minutes between tasks. When someone walks up, press **Alt+T** and the whole window vanishes; press again to bring it back. Games auto-pause when the window loses focus or is hidden, so you never come back to a Game Over.
 
 ---
 
-## 📦 下载
+## Download
 
-到 **[Releases](https://github.com/arthurleo24/memo-box/releases/latest)** 下载：
+Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/releases/latest)**:
 
-| 文件 | 说明 |
+| File | Description |
 |---|---|
-| **MemoBox_0.8.1_x64-setup.exe** | 安装版（推荐），当前用户安装，无需管理员权限 |
-| **memo-box.exe** | 绿色单文件，已有 WebView2 可直接双击运行 |
+| **MemoBox_0.8.1_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
+| **memo-box.exe** | Portable single executable (if WebView2 is already installed) |
 
-**系统要求**：Windows 10 / 11 64 位。Win11 自带 WebView2，Win10 大多数已预装；若缺失，安装包会自动引导安装。
+**Requirements:** Windows 10 / 11 (64-bit). Windows 11 ships with WebView2; most Windows 10 machines already have it, and the installer will guide you if it is missing.
 
 ---
 
-## 🎮 10 款小游戏
+## 10 Mini-Games
 
-切换栏一排线性图标，悬停显示游戏名，全部纯规则、无内购、无体力。
+A row of monochrome line icons - hover to see the name. Pure rules, no IAP, no energy bars.
 
-| | 游戏 | 玩法 |
+| | Game | How to play |
 |---|---|---|
-| 🐍 | **贪吃蛇** | 方向键 / WASD 转向，吃红豆变长，每吃一颗提速 |
-| 🔢 | **2048** | 方向键 / WASD 合并数字，拼出 2048 继续冲高分 |
-| 💣 | **扫雷** | 9×9，左键挖开（首点安全），右键插旗 |
-| 🧱 | **打砖块** | 鼠标控制挡板，点击发射；每关砖更多、球更快、挡板更短 |
-| 🧩 | **俄罗斯方块** | ←→ 移动，↑ 旋转，↓ 加速，空格直落；消行提速 |
-| 🃏 | **记忆翻牌** | 4×3 卡片，翻牌配对，计步数 |
-| ✈ | **打飞机** | 自动开火，←→ / AD 移动，三条命 |
-| ⚫ | **五子棋（人机）** | 9×9，你执黑先手，电脑会堵会攻，连五获胜 |
-| 🐤 | **Flappy 小鸟** | 空格 / 点击起飞，穿过水管得分 |
-| 🔢 | **数独 4×4** | 点格子后按 1-4 填数，冲突提示 |
+| 🐍 | **Snake** | Arrow keys / WASD to turn; eat, grow, speed up each bite |
+| 🔢 | **2048** | Arrow keys / WASD to merge tiles; keep going past 2048 |
+| 💣 | **Minesweeper** | 9x9, left-click to dig (first click safe), right-click to flag |
+| 🧱 | **Breakout** | Move the paddle with your mouse, click to launch; each level adds bricks, speed, and a shorter paddle |
+| 🧩 | **Tetris** | Left/Right move, Up rotate, Down soft drop, Space hard drop; lines speed you up |
+| 🃏 | **Memory Match** | 4x3 cards, flip pairs, count your moves |
+| ✈ | **Sky Shooter** | Auto-fire, Left/Right or A/D to move, three lives |
+| ⚫ | **Gomoku (vs AI)** | 9x9, you play black first, the AI blocks and attacks, five in a row wins |
+| 🐤 | **Flappy Bird** | Space / click to flap through the pipes |
+| 🔢 | **Sudoku 4x4** | Click a cell and press 1-4; conflicts are flagged |
 
 ---
 
-## 🪟 界面预览
+## Preview
 
 <div align="center">
 <img src="docs/preview.png" alt="MemoBox preview" width="480" />
@@ -65,65 +66,59 @@
 
 ---
 
-## 🐟 摸鱼要点
+## Stealth essentials
 
-| 操作 | 作用 |
+| Action | Effect |
 |---|---|
-| **Alt+T** | 全局快捷键：整窗隐藏 / 再按出现（隐藏前自动暂停） |
-| **Esc** | 隐藏窗口 |
-| **空格** | 暂停 / 继续（Flappy 里空格是起飞） |
-| **R** | 当前游戏重开 |
-| **托盘图标** | 左键显示/隐藏；右键菜单「显示/隐藏」「退出」兜底 |
-| 窗口失焦 | 自动暂停正在进行的游戏 |
-| 切换主题 | 自动跟随 Windows 深色/浅色，棋盘配色同步切换 |
+| **Alt+T** | Global shortcut: hide the entire window / press again to restore (auto-pauses before hiding) |
+| **Esc** | Hide window |
+| **Space** | Pause / resume (in Flappy, Space flaps) |
+| **R** | Restart the current game |
+| **Tray icon** | Left-click toggles visibility; right-click menu has Show/Hide and Quit as a fallback |
+| Window loses focus | Running game pauses automatically |
+| Theme change | Follows Windows light/dark automatically; board palettes switch too |
 
-- 窗口固定小尺寸、半透明磨砂，能透出后面的窗口；
-- 无声音、无账号、无弹窗广告、最高分仅存本地；
-- 图标是普通计算器，任务栏名称 `memo-box`，不显眼。
+- Fixed small size, frosted glass lets the window behind show through;
+- Silent by default, no account, no pop-up ads, high scores stay local;
+- Calculator icon and `memo-box` taskbar name keep it inconspicuous.
 
 ---
 
-## 🔄 自动更新（GitHub Releases）
+## Auto Update (GitHub Releases)
 
-客户端启动时自动检查 `latest.json`：
+On launch, MemoBox checks `latest.json`:
 
-1. 发现 GitHub Releases 上有更新版本 → 顶部出现「发现新版本」小条；
-2. 点「立即更新」→ 自动下载安装包 → 用内置公钥验签 → 安装并重启；
-3. 没有新版本或网络不通时**静默跳过**，不打扰；
-4. 公司内网若访问不了 GitHub，就不更新、游戏照常玩，回家联网再打开即可更新。
+1. If a newer GitHub Release exists, a small "new version" bar appears at the top;
+2. Click **Update now** -> downloads the signed installer -> verifies the signature with the built-in public key -> installs and relaunches;
+3. If there is no update or the network is unreachable, it **skips silently**;
+4. Office intranets that block GitHub simply will not update there; the app keeps working, and it will pick up the update next time you are on a network with GitHub access.
 
 <details>
-<summary><b>怎么发布新版本（维护者看）</b></summary>
+<summary><b>Publishing a new version (maintainers)</b></summary>
 
-1. 同步修改版本号：`package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json`、`index.html` 里的 `APP_VERSION`；
-2. 带更新签名私钥构建：
-   ```powershell
-   $env:TAURI_SIGNING_PRIVATE_KEY = Get-Content "$HOME\.tauri\moyu-box.key" -Raw
-   $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ""
-   $env:CI = "true"
-   npx tauri build --bundles nsis
-   ```
-3. 生成更新清单：`python publish_update.py --github arthurleo24/memo-box "更新说明"`；
-4. 运行 `.\release.ps1 -Repo "arthurleo24/memo-box" -Notes "更新说明"`（需要 GitHub CLI 登录），或手动创建 Release 并上传安装包、`.sig`、`latest.json`、绿色 exe；
-5. 老用户下次打开就会自动收到更新。
+1. Bump the version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, and `APP_VERSION` in `index.html`;
+2. Build with the update signing key (exact commands are in [README.zh-CN.md](README.zh-CN.md)), producing the installer and `.sig`;
+3. Run `python publish_update.py --github arthurleo24/memo-box "release notes"` to generate `latest.json`;
+4. Run `release.ps1` or manually create a GitHub Release uploading the installer, `.sig`, `latest.json`, and portable exe;
+5. Existing installs will offer the update on their next launch.
 
-> 更新私钥只保存在发布者本机 `~/.tauri/moyu-box.key`，**绝不提交到仓库**；公钥已内置于客户端用于验签。
+> The private signing key lives only at `~/.tauri/moyu-box.key` on the maintainer machine and is **never committed**. The public key is embedded in the client for signature verification.
 
 </details>
 
 ---
 
-## 🛠 本地开发与构建
+## Build from source
 
 ```bash
 npm install
 npx tauri build --bundles nsis
 ```
 
-前端就是根目录的 `index.html`（同步一份到 `dist/index.html`），Tauri 壳在 `src-tauri/`，更新签名公钥与 GitHub 更新地址在 `src-tauri/tauri.conf.json`。
+The frontend is `index.html` at the repo root (mirrored to `dist/index.html` for Tauri), the shell lives in `src-tauri/`, and the update public key / endpoint are in `src-tauri/tauri.conf.json`.
 
-## 📄 许可证
+## License
 
-[MIT](LICENSE) © 2026 MemoBox Contributors
+[MIT](LICENSE) Copyright (c) 2026 MemoBox Contributors
 
-欢迎 Issue、PR、Fork 换皮、加新游戏 —— 觉得好玩的话点个 Star ⭐ 就是最大支持。
+Issues, PRs, forks, skins, and new mini-games are welcome - if you like it, a star goes a long way.
