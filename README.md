@@ -32,7 +32,7 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_0.8.2_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
+| **MemoBox_0.9.0_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
 | **memo-box.exe** | Portable single executable (if WebView2 is already installed) |
 
 **Requirements:** Windows 10 / 11 (64-bit). Windows 11 ships with WebView2; most Windows 10 machines already have it, and the installer will guide you if it is missing.
@@ -77,7 +77,7 @@ A row of monochrome line icons - hover to see the name. Pure rules, no IAP, no e
 | **Tray icon** | Left-click toggles visibility; right-click menu has Show/Hide and Quit as a fallback |
 | Window loses focus | Running game pauses automatically |
 | Theme change | Follows Windows light/dark automatically; board palettes switch too |
-| Language | Built-in English / 简体中文 toggle (button in the HUD), follows system language on first launch |
+| Language | Built-in English / 简体中文 toggle (button in the HUD), follows system language on first launch; window title switches too |
 
 - Fixed small size, frosted glass lets the window behind show through;
 - Silent by default, no account, no pop-up ads, high scores stay local;
@@ -106,6 +106,12 @@ On launch, MemoBox checks `latest.json`:
 > The private signing key lives only at `~/.tauri/moyu-box.key` on the maintainer machine and is **never committed**. The public key is embedded in the client for signature verification.
 
 </details>
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history, or browse the [Releases](https://github.com/arthurleo24/memo-box/releases) page.
 
 ---
 
