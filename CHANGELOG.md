@@ -3,6 +3,14 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v0.9.1 — 2026-12-16
+
+### English
+- Fixed the update banner overflowing the small window: the update card now wraps inside the window with the **Update now** button on its own line and always visible.
+
+### 中文
+- 修复更新横幅超出小窗、按钮被挤出看不见的问题：更新卡片现在在小窗内自动换行，「立即更新」按钮独占一行、始终可见。
+
 ## v0.9.0 — 2026-12-16
 
 ### English
