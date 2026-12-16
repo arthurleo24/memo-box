@@ -1,11 +1,11 @@
 {
-  "version": "0.9.1",
-  "notes": "横幅修复",
-  "pub_date": "2026-12-16T19:57:41+08:00",
+  "version": "0.9.2",
+  "notes": "修复重开按钮翻译\n英文提示排版 · 新增更新弹窗",
+  "pub_date": "2026-12-16T20:08:51+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFF6YWtwd3ZmN3dJdlhWUWd1TWt4Qnpma1BlQ3Y3a2ExejFiZmJoekdaeC83YzQrZkNuR3BZbmEwVW94UEtxYkJxckt4SlVlUWpsbnExUmFsNkNPZmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIyMjM0CWZpbGU6TWVtb0JveF8wLjkuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC45LjEKbENEZ20wRWVQV2tXYmQ1TzVocG1iMVJKd2ZhUTM1Q2w5VWppVFVueVZJSnk0alZCcmhtOFI2WEZLTW40aFZaSFM5UmtxUHR1SFN1ZnNIbGRWVjN0RHc9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.9.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFZLWjZ5NUZzMy9iak9VY3diQ0FRNlVLdzNhODErK3JjanZib05LbTd5d1oyTEVxQXl1SDlKbFNySTRsM0ZBcjhPSE1YdTdZWDBzdTJjSEdNUGNQSmdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIyOTA5CWZpbGU6TWVtb0JveF8wLjkuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC45LjIKYU41OUJucEFKNTlRcGZSYktjQ1N0N3JteUgybjl1OUNRY3NhMisrS2hUcW1sbksyeHR1WmV3ZEVHd0xyZGpmUnl2N3hjeUdGTTF5Tk8yK2hIdGZkRGc9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.9.2_x64-setup.exe"
     }
   }
 }
