@@ -1,6 +1,6 @@
 {
   "name": "moyu-box",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "private": true,
   "description": "摸鱼小游戏盒 - 小窗摸鱼合集（贪吃蛇/2048/扫雷/打砖块）",
   "scripts": {
