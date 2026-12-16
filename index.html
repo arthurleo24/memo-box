@@ -79,6 +79,8 @@
   button.act:active { transform:scale(.95); }
   .keys { font-size:9.5px; color:var(--muted); text-align:center; line-height:1.45; max-width:252px; }
   .keys b { color:#fb923c; font-weight:700; }
+  #langBtn { margin-left:2px; border:1px solid var(--card-border); background:var(--tab-hover); color:var(--muted); border-radius:6px; font-size:9px; padding:1px 5px; cursor:pointer; line-height:14px; font-family:inherit; }
+  #langBtn:hover { color:var(--ink); }
   #updateBar { display:none; position:fixed; top:4px; left:50%; transform:translateX(-50%); z-index:99;
                font-size:10px; background:var(--card-bg); color:var(--ink); border:1px solid var(--card-border);
                border-radius:999px; padding:3px 8px; white-space:nowrap; box-shadow:var(--shadow); backdrop-filter:blur(10px); }
@@ -88,19 +90,19 @@
 <body>
   <div id="updateBar"><span id="updateText">有新版本</span><button id="updateBtn">立即更新</button></div>
   <div class="tabs" id="tabs">
-    <button class="tab active" data-game="snake" title="贪吃蛇"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-3 3-5 6-5h4a4 4 0 0 0 0-8h-2"/><circle cx="16.5" cy="8.5" r=".8" fill="currentColor" stroke="none"/><path d="M4 15c0 3 3 5 6 5h5a3 3 0 0 0 0-6"/></svg></button>
-    <button class="tab" data-game="g2048" title="2048"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
-    <button class="tab" data-game="mine" title="扫雷"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="5.5"/><path d="M12 4v2M6.8 6.8l1.5 1.5M17.2 6.8l-1.5 1.5M19 13h2M3 13h2"/></svg></button>
-    <button class="tab" data-game="brick" title="打砖块"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="7" height="4" rx="1"/><rect x="14" y="5" width="7" height="4" rx="1"/><rect x="8" y="11" width="8" height="4" rx="1"/><path d="M4 20h16"/><circle cx="16" cy="16.5" r="2.2"/></svg></button>
-    <button class="tab" data-game="tetris" title="俄罗斯方块"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="8.5" y="13" width="7" height="7" rx="1.5"/></svg></button>
-    <button class="tab" data-game="memory" title="记忆翻牌"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="6" width="11" height="14" rx="2"/><rect x="9" y="4" width="11" height="14" rx="2"/><path d="M14 9h2M14 12h2"/></svg></button>
-    <button class="tab" data-game="shooter" title="打飞机"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l5 16-5-3-5 3z"/><path d="M12 10v3"/></svg></button>
-    <button class="tab" data-game="gomoku" title="五子棋（人机）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/><circle cx="8" cy="8" r="2.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="2.3"/></svg></button>
-    <button class="tab" data-game="flappy" title="Flappy 小鸟"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="10" cy="12" r="5"/><path d="M15 11l5 2-5 2zM9 10h.01"/><path d="M6 17l-2 2"/></svg></button>
-    <button class="tab" data-game="sudoku" title="数独 4×4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></button>
+    <button class="tab active" data-game="snake" title="贪吃蛇" data-t="game.snake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-3 3-5 6-5h4a4 4 0 0 0 0-8h-2"/><circle cx="16.5" cy="8.5" r=".8" fill="currentColor" stroke="none"/><path d="M4 15c0 3 3 5 6 5h5a3 3 0 0 0 0-6"/></svg></button>
+    <button class="tab" data-game="g2048" title="2048" data-t="game.g2048"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+    <button class="tab" data-game="mine" title="扫雷" data-t="game.mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="5.5"/><path d="M12 4v2M6.8 6.8l1.5 1.5M17.2 6.8l-1.5 1.5M19 13h2M3 13h2"/></svg></button>
+    <button class="tab" data-game="brick" title="打砖块" data-t="game.brick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="7" height="4" rx="1"/><rect x="14" y="5" width="7" height="4" rx="1"/><rect x="8" y="11" width="8" height="4" rx="1"/><path d="M4 20h16"/><circle cx="16" cy="16.5" r="2.2"/></svg></button>
+    <button class="tab" data-game="tetris" title="俄罗斯方块" data-t="game.tetris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="8.5" y="13" width="7" height="7" rx="1.5"/></svg></button>
+    <button class="tab" data-game="memory" title="记忆翻牌" data-t="game.memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="6" width="11" height="14" rx="2"/><rect x="9" y="4" width="11" height="14" rx="2"/><path d="M14 9h2M14 12h2"/></svg></button>
+    <button class="tab" data-game="shooter" title="打飞机" data-t="game.shooter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l5 16-5-3-5 3z"/><path d="M12 10v3"/></svg></button>
+    <button class="tab" data-game="gomoku" title="五子棋（人机）" data-t="game.gomoku"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/><circle cx="8" cy="8" r="2.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="2.3"/></svg></button>
+    <button class="tab" data-game="flappy" title="Flappy 小鸟" data-t="game.flappy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="10" cy="12" r="5"/><path d="M15 11l5 2-5 2zM9 10h.01"/><path d="M6 17l-2 2"/></svg></button>
+    <button class="tab" data-game="sudoku" title="数独 4×4" data-t="game.sudoku"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></button>
   </div>
   <div class="wrap">
-    <div class="hud"><span>分数 <b id="score">0</b></span><span>最高 <b id="best">0</b></span><span id="stateLabel">准备开始</span></div>
+    <div class="hud"><span><span id="scoreLabel">分数</span> <b id="score">0</b></span><span><span id="bestLabel">最高</span> <b id="best">0</b></span><span id="stateLabel">准备开始</span><button id="langBtn" title="切换语言 / Switch language">EN</button></div>
     <canvas id="cv" width="360" height="360"></canvas>
     <div class="msg" id="msg">点开始开玩</div>
     <div class="btns">
@@ -117,7 +119,13 @@ var scoreEl=document.getElementById('score'), bestEl=document.getElementById('be
     msgEl=document.getElementById('msg'), stateEl=document.getElementById('stateLabel'),
     mainBtn=document.getElementById('mainBtn'), resetBtn=document.getElementById('resetBtn'),
     keysHint=document.getElementById('keysHint');
-var game='snake', running=false, paused=false, raf=0, lastT=0, score=0, won=false;
+var game='snake', running=false, paused=false, raf=0, lastT=0, score=0, won=false, runState='ready';
+
+/* ---------- i18n (中文 / English) ---------- */
+var I18N={"zh": {"game.snake": "贪吃蛇", "game.g2048": "2048", "game.mine": "扫雷", "game.brick": "打砖块", "game.tetris": "俄罗斯方块", "game.memory": "记忆翻牌", "game.shooter": "打飞机", "game.gomoku": "五子棋（人机）", "game.flappy": "Flappy 小鸟", "game.sudoku": "数独 4×4", "ui.score": "分数", "ui.best": "最高", "state.ready": "准备开始", "state.playing": "游戏中", "state.paused": "已暂停", "state.over": "结束", "btn.start": "开始", "btn.pause": "暂停", "btn.resume": "继续", "btn.again": "再来一局", "lang.btn": "EN", "tip.first": "第一次玩？按 Alt+T 一键隐藏/显示", "tip.ready": "点「开始」开玩，帮助在下方", "hint.snake": "<b>Alt+T 隐藏/显示</b> · WASD/方向键 转向 · 空格暂停 · R 重开", "hint.g2048": "<b>Alt+T 隐藏/显示</b> · WASD/方向键 合并 · 空格暂停 · R 重开", "hint.mine": "<b>Alt+T 隐藏/显示</b> · 左键挖开 · 右键插旗 · R 重开", "hint.brick": "<b>Alt+T 隐藏/显示</b> · 鼠标挡板 · 点击发射 · 空格暂停", "hint.tetris": "<b>Alt+T 隐藏/显示</b> · ←→ 移动 · ↑ 旋转 · ↓ 加速 · 空格暂停", "hint.memory": "<b>Alt+T 隐藏/显示</b> · 点击翻牌 · 配对消除 · R 重开", "hint.shooter": "<b>Alt+T 隐藏/显示</b> · ←→ 移动 · 空格暂停 · R 重开", "hint.gomoku": "<b>Alt+T 隐藏/显示</b> · 点击落子 · 你执黑先手 · R 重开", "hint.flappy": "<b>Alt+T 隐藏/显示</b> · 空格/点击 起飞 · 按钮暂停", "hint.sudoku": "<b>Alt+T 隐藏/显示</b> · 点格子+数字键 · R 重开", "r.snake": "点「开始」或按方向键", "r.g2048": "点「开始」或按方向键合并", "r.mine": "左键挖开 · 右键插旗（首点安全）", "r.brick": "点「开始」或点击画布发射小球", "r.tetris": "点「开始」或按方向键开玩", "r.memory": "点卡片翻开，找成对图案", "r.shooter": "点「开始」自动开火，←→ 移动", "r.gomoku": "点棋盘落黑子，先连五获胜", "r.flappy": "点「开始」，按空格或点击起飞", "r.sudoku": "点空格子，按 1-4 填数字", "p.snake": "WASD/方向键 转向，空格暂停", "p.g2048": "方向键/WASD 移动合并，拼出 2048", "p.mine": "左键挖开（首点安全）· 右键插旗", "p.brick": "点击画布发射小球，鼠标控制挡板", "p.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速 · 空格暂停", "p.memory": "点卡片翻开配对", "p.shooter": "自动开火，←→ 或 A/D 移动", "p.gomoku": "点击棋盘落子", "p.flappy": "按空格/点击起飞，穿过水管", "p.sudoku": "点格子后按 1-4 填数字", "msg.paused": "已暂停 · R 重开", "msg.resume": "继续游戏中", "snake.wall": "撞墙啦！这局 {s} 分", "snake.self": "咬到自己啦！这局 {s} 分", "g2048.win": "🎉 合出 2048 啦！继续冲更高分", "g2048.over": "无路可走啦！最终 {s} 分{done}", "g2048.done": "（已达成 2048）", "g2048.keep": "已达成 2048，继续冲高分！", "g2048.move": "方向键/WASD 移动合并", "mine.boom": "踩到雷啦💥 已挖开 {n} 格", "mine.clear": "全清啦 🎉 用时 {m} 步挖开 {n} 格", "mine.prog": "已挖开 {n} / {total} 格 · 右键插旗", "mine.flag": "旗子 {f} / {m} · 左键挖开", "brick.hud": "生命 {l} · 第 {lv} 关 · 分数 {s}", "brick.launch": "点击发射小球", "brick.level": "过关！第 {lv} 关 · 砖更多/球更快/挡板变短", "brick.lost": "小球掉啦！最终 {s} 分（共 {lv} 关）", "brick.life": "掉了一颗，还剩 {l} 条命，点画布发射", "brick.go": "小球发射！鼠标移动挡板", "tetris.over": "堆到顶啦！这局 {s} 分", "mem.done": "全部配对！用了 {m} 步", "sh.score": "分数 {s}", "sh.over": "被敌机突破啦！这局 {s} 分", "gm.aiwin": "电脑连成五子，再试一局吧", "gm.turn": "轮到你了", "gm.win": "五子连珠！你赢啦 🎉", "gm.thinking": "电脑想一步…", "gm.youblack": "你执黑 · 点棋盘落子", "gm.aithink": "电脑思考中…", "fl.score": "分数 {s}", "fl.over": "撞地/撞顶啦！这局 {s} 分", "fl.pipe": "撞到水管啦！这局 {s} 分", "su.hint": "点格子后按 1-4 填数字", "su.bad": "有冲突，再想想～", "su.done": "数独完成！🎉 用了 {s} 次填写", "up.new": "发现新版本 v{v}{note}", "up.now": "立即更新", "up.downloading": "正在下载更新…", "up.installing": "更新中…", "up.done": "更新完成，正在重启…", "up.fail": "更新失败：", "up.retry": "重试", "brick.msg": "点击画布发射小球，鼠标控制挡板"}, "en": {"game.snake": "Snake", "game.g2048": "2048", "game.mine": "Minesweeper", "game.brick": "Breakout", "game.tetris": "Tetris", "game.memory": "Memory Match", "game.shooter": "Sky Shooter", "game.gomoku": "Gomoku (vs AI)", "game.flappy": "Flappy Bird", "game.sudoku": "Sudoku 4x4", "ui.score": "Score", "ui.best": "Best", "state.ready": "Ready", "state.playing": "Playing", "state.paused": "Paused", "state.over": "Game Over", "btn.start": "Start", "btn.pause": "Pause", "btn.resume": "Resume", "btn.again": "Play Again", "lang.btn": "中文", "tip.first": "First time? Press Alt+T to hide / show", "tip.ready": "Press Start to play - hints below", "hint.snake": "<b>Alt+T Hide/Show</b> · WASD/Arrows turn · Space pause · R restart", "hint.g2048": "<b>Alt+T Hide/Show</b> · WASD/Arrows merge · Space pause · R restart", "hint.mine": "<b>Alt+T Hide/Show</b> · Left-click dig · Right-click flag · R restart", "hint.brick": "<b>Alt+T Hide/Show</b> · Mouse paddle · Click launch · Space pause", "hint.tetris": "<b>Alt+T Hide/Show</b> · Left/Right move · Up rotate · Down drop · Space pause", "hint.memory": "<b>Alt+T Hide/Show</b> · Click cards · Match pairs · R restart", "hint.shooter": "<b>Alt+T Hide/Show</b> · Left/Right move · Space pause · R restart", "hint.gomoku": "<b>Alt+T Hide/Show</b> · Click to place · You are black · R restart", "hint.flappy": "<b>Alt+T Hide/Show</b> · Space/Click flap · Button pause", "hint.sudoku": "<b>Alt+T Hide/Show</b> · Click cell + number keys · R restart", "r.snake": "Press Start or arrow keys", "r.g2048": "Press Start or arrow keys to merge", "r.mine": "Left-click dig · Right-click flag (first click safe)", "r.brick": "Press Start or click the board to launch", "r.tetris": "Press Start or arrow keys to play", "r.memory": "Click cards to find matching pairs", "r.shooter": "Press Start - auto fire, Left/Right move", "r.gomoku": "Click the board to place black; five wins", "r.flappy": "Press Start, Space or click to flap", "r.sudoku": "Click a cell and press 1-4", "p.snake": "WASD/Arrows turn, Space pauses", "p.g2048": "Arrows/WASD merge tiles, reach 2048", "p.mine": "Left-click dig (first safe) · Right-click flag", "p.brick": "Click to launch, move paddle with mouse", "p.tetris": "Left/Right move · Up rotate · Down drop · Space pause", "p.memory": "Click cards to match pairs", "p.shooter": "Auto-fire, Left/Right or A/D to move", "p.gomoku": "Click the board to place a stone", "p.flappy": "Space/click to flap through pipes", "p.sudoku": "Click a cell then press 1-4", "msg.paused": "Paused · R to restart", "msg.resume": "Resuming", "snake.wall": "Hit the wall! Score {s}", "snake.self": "Bit yourself! Score {s}", "g2048.win": "🎉 2048! Keep going for a higher score", "g2048.over": "No moves left! Final score {s}{done}", "g2048.done": " (2048 reached)", "g2048.keep": "2048 reached - keep going!", "g2048.move": "Arrows/WASD to merge", "mine.boom": "Boom! You opened {n} cells", "mine.clear": "Cleared! {n} cells in {m} moves", "mine.prog": "Opened {n} / {total} · right-click to flag", "mine.flag": "Flags {f} / {m} · left-click to dig", "brick.hud": "Lives {l} · Level {lv} · Score {s}", "brick.launch": "Click to launch", "brick.level": "Level {lv}! More bricks / faster ball / shorter paddle", "brick.lost": "Ball lost! Final score {s} (level {lv})", "brick.life": "Lost a ball, {l} lives left. Click to launch", "brick.go": "Ball launched! Move the paddle with your mouse", "tetris.over": "Stack reached the top! Score {s}", "mem.done": "All matched! {m} moves", "sh.score": "Score {s}", "sh.over": "Overrun! Score {s}", "gm.aiwin": "AI got five in a row. Try again", "gm.turn": "Your turn", "gm.win": "Five in a row! You win 🎉", "gm.thinking": "AI thinking…", "gm.youblack": "You are black · click to place", "gm.aithink": "AI thinking…", "fl.score": "Score {s}", "fl.over": "Crashed! Score {s}", "fl.pipe": "Hit a pipe! Score {s}", "su.hint": "Pick a cell, then press 1-4", "su.bad": "Conflict! Try another number", "su.done": "Sudoku solved! 🎉 {s} entries", "up.new": "New version v{v}{note}", "up.now": "Update now", "up.downloading": "Downloading update…", "up.installing": "Installing…", "up.done": "Updated, restarting…", "up.fail": "Update failed: ", "up.retry": "Retry", "brick.msg": "Click the board to launch, mouse controls paddle"}};
+var LANG='zh';
+try{ LANG = localStorage.getItem('memo_lang') || ((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'); if(LANG!=='zh'&&LANG!=='en') LANG='zh'; }catch(e){}
+function t(k,vars){ var s=((I18N[LANG]&&I18N[LANG][k])||I18N.zh[k]||k); if(vars){ for(var p in vars){ s=s.split('{'+p+'}').join(vars[p]); } } return s; }
 
 /* 系统主题：深/浅自动切换画布配色 */
 var PAL={bg:'#fdfaf3',grid:'#f0e7d7',ink:'#3d3a34',cell:'#d9e2c9',open:'#efe6d4',empty:'#cdc1b4'};
@@ -167,8 +175,8 @@ function placeFood(){
 function snakeStep(){
   if(S.next) S.dir=S.next;
   var h={x:S.snake[0].x+S.dir.x,y:S.snake[0].y+S.dir.y};
-  if(h.x<0||h.y<0||h.x>=S.cols||h.y>=S.rows) return gameOver('撞墙啦！这局 '+score+' 分');
-  for(var i=0;i<S.snake.length;i++) if(S.snake[i].x===h.x&&S.snake[i].y===h.y) return gameOver('咬到自己啦！这局 '+score+' 分');
+  if(h.x<0||h.y<0||h.x>=S.cols||h.y>=S.rows) return gameOver(t('snake.wall',{s:score}));
+  for(var i=0;i<S.snake.length;i++) if(S.snake[i].x===h.x&&S.snake[i].y===h.y) return gameOver(t('snake.self',{s:score}));
   S.snake.unshift(h);
   if(h.x===S.food.x&&h.y===S.food.y){ score+=10; placeFood(); S.speed=Math.max(70,S.speed-3); }
   else S.snake.pop();
@@ -253,10 +261,10 @@ function move(dir){
   // 胜利检测
   var has2048=false;
   for(r=0;r<4;r++) for(c=0;c<4;c++) if(G.board[r][c]>=2048) has2048=true;
-  if(has2048&&!won){ won=true; setMsg('🎉 合出 2048 啦！继续冲更高分'); }
+  if(has2048&&!won){ won=true; setMsg(t('g2048.win')); }
   // 结束检测：无空格且无相邻可合并
-  if(isOver()){ G.over=true; gameOver('无路可走啦！最终 '+score+' 分' + (won?'（已达成 2048）':'')); }
-  else setMsg(won?'已达成 2048，继续冲高分！':'方向键/WASD 移动合并');
+  if(isOver()){ G.over=true; gameOver(t('g2048.over',{s:score,done:won?t('g2048.done'):''})); }
+  else setMsg(won?t('g2048.keep'):t('g2048.move'));
   draw2048(); setHud();
 }
 function isOver(){
@@ -336,7 +344,7 @@ function mineCellAt(e){
 cv.addEventListener('click',function(e){
   if(game!=='mine'||paused) return;
   var p=mineCellAt(e); if(!p) return;
-  if(!running){ running=true; stateEl.textContent='游戏中'; mainBtn.textContent='暂停'; }
+  if(!running){ running=true; stateEl.textContent=t('state.playing'); mainBtn.textContent=t('btn.pause'); }
   if(M.over) return;
   var cell=M.grid[p.r][p.c];
   if(cell.flag||cell.open) return;
@@ -345,25 +353,25 @@ cv.addEventListener('click',function(e){
     M.over=true;
     for(var r=0;r<M.rows;r++) for(var c=0;c<M.cols;c++) if(M.grid[r][c].mine) M.grid[r][c].open=true;
     drawMine(); setHud();
-    gameOver('踩到雷啦💥 已挖开 '+M.openCount+' 格');
+    gameOver(t('mine.boom',{n:M.openCount}));
     return;
   }
   mineOpen(p.r,p.c);
   drawMine(); setHud();
   if(M.openCount>=M.rows*M.cols-M.mines){
-    M.over=true; gameOver('全清啦 🎉 用时 '+score/10+' 步挖开 '+M.openCount+' 格');
-  } else setMsg('已挖开 '+M.openCount+' / '+(M.rows*M.cols-M.mines)+' 格 · 右键插旗');
+    M.over=true; gameOver(t('mine.clear',{n:M.openCount,m:score/10}));
+  } else setMsg(t('mine.prog',{n:M.openCount,total:M.rows*M.cols-M.mines}));
 });
 function mineToggleFlag(e){
   if(game!=='mine'||paused) return;
   var p=mineCellAt(e); if(!p||M.over) return;
-  if(!running){ running=true; stateEl.textContent='游戏中'; mainBtn.textContent='暂停'; }
+  if(!running){ running=true; stateEl.textContent=t('state.playing'); mainBtn.textContent=t('btn.pause'); }
   var cell=M.grid[p.r][p.c];
   if(!cell||cell.open) return;
   cell.flag=!cell.flag;
   M.flags+=cell.flag?1:-1;
   drawMine(); setHud();
-  setMsg('旗子 '+M.flags+' / '+M.mines+' · 左键挖开');
+  setMsg(t('mine.flag',{f:M.flags,m:M.mines}));
 }
 cv.addEventListener('contextmenu',function(e){
   if(game==='mine'){ e.preventDefault(); }
@@ -425,10 +433,10 @@ function drawBrick(){
   ctx.fillStyle='#6b8e4e';
   ctx.beginPath(); ctx.roundRect(B.pwdX,332,B.pwdW,12,6); ctx.fill();
   ctx.fillStyle=PAL.ink; ctx.font='12px sans-serif';
-  ctx.fillText('生命 '+B.lives+' · 第 '+B.level+' 关 · 分数 '+score, 12, 20);
+  ctx.fillText(t('brick.hud',{l:B.lives,lv:B.level,s:score}), 12, 20);
   if(!B.launched){
     ctx.font='13px sans-serif'; ctx.fillStyle='#8a857c';
-    ctx.fillText('点击发射小球', 150, 300);
+    ctx.fillText(t('brick.launch'), 150, 300);
   }
 }
 function brickStep(){
@@ -462,15 +470,15 @@ function brickStep(){
   if(alive===0){
     B.level++; B.pwdW=Math.max(56,84-(B.level-1)*6); brickBuild(); B.launched=false;
     b.x=180;b.y=300;b.vx=2.2+(B.level-1)*0.28;b.vy=-3.1-(B.level-1)*0.2;
-    setMsg('过关！第 '+B.level+' 关 · 砖更多/球更快/挡板变短');
+    setMsg(t('brick.level',{lv:B.level}));
     return;
   }
   // 掉落
   if(b.y>360+b.r){
     B.lives--; B.launched=false;
-    if(B.lives<=0){ gameOver('小球掉啦！最终 '+score+' 分（共 '+B.level+' 关）'); return; }
+    if(B.lives<=0){ gameOver(t('brick.lost',{s:score,lv:B.level})); return; }
     b.x=180;b.y=300;b.vx=2.2+(B.level-1)*0.28;b.vy=-3.1-(B.level-1)*0.2;
-    setMsg('掉了一颗，还剩 '+B.lives+' 条命，点画布发射');
+    setMsg(t('brick.life',{l:B.lives}));
   }
 }
 function brickLoop(now){
@@ -491,8 +499,8 @@ cv.addEventListener('mousemove',function(e){
 });
 cv.addEventListener('click',function(){
   if(game!=='brick'||paused) return;
-  if(!running){ running=true; paused=false; stateEl.textContent='游戏中'; mainBtn.textContent='暂停'; lastT=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(brickLoop); }
-  if(!B.launched){ B.launched=true; setMsg('小球发射！鼠标移动挡板'); }
+  if(!running){ running=true; paused=false; runState='running'; stateEl.textContent=t('state.playing'); mainBtn.textContent=t('btn.pause'); lastT=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(brickLoop); }
+  if(!B.launched){ B.launched=true; setMsg(t('brick.go')); }
 });
 
 
@@ -509,7 +517,7 @@ function tetSpawn(){
   var i=(Math.random()*TET_SHAPES.length)|0;
   var shape=TET_SHAPES[i].map(function(r){return r.slice();});
   TET.cur={shape:shape,color:TET_COLORS[i]||'#60a5fa',x:Math.floor((TET.cols-shape[0].length)/2),y:0};
-  if(tetCollide(TET.cur.shape,TET.cur.x,TET.cur.y)){ TET.cur=null; gameOver('堆到顶啦！这局 '+score+' 分'); }
+  if(tetCollide(TET.cur.shape,TET.cur.x,TET.cur.y)){ TET.cur=null; gameOver(t('tetris.over',{s:score})); }
 }
 function tetCollide(shape,px,py){
   for(var r=0;r<shape.length;r++) for(var c=0;c<shape[r].length;c++){
@@ -605,7 +613,7 @@ cv.addEventListener('click',function(e){
         var a=MEM.flip[0], b=MEM.flip[1];
         if(MEM.cards[a].sym===MEM.cards[b].sym){
           MEM.cards[a].matched=true; MEM.cards[b].matched=true; MEM.matched+=2; score+=50; MEM.flip=[]; memDraw(); setHud();
-          if(MEM.matched>=MEM.cards.length) gameOver('全部配对！用了 '+MEM.moves+' 步');
+          if(MEM.matched>=MEM.cards.length) gameOver(t('mem.done',{m:MEM.moves}));
         } else {
           MEM.lock=true;
           setTimeout(function(){ if(MEM.flip.length===2){ MEM.cards[MEM.flip[0]].open=false; MEM.cards[MEM.flip[1]].open=false; } MEM.flip=[]; MEM.lock=false; memDraw(); },650);
@@ -631,7 +639,7 @@ function shDraw(){
   ctx.beginPath(); ctx.moveTo(10,8); ctx.lineTo(18,18); ctx.lineTo(4,14); ctx.closePath(); ctx.fill();
   ctx.fillStyle='#fef08a'; ctx.beginPath(); ctx.arc(0,-4,4,0,7); ctx.fill();
   ctx.restore();
-  ctx.fillStyle=PAL.ink; ctx.font='12px sans-serif'; ctx.textAlign='left'; ctx.fillText('❤ '+SH.lives, 12, 22); ctx.textAlign='right'; ctx.fillText('分数 '+score, 348, 22); ctx.textAlign='left';
+  ctx.fillStyle=PAL.ink; ctx.font='12px sans-serif'; ctx.textAlign='left'; ctx.fillText('❤ '+SH.lives, 12, 22); ctx.textAlign='right'; ctx.fillText(t('sh.score',{s:score}), 348, 22); ctx.textAlign='left';
 }
 function shLoop(now){
   if(!running||paused) return;
@@ -646,7 +654,7 @@ function shLoop(now){
     var hit=false;
     for(var k=SH.bullets.length-1;k>=0;k--){ var bl=SH.bullets[k]; if(Math.abs(bl.x-en.x)<14&&Math.abs(bl.y-en.y-8)<14){ SH.bullets.splice(k,1); hit=true; break; } }
     if(hit){ SH.enemies.splice(j,1); score+=10; setHud(); continue; }
-    if(en.y>330){ SH.enemies.splice(j,1); SH.lives--; if(SH.lives<=0){ shDraw(); gameOver('被敌机突破啦！这局 '+score+' 分'); return; } }
+    if(en.y>330){ SH.enemies.splice(j,1); SH.lives--; if(SH.lives<=0){ shDraw(); gameOver(t('sh.over',{s:score})); return; } }
   }
   shDraw(); setHud(); raf=requestAnimationFrame(shLoop);
 }
@@ -672,7 +680,7 @@ function gmDraw(){
     ctx.beginPath(); ctx.arc(x,y,13,0,7); ctx.fill(); ctx.stroke();
   }
   ctx.fillStyle=PAL.ink; ctx.font='12px sans-serif'; ctx.textAlign='center';
-  ctx.fillText(GM.turn==='player'?'你执黑 · 点棋盘落子':'电脑思考中…', 180, 20);
+  ctx.fillText(GM.turn==='player'?t('gm.youblack'):t('gm.aithink'), 180, 20);
   ctx.textAlign='left';
 }
 function gmWin(b,who){
@@ -708,8 +716,8 @@ function gmAI(){
   if(bx<0) return;
   GM.board[by][bx]=2; GM.moves++;
   gmDraw();
-  if(gmWin(GM.board,2)){ GM.over=true; gameOver('电脑连成五子，再试一局吧'); return; }
-  GM.turn='player'; gmDraw(); setMsg('轮到你了'); setHud();
+  if(gmWin(GM.board,2)){ GM.over=true; gameOver(t('gm.aiwin')); return; }
+  GM.turn='player'; gmDraw(); setMsg(t('gm.turn')); setHud();
 }
 cv.addEventListener('click',function(e){
   if(game!=='gomoku'||paused) return;
@@ -722,8 +730,8 @@ cv.addEventListener('click',function(e){
   if(r<0||r>=9||c<0||c>=9) return;
   if(GM.board[r][c]) return;
   GM.board[r][c]=1; GM.moves++; gmDraw(); setHud();
-  if(gmWin(GM.board,1)){ GM.over=true; gameOver('五子连珠！你赢啦 🎉'); return; }
-  GM.turn='ai'; gmDraw(); setMsg('电脑想一步…');
+  if(gmWin(GM.board,1)){ GM.over=true; gameOver(t('gm.win')); return; }
+  GM.turn='ai'; gmDraw(); setMsg(t('gm.thinking'));
   setTimeout(gmAI,220);
 });
 
@@ -752,14 +760,14 @@ function flDraw(){
   ctx.fillStyle='#111827'; ctx.beginPath(); ctx.arc(8,-4,2.4,0,7); ctx.fill();
   ctx.fillStyle='#f97316'; ctx.beginPath(); ctx.moveTo(16,0); ctx.lineTo(27,3); ctx.lineTo(16,7); ctx.fill();
   ctx.restore();
-  ctx.fillStyle=PAL.ink; ctx.font='bold 13px sans-serif'; ctx.textAlign='center'; ctx.fillText('分数 '+score, 180, 24); ctx.textAlign='left';
+  ctx.fillStyle=PAL.ink; ctx.font='bold 13px sans-serif'; ctx.textAlign='center'; ctx.fillText(t('fl.score',{s:score}), 180, 24); ctx.textAlign='left';
 }
 function flFlap(){ if(game!=='flappy') return; if(!running){ startGame(); return; } if(paused) return; FL.birdVy=-6.2; }
 function flLoop(now){
   if(!running||paused) return;
   var dt=now-lastT; lastT=now; var k=dt/16.7;
   FL.birdVy+=0.42*k; FL.birdY+=FL.birdVy*k;
-  if(FL.birdY<14||FL.birdY>318){ flDraw(); gameOver('撞地/撞顶啦！这局 '+score+' 分'); return; }
+  if(FL.birdY<14||FL.birdY>318){ flDraw(); gameOver(t('fl.over',{s:score})); return; }
   FL.spawnTimer+=dt;
   if(FL.spawnTimer>1600){ FL.spawnTimer=0; var gap=118; var top=55+Math.random()*150; FL.pipes.push({x:360,gapTop:top,gap:gap,passed:false}); }
   for(var i=FL.pipes.length-1;i>=0;i--){
@@ -767,7 +775,7 @@ function flLoop(now){
     if(p.x+54<0){ FL.pipes.splice(i,1); continue; }
     if(!p.passed&&p.x+54<90){ p.passed=true; score++; setHud(); }
     if(90+15>p.x&&90-15<p.x+54){
-      if(FL.birdY-12<p.gapTop||FL.birdY+12>p.gapTop+p.gap){ flDraw(); gameOver('撞到水管啦！这局 '+score+' 分'); return; }
+      if(FL.birdY-12<p.gapTop||FL.birdY+12>p.gapTop+p.gap){ flDraw(); gameOver(t('fl.pipe',{s:score})); return; }
     }
   }
   flDraw(); raf=requestAnimationFrame(flLoop);
@@ -808,7 +816,7 @@ function suDraw(){
   ctx.globalAlpha=1;
   ctx.strokeStyle=PAL.ink; ctx.lineWidth=2; ctx.strokeRect(ox,oy,4*cell,4*cell);
   ctx.fillStyle=PAL.ink; ctx.font='12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-  ctx.fillText('点格子后按 1-4 填数字', 180, 30);
+  ctx.fillText(t('su.hint'), 180, 30);
   ctx.textAlign='left';
 }
 cv.addEventListener('click',function(e){
@@ -834,9 +842,9 @@ function suInput(n){
   for(var i=0;i<4;i++){ if(i!==c&&SU.board[r][i]===n) bad=true; if(i!==r&&SU.board[i][c]===n) bad=true; }
   var br=(r/2|0)*2, bc=(c/2|0)*2;
   for(var rr=br;rr<br+2;rr++) for(var cc=bc;cc<bc+2;cc++) if(!(rr===r&&cc===c)&&SU.board[rr][cc]===n) bad=true;
-  if(bad) setMsg('有冲突，再想想～');
+  if(bad) setMsg(t('su.bad'));
   var full=true; for(var a=0;a<4;a++) for(var b=0;b<4;b++) if(!SU.board[a][b]) full=false;
-  if(full&&!bad){ suDraw(); gameOver('数独完成！🎉 用了 '+score+' 次填写'); }
+  if(full&&!bad){ suDraw(); gameOver(t('su.done',{s:score})); }
 }
 
 
@@ -845,64 +853,64 @@ var loopRef=null;
 function gameOver(t){
   running=false; paused=false; cancelAnimationFrame(raf);
   setBest(score); showBest();
-  stateEl.textContent='结束'; setMsg(t); mainBtn.textContent='再来一局';
+  runState='over'; stateEl.textContent=t('state.over'); setMsg(t); mainBtn.textContent=t('btn.again');
 }
 function refreshForGame(){
   score=0; running=false; paused=false; loopRef=null; cancelAnimationFrame(raf);
   showBest(); scoreEl.textContent='0'; setHud();
-  stateEl.textContent='准备开始'; mainBtn.textContent='开始';
-  if(game==='snake'){ snakeReset(); drawSnake(); setMsg('点「开始」或按方向键'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · WASD/方向键 转向 · 空格暂停 · R 重开'; }
-  else if(game==='g2048'){ gReset(); draw2048(); setMsg('点「开始」或按方向键合并'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · WASD/方向键 合并 · 空格暂停 · R 重开'; }
-  else if(game==='mine'){ mineReset(); drawMine(); setMsg('左键挖开 · 右键插旗（首点安全）'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · 左键挖开 · 右键插旗 · R 重开'; }
-  else if(game==='brick'){ brickReset(); drawBrick(); setMsg('点「开始」或点击画布发射小球'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · 鼠标挡板 · 点击发射 · 空格暂停'; }
-  else if(game==='tetris'){ tetReset(); tetDraw(); setMsg('点「开始」或按方向键开玩'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · ←→ 移动 · ↑ 旋转 · ↓ 加速 · 空格暂停'; }
-  else if(game==='memory'){ memReset(); memDraw(); setMsg('点卡片翻开，找成对图案'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · 点击翻牌 · 配对消除 · R 重开'; }
-  else if(game==='shooter'){ shReset(); shDraw(); setMsg('点「开始」自动开火，←→ 移动'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · ←→ 移动 · 空格暂停 · R 重开'; }
-  else if(game==='gomoku'){ gmReset(); gmDraw(); setMsg('点棋盘落黑子，先连五获胜'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · 点击落子 · 你执黑先手 · R 重开'; }
-  else if(game==='flappy'){ flReset(); flDraw(); setMsg('点「开始」，按空格或点击起飞'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · 空格/点击 起飞 · 按钮暂停'; }
-  else if(game==='sudoku'){ suGen(); suDraw(); setMsg('点空格子，按 1-4 填数字'); keysHint.innerHTML='<b>Alt+T 隐藏/显示</b> · 点格子+数字键 · R 重开'; }
+  runState='ready'; stateEl.textContent=t('state.ready'); mainBtn.textContent=t('btn.start');
+  if(game==='snake'){ snakeReset(); drawSnake(); setMsg(t('r.snake')); keysHint.innerHTML=t('hint.snake'); }
+  else if(game==='g2048'){ gReset(); draw2048(); setMsg(t('r.g2048')); keysHint.innerHTML=t('hint.g2048'); }
+  else if(game==='mine'){ mineReset(); drawMine(); setMsg(t('r.mine')); keysHint.innerHTML=t('hint.mine'); }
+  else if(game==='brick'){ brickReset(); drawBrick(); setMsg(t('r.brick')); keysHint.innerHTML=t('hint.brick'); }
+  else if(game==='tetris'){ tetReset(); tetDraw(); setMsg(t('r.tetris')); keysHint.innerHTML=t('hint.tetris'); }
+  else if(game==='memory'){ memReset(); memDraw(); setMsg(t('r.memory')); keysHint.innerHTML=t('hint.memory'); }
+  else if(game==='shooter'){ shReset(); shDraw(); setMsg(t('r.shooter')); keysHint.innerHTML=t('hint.shooter'); }
+  else if(game==='gomoku'){ gmReset(); gmDraw(); setMsg(t('r.gomoku')); keysHint.innerHTML=t('hint.gomoku'); }
+  else if(game==='flappy'){ flReset(); flDraw(); setMsg(t('r.flappy')); keysHint.innerHTML=t('hint.flappy'); }
+  else if(game==='sudoku'){ suGen(); suDraw(); setMsg(t('r.sudoku')); keysHint.innerHTML=t('hint.sudoku'); }
 }
 function startGame(){
   score=0; scoreEl.textContent='0'; running=true; paused=false;
-  stateEl.textContent='游戏中'; mainBtn.textContent='暂停'; cancelAnimationFrame(raf);
+  runState='running'; stateEl.textContent=t('state.playing'); mainBtn.textContent=t('btn.pause'); cancelAnimationFrame(raf);
   if(game==='snake'){
-    snakeReset(); drawSnake(); setMsg('WASD/方向键 转向，空格暂停');
+    snakeReset(); drawSnake(); setMsg(t('p.snake'));
     loopRef=snakeLoop; lastT=performance.now(); raf=requestAnimationFrame(snakeLoop);
   } else if(game==='g2048'){
-    gReset(); draw2048(); setMsg('方向键/WASD 移动合并，拼出 2048'); loopRef=null;
+    gReset(); draw2048(); setMsg(t('p.g2048')); loopRef=null;
   } else if(game==='mine'){
-    mineReset(); drawMine(); setMsg('左键挖开（首点安全）· 右键插旗'); loopRef=null;
+    mineReset(); drawMine(); setMsg(t('p.mine')); loopRef=null;
   } else if(game==='brick'){
-    brickReset(); drawBrick(); setMsg('点击画布发射小球，鼠标控制挡板');
+    brickReset(); drawBrick(); setMsg(t('p.brick'));
     loopRef=brickLoop; lastT=performance.now(); raf=requestAnimationFrame(brickLoop);
   } else if(game==='tetris'){
-    tetReset(); tetDraw(); setMsg('←→ 移动 · ↑ 旋转 · 空格直落');
+    tetReset(); tetDraw(); setMsg(t('p.tetris'));
     loopRef=tetLoop; lastT=performance.now(); raf=requestAnimationFrame(tetLoop);
   } else if(game==='memory'){
-    memReset(); memDraw(); setMsg('点卡片翻开配对'); loopRef=null;
+    memReset(); memDraw(); setMsg(t('p.memory')); loopRef=null;
   } else if(game==='shooter'){
-    shReset(); shDraw(); setMsg('自动开火，←→ 或 A/D 移动');
+    shReset(); shDraw(); setMsg(t('p.shooter'));
     loopRef=shLoop; lastT=performance.now(); raf=requestAnimationFrame(shLoop);
   } else if(game==='gomoku'){
-    gmReset(); gmDraw(); setMsg('点击棋盘落子'); loopRef=null;
+    gmReset(); gmDraw(); setMsg(t('p.gomoku')); loopRef=null;
   } else if(game==='flappy'){
-    flReset(); flDraw(); setMsg('按空格/点击起飞，穿过水管');
+    flReset(); flDraw(); setMsg(t('p.flappy'));
     loopRef=flLoop; lastT=performance.now(); raf=requestAnimationFrame(flLoop);
   } else if(game==='sudoku'){
-    suGen(); suDraw(); setMsg('点格子后按 1-4 填数字'); loopRef=null;
+    suGen(); suDraw(); setMsg(t('p.sudoku')); loopRef=null;
   }
   setHud();
 }
 function pauseGame(){
   if(!running||paused) return;
   paused=true; cancelAnimationFrame(raf);
-  stateEl.textContent='已暂停'; mainBtn.textContent='继续'; setMsg('已暂停 · R 重开');
+  runState='paused'; stateEl.textContent=t('state.paused'); mainBtn.textContent=t('btn.resume'); setMsg(t('msg.paused'));
 }
 function resumeGame(){
   if(!running||!paused) return;
   paused=false; stateEl.textContent='游戏中'; mainBtn.textContent='暂停'; lastT=performance.now();
   if(loopRef){ cancelAnimationFrame(raf); raf=requestAnimationFrame(loopRef); }
-  setMsg('继续游戏中');
+  setMsg(t('msg.resume'));
 }
 mainBtn.addEventListener('click',function(){
   if(!running) startGame();
@@ -929,7 +937,7 @@ cv.addEventListener('touchend',function(e){
 },{passive:true});
 
 /* ---------- 版本与自动更新 ---------- */
-var APP_VERSION='0.8.1';
+var APP_VERSION='0.8.2';
 (function(){
   var inv=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke;
   if(!inv) return;
@@ -937,16 +945,16 @@ var APP_VERSION='0.8.1';
   function showBar(text,btnText){
     var bar=document.getElementById('updateBar'); bar.style.display='block';
     document.getElementById('updateText').textContent=text;
-    var b=document.getElementById('updateBtn'); b.textContent=btnText||'立即更新'; return b;
+    var b=document.getElementById('updateBtn'); b.textContent=btnText||t('up.now'); return b;
   }
   function doInstall(){
-    showBar('正在下载更新…','更新中…');
-    inv('install_update').then(function(){ showBar('更新完成，正在重启…',''); }).catch(function(err){
-      showBar('更新失败：'+err,'重试'); document.getElementById('updateBtn').onclick=doInstall;
+    showBar(t('up.downloading'),t('up.installing'));
+    inv('install_update').then(function(){ showBar(t('up.done'),''); }).catch(function(err){
+      showBar(t('up.fail')+err,t('up.retry')); document.getElementById('updateBtn').onclick=doInstall;
     });
   }
   inv('check_update').then(function(upd){
-    if(upd){ var b=showBar('发现新版本 v'+upd.version+(upd.notes?' · '+upd.notes:''),'立即更新'); b.onclick=doInstall; }
+    if(upd){ var b=showBar(t('up.new',{v:upd.version,note:upd.notes?' · '+upd.notes:''}),t('up.now')); b.onclick=doInstall; }
   }).catch(function(){});
   setTimeout(function(){},0);
 })();
@@ -1015,13 +1023,38 @@ window.addEventListener('blur',function(){ if(running&&!paused) pauseGame(); });
 })();
 
 applyTheme();
-refreshForGame();
+
+/* ---------- 语言切换 ---------- */
+function applyLang(lang){
+  LANG = (lang==='en')?'en':'zh';
+  try{ localStorage.setItem('memo_lang', LANG); }catch(e){}
+  document.documentElement.lang = LANG==='zh'?'zh-CN':'en';
+  document.title = LANG==='zh'?'摸鱼小游戏盒':'MemoBox';
+  var sl=document.getElementById('scoreLabel'), bl=document.getElementById('bestLabel'), lb=document.getElementById('langBtn');
+  if(sl) sl.textContent=t('ui.score'); if(bl) bl.textContent=t('ui.best');
+  if(lb) lb.textContent=t('lang.btn');
+  var tabs=document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){ var tb=tabs[i]; if(tb.dataset && tb.dataset.t) tb.title=t(tb.dataset.t); }
+  if(runState==='ready'||runState==='over'){
+    refreshForGame();
+  } else {
+    stateEl.textContent=t('state.'+runState);
+    mainBtn.textContent=t(runState==='running'?'btn.pause':(runState==='paused'?'btn.resume':'btn.start'));
+    keysHint.innerHTML=t('hint.'+game);
+    applyTheme();
+    if(runState==='paused') setMsg(t('msg.paused'));
+    else if(runState==='running') setMsg(t('p.'+game));
+  }
+}
+document.getElementById('langBtn').addEventListener('click',function(){ applyLang(LANG==='zh'?'en':'zh'); });
+applyLang(LANG);
+
 (function(){
   try{
     if(!localStorage.getItem('moyu_first_tip')){
-      setMsg('第一次玩？按 Alt+T 一键隐藏/显示');
+      setMsg(t('tip.first'));
       localStorage.setItem('moyu_first_tip','1');
-      setTimeout(function(){ if(!running) setMsg('点「开始」开玩，帮助在下方'); }, 4000);
+      setTimeout(function(){ if(!running) setMsg(t('tip.ready')); }, 4000);
     }
   }catch(e){}
 })();

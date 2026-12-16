@@ -1,11 +1,11 @@
 {
-  "version": "0.8.1",
-  "notes": "开源首发：10款小游戏、系统托盘兜底、Alt+T一键隐藏、自动更新",
-  "pub_date": "2026-12-16T19:01:38+08:00",
+  "version": "0.8.2",
+  "notes": "中英双语界面（HUD 中/EN 切换，首次按系统语言自动选择）；修复与打磨",
+  "pub_date": "2026-12-16T19:34:24+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFRkcW1RWkE2R2hJSlk5MGZlTThaeC9rNDhyMjRlUkdXaFBNaW1PNjYzTTg1UzcyTlNsL3kvTGpoTXpYNHQvZFY4U2tkazRIU0RJcG0rVDRndXJVZ1FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE4ODgwCWZpbGU6TWVtb0JveF8wLjguMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC44LjEKSU1qNE82TjRlK2pac1pCSDRyUUY2MmFLTm51bWhjeFcxZXFQaFZqMW5JdytrK040eHZkMmowN0pnWERPV2gxWm10aFpjZHREVGZzVGFyTHBLaHd0QXc9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.8.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFp3Zkh2czU4bWdwTmdXM3RaYnB5OTZSaXVydmdpLzNoSVIraDJqdnZSVmtTSW1iUGVDbzBrTi8zRThCOVl1amFYdWpPTVkwQlhsd3lHYXJtUHFIb2d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIwODQ3CWZpbGU6TWVtb0JveF8wLjguMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC44LjIKeG40cFpoeDRtUkt4V0dKSGxtV2p0YnhycEF6dGF5Mk5uUjg5NGJQdU8wRmVQanAxcGw4STFiaHRVM0N2S2hld3lKVXd6VjE1Nk1NdXZudEo4cnl0QlE9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.8.2_x64-setup.exe"
     }
   }
 }
