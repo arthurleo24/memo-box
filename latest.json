@@ -1,11 +1,11 @@
 {
-  "version": "0.9.0",
-  "notes": "英文版窗口标题与重开按钮修复；记住上次游戏；失焦自动变淡；新增 CHANGELOG 更新历史",
-  "pub_date": "2026-12-16T19:46:09+08:00",
+  "version": "0.9.1",
+  "notes": "横幅修复",
+  "pub_date": "2026-12-16T19:57:41+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFJTdmhxQWNtRFZ2VkpVU01PVmpQNEI0RW9uZmU3Z2d6VVQrRW1hU0ZOZjJkc0tVWkYvRHcyQTlEWUhVSGtOQmlEZFFLYVVxL25sVG80L0VCZEhDMWcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIxNTU1CWZpbGU6TWVtb0JveF8wLjkuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC45LjAKK3hkT0lrQ1RhOUk1OUV3Ui9iY09SUEd6UHRob1VmZjFGNjV4eWV6b3dpVmtJemp0OXV1dEo3dndtQjFNRHdFT3Z0UDAvdU55SE5ySlAxQlArM0hqQlE9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.9.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFF6YWtwd3ZmN3dJdlhWUWd1TWt4Qnpma1BlQ3Y3a2ExejFiZmJoekdaeC83YzQrZkNuR3BZbmEwVW94UEtxYkJxckt4SlVlUWpsbnExUmFsNkNPZmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIyMjM0CWZpbGU6TWVtb0JveF8wLjkuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC45LjEKbENEZ20wRWVQV2tXYmQ1TzVocG1iMVJKd2ZhUTM1Q2w5VWppVFVueVZJSnk0alZCcmhtOFI2WEZLTW40aFZaSFM5UmtxUHR1SFN1ZnNIbGRWVjN0RHc9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.9.1_x64-setup.exe"
     }
   }
 }
