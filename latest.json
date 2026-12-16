@@ -1,11 +1,11 @@
 {
-  "version": "0.8.2",
-  "notes": "中英双语界面（HUD 中/EN 切换，首次按系统语言自动选择）；修复与打磨",
-  "pub_date": "2026-12-16T19:34:24+08:00",
+  "version": "0.9.0",
+  "notes": "英文版窗口标题与重开按钮修复；记住上次游戏；失焦自动变淡；新增 CHANGELOG 更新历史",
+  "pub_date": "2026-12-16T19:46:09+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFp3Zkh2czU4bWdwTmdXM3RaYnB5OTZSaXVydmdpLzNoSVIraDJqdnZSVmtTSW1iUGVDbzBrTi8zRThCOVl1amFYdWpPTVkwQlhsd3lHYXJtUHFIb2d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIwODQ3CWZpbGU6TWVtb0JveF8wLjguMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC44LjIKeG40cFpoeDRtUkt4V0dKSGxtV2p0YnhycEF6dGF5Mk5uUjg5NGJQdU8wRmVQanAxcGw4STFiaHRVM0N2S2hld3lKVXd6VjE1Nk1NdXZudEo4cnl0QlE9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.8.2_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFJTdmhxQWNtRFZ2VkpVU01PVmpQNEI0RW9uZmU3Z2d6VVQrRW1hU0ZOZjJkc0tVWkYvRHcyQTlEWUhVSGtOQmlEZFFLYVVxL25sVG80L0VCZEhDMWcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIxNTU1CWZpbGU6TWVtb0JveF8wLjkuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC45LjAKK3hkT0lrQ1RhOUk1OUV3Ui9iY09SUEd6UHRob1VmZjFGNjV4eWV6b3dpVmtJemp0OXV1dEo3dndtQjFNRHdFT3Z0UDAvdU55SE5ySlAxQlArM0hqQlE9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.9.0_x64-setup.exe"
     }
   }
 }
