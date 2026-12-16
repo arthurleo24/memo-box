@@ -42,6 +42,14 @@ fn toggle_window(app: &AppHandle) {
 }
 
 #[tauri::command]
+fn set_window_title(app: AppHandle, title: String) -> Result<(), String> {
+    if let Some(win) = app.get_webview_window("main") {
+        win.set_title(&title).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
 fn hide_window(app: AppHandle) {
     let _ = app.emit("moyu-hidden", ());
     if let Some(win) = app.get_webview_window("main") {
@@ -100,7 +108,7 @@ fn main() {
             let _ = build_tray(app);
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![check_update, install_update, hide_window])
+        .invoke_handler(tauri::generate_handler![check_update, install_update, hide_window, set_window_title])
         .run(tauri::generate_context!())
         .expect("error while running moyu-box");
 }
