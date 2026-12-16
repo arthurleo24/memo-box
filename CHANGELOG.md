@@ -3,6 +3,18 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v0.9.3 — 2026-12-16
+
+### English
+- Window height increased to 416px so the two-line shortcut hint and card bottom are no longer clipped.
+- Update dialog now uses a solid high-contrast card with a darker backdrop; underlying UI no longer bleeds through.
+- Minor spacing polish on the card and hint area.
+
+### 中文
+- 窗口高度调整到 416，底部两行快捷键提示完整显示，卡片底部不再贴边/被裁；
+- 更新弹窗改为高对比实底卡片 + 更深遮罩，底下文字不再透出；
+- 卡片与提示区间距微调，整体更稳。
+
 ## v0.9.2 — 2026-12-16
 
 ### English
