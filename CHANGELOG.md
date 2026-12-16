@@ -3,6 +3,20 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.0.0 — 2026-12-16
+
+### English
+- **New games**: Sokoban (3 levels) and Sliding Puzzle 3×3 — now **12 mini-games** in total.
+- Cross-language layout locked: fixed-height HUD, button row, and two-line hint area so Chinese and English UIs align to the pixel; HUD state label stays centered and the language switch has a fixed corner slot.
+- Game switcher is now a compact 6×2 icon dock to fit 12 games; canvas resized slightly (228px) to keep the window small (308×428).
+- New i18n strings for both games; all 12 games pass regression tests in both languages.
+
+### 中文
+- **新增游戏**：推箱子（3 关）、数字华容道 3×3，共 **12 款**；
+- 中英文布局完全对齐：HUD、按钮行、底部两行提示都改成固定高度，切换语言不再出现 2–3px 的上下漂移；状态文字固定居中，语言按钮固定右上角；
+- 游戏切换栏改为 6×2 紧凑图标底座，画布微调到 228 以保持小窗（308×428）；
+- 两款新游戏补齐中英文文案，12 款游戏双语回归测试全部通过。
+
 ## v0.9.3 — 2026-12-16
 
 ### English
