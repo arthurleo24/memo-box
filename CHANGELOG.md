@@ -1,0 +1,72 @@
+# Changelog / 更新历史
+
+All notable changes to MemoBox are documented here.  
+Each entry also corresponds to a GitHub Release with downloadable assets.
+
+## v0.9.0 — 2026-12-16
+
+### English
+- Fixed window title bar staying Chinese in English mode; title now switches between **MemoBox** and **摸鱼小游戏盒**.
+- Fixed the Restart button showing Chinese in English mode.
+- Remember the last selected game between launches.
+- Window dims to 72% opacity when unfocused (and pauses running games) — less conspicuous at a glance.
+- Added this CHANGELOG.
+
+### 中文
+- 修复英文模式下窗口标题栏仍显示中文：标题现在随语言切换 **MemoBox / 摸鱼小游戏盒**；
+- 修复英文模式下“重开”按钮未翻译；
+- 记住上次选择的游戏，下次启动直接进入；
+- 窗口失焦时自动变淡到 72% 不透明度并暂停游戏，更隐蔽；
+- 新增本更新历史文件。
+
+## v0.8.2 — 2026-12-16
+
+- **Bilingual UI**: English / 简体中文 toggle in the HUD; all labels, hints, canvas text, and game messages switch instantly; follows system language on first launch. / 中英文界面切换，首次按系统语言自动选择。
+
+## v0.8.1 — 2026-12-16
+
+- First public GitHub release, MIT licensed, English & Chinese READMEs with artwork. / GitHub 开源首发，MIT 协议，中英文 README。
+- 10 mini-games, tray fallback, global Alt+T hide/show, auto-pause, auto-update via GitHub Releases. / 10 款小游戏、托盘兜底、Alt+T 整窗隐藏、自动暂停、GitHub Releases 自动更新。
+
+## v0.7.2 — 2026-12-16
+
+- Restored Tetris after a refactor removed it. / 补回俄罗斯方块。
+- Auto-pause when the window loses focus or is hidden. / 失焦或隐藏自动暂停。
+- All 10 games pass pause/resume/restart regression tests. / 10 款游戏统一暂停/继续/重开。
+
+## v0.7.1 — 2026-12-16
+
+- Fixed 2048 board clipping. / 修复 2048 格子裁切。
+- Fixed Minesweeper right-click flagging (double-trigger). / 修复扫雷右键插旗。
+- Unified pause/resume/restart behavior across all games. / 统一全部游戏暂停与重开。
+- Breakout difficulty scales per level: more rows, faster ball, shorter paddle. / 打砖块逐关加难。
+
+## v0.7.0 — 2026-12-16
+
+- Added Memory Match, Sky Shooter, Gomoku (vs AI), Flappy Bird, Sudoku 4×4. / 新增记忆翻牌、打飞机、五子棋人机、Flappy 小鸟、数独 4×4。
+- Removed Whack-a-Mole. / 移除打地鼠。
+- Renamed executable to `memo-box.exe` to refresh the taskbar icon cache. / 改名刷新图标缓存。
+
+## v0.6.0 — 2026-12-16
+
+- Added Tetris; compact dock with SVG game icons; removed manual update button (auto-check only). / 新增俄罗斯方块、SVG 图标切换、仅自动检查更新。
+
+## v0.5.0 — 2026-12-16
+
+- Removed top brand bar; calculator-style office icon; Alt+T hint moved to the persistent footer. / 去顶栏、办公计算器图标、Alt+T 提示常驻底部。
+
+## v0.4.0 — 2026-12-16
+
+- Minimal 308×420 frosted-glass card, follows system light/dark theme, original icon, icon-only game switcher. / 极简透明小窗、跟随系统主题、图标式切换。
+
+## v0.3.0 — 2026-12-16
+
+- Global Alt+T hides/restores the whole window; transparent glass background. / Alt+T 全局整窗隐藏、透明磨砂底色。
+
+## v0.2.0 — 2026-12-16
+
+- Four games: Snake, 2048, Minesweeper, Breakout; Esc boss key; local high scores; first signed updater build. / 四款游戏、Esc 老板键、本地最高分、签名更新链路。
+
+## v0.1.0 — 2026-12-16
+
+- Initial prototype: Snake only. / 首个原型：贪吃蛇。
