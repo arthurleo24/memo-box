@@ -1,11 +1,11 @@
 {
-  "version": "0.9.2",
-  "notes": "修复重开按钮翻译\n英文提示排版 · 新增更新弹窗",
-  "pub_date": "2026-12-16T20:08:51+08:00",
+  "version": "0.9.3",
+  "notes": "底部提示不再裁切 · 小窗高度 416\n更新弹窗改为高对比卡片",
+  "pub_date": "2026-12-16T20:19:06+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFZLWjZ5NUZzMy9iak9VY3diQ0FRNlVLdzNhODErK3JjanZib05LbTd5d1oyTEVxQXl1SDlKbFNySTRsM0ZBcjhPSE1YdTdZWDBzdTJjSEdNUGNQSmdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIyOTA5CWZpbGU6TWVtb0JveF8wLjkuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC45LjIKYU41OUJucEFKNTlRcGZSYktjQ1N0N3JteUgybjl1OUNRY3NhMisrS2hUcW1sbksyeHR1WmV3ZEVHd0xyZGpmUnl2N3hjeUdGTTF5Tk8yK2hIdGZkRGc9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.9.2_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaGExdUo0TDhmalNZYWxnTngxTTZXMGFjbmlqSHNkRzYzVVd3S3ZWTVRhbEN5a01kdjdPcFNlVUR2WHRjRmcwcWwyMnNRRjVyTkZGWjVia0NzTExPc3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIzNTIyCWZpbGU6TWVtb0JveF8wLjkuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MC45LjMKSEhPMEJRWUNhdHZ0MmtYVjFNQlFQaXdOS0MvclhkeUlWTGdEMk1HbEFmT2R1dm9zOHh5RktlWVIveUpwUHM2OVFYUEM2ajdnYUhsRS9mOXB4cjFKQXc9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.9.3_x64-setup.exe"
     }
   }
 }
