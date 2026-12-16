@@ -1,11 +1,11 @@
 {
-  "version": "0.9.3",
-  "notes": "底部提示不再裁切 · 小窗高度 416\n更新弹窗改为高对比卡片",
-  "pub_date": "2026-12-16T20:19:06+08:00",
+  "version": "1.0.0",
+  "notes": "新增推箱子、数字华容道 3×3\n中英文布局对齐 · 共 12 款游戏",
+  "pub_date": "2026-12-16T20:30:56+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaGExdUo0TDhmalNZYWxnTngxTTZXMGFjbmlqSHNkRzYzVVd3S3ZWTVRhbEN5a01kdjdPcFNlVUR2WHRjRmcwcWwyMnNRRjVyTkZGWjVia0NzTExPc3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIzNTIyCWZpbGU6TWVtb0JveF8wLjkuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MC45LjMKSEhPMEJRWUNhdHZ0MmtYVjFNQlFQaXdOS0MvclhkeUlWTGdEMk1HbEFmT2R1dm9zOHh5RktlWVIveUpwUHM2OVFYUEM2ajdnYUhsRS9mOXB4cjFKQXc9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_0.9.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFdPOWFISGdaNE1Tc3p5YURSTmdaOHU1VUJNUW1WRjFXU2F3MEZVcldKV25VR1JBd2xNeFJCRTJiMlZOT1hUcGZSWk5hTkFFeTdrWjJld1ZEZkJ1ZFFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDI0MjMwCWZpbGU6TWVtb0JveF8xLjAuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjAKMTBMN1plUEhzWUY3SGdwOTQwVmJUQVM3VGhxNkovekt2b2ttZEJQM3RxdytFOVlKNVJyQU82cmp1R2JSNDFYa1FrdWV0MEJ3alR6Ny9ETDY5QzBuRFE9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_1.0.0_x64-setup.exe"
     }
   }
 }
