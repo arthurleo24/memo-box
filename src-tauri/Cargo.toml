@@ -1,6 +1,6 @@
 [package]
 name = "memo-box"
-version = "0.9.3"
+version = "1.0.0"
 description = "摸鱼小游戏盒 - 小窗摸鱼合集"
 authors = ["DollarPet"]
 edition = "2021"
