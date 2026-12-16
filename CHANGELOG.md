@@ -3,6 +3,18 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v0.9.2 — 2026-12-16
+
+### English
+- Fixed the Restart button showing the literal key `btn.restart`.
+- Reformatted the bottom hint into two tidy lines in both languages.
+- Replaced the update banner with a centered modal dialog: version, update notes, progress status, and clear **Later / Update now** buttons.
+
+### 中文
+- 修复中文/英文下“重开”按钮显示为 `btn.restart` 的问题；
+- 底部操作提示改为规整的两行排版；
+- 更新提示改为窗口内居中弹窗：展示新版本号、更新内容、下载安装进度，按钮改为「稍后 / 立即更新」。
+
 ## v0.9.1 — 2026-12-16
 
 ### English
