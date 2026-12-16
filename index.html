@@ -21,6 +21,8 @@
     --active-text: #fff;
     --btn-secondary: rgba(243,244,246,.9);
     --shadow: 0 10px 28px rgba(15,23,42,.14);
+    --modal-bg: #ffffff;
+    --modal-border: rgba(15,23,42,.10);
     --btn-shadow: 0 4px 12px rgba(249,115,22,.32);
   }
   @media (prefers-color-scheme: dark) {
@@ -35,6 +37,8 @@
       --tab-hover: rgba(255,255,255,.08);
       --btn-secondary: rgba(51,65,85,.8);
       --shadow: 0 10px 30px rgba(0,0,0,.42);
+      --modal-bg: #111827;
+      --modal-border: rgba(255,255,255,.12);
     }
   }
   html[data-theme="dark"] {
@@ -48,10 +52,12 @@
     --tab-hover: rgba(255,255,255,.08);
     --btn-secondary: rgba(51,65,85,.8);
     --shadow: 0 10px 30px rgba(0,0,0,.42);
+    --modal-bg: #111827;
+    --modal-border: rgba(255,255,255,.12);
   }
   body { font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif; color:var(--ink);
          height:100vh; width:100vw; overflow:hidden; display:flex; flex-direction:column; align-items:center;
-         justify-content:center; padding:4px 8px; gap:5px; -webkit-font-smoothing:antialiased; }
+         justify-content:center; padding:4px 8px 8px; gap:5px; -webkit-font-smoothing:antialiased; }
   .tabs { display:flex; align-items:center; gap:2px; justify-content:center; padding:3px;
           background:var(--dock-bg); border:1px solid var(--card-border); border-radius:12px;
           backdrop-filter:blur(10px); box-shadow:0 2px 8px rgba(0,0,0,.08); max-width:288px; flex-wrap:wrap; }
@@ -61,7 +67,7 @@
   .tab.active { color:var(--active-text); background:linear-gradient(135deg,var(--active-a),var(--active-b));
                 box-shadow:var(--btn-shadow); }
   .tab svg { width:14px; height:14px; display:block; }
-  .wrap { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:8px 10px 7px;
+  .wrap { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:8px 10px 9px;
           box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; gap:4px;
           width:288px; backdrop-filter:blur(14px) saturate(1.2); }
   .hud { display:flex; justify-content:space-between; width:248px; font-size:11px; color:var(--muted);
@@ -77,13 +83,13 @@
   button.act:hover { filter:brightness(1.06); }
   button.act.secondary { background:var(--btn-secondary); color:var(--ink); box-shadow:none; border:1px solid var(--card-border); font-weight:600; }
   button.act:active { transform:scale(.95); }
-  .keys { font-size:9.5px; color:var(--muted); text-align:center; line-height:1.55; max-width:266px; }
+  .keys { font-size:9.5px; color:var(--muted); text-align:center; line-height:1.5; max-width:266px; margin-top:1px; }
   .keys b { color:#fb923c; font-weight:700; }
   #langBtn { margin-left:2px; border:1px solid var(--card-border); background:var(--tab-hover); color:var(--muted); border-radius:6px; font-size:9px; padding:1px 5px; cursor:pointer; line-height:14px; font-family:inherit; }
   #langBtn:hover { color:var(--ink); }
-  #updateMask { display:none; position:fixed; inset:0; z-index:999; background:rgba(15,23,42,.45); backdrop-filter:blur(3px); align-items:center; justify-content:center; padding:14px; box-sizing:border-box; }
+  #updateMask { display:none; position:fixed; inset:0; z-index:999; background:rgba(2,6,23,.55); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:14px; box-sizing:border-box; }
   #updateMask.show { display:flex; }
-  .up-card { width:100%; max-width:270px; background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; box-shadow:var(--shadow); padding:14px 14px 12px; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink); backdrop-filter:blur(18px) saturate(1.3); }
+  .up-card { width:100%; max-width:270px; background:var(--modal-bg); border:1px solid var(--modal-border); border-radius:16px; box-shadow:0 14px 40px rgba(0,0,0,.35); padding:15px 14px 12px; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink); }
   .up-badge { font-size:9px; letter-spacing:1.5px; font-weight:700; color:#f97316; }
   .up-title { font-size:14px; font-weight:700; }
   .up-ver { font-size:11px; color:#f97316; font-weight:700; }
@@ -973,7 +979,7 @@ cv.addEventListener('touchend',function(e){
 },{passive:true});
 
 /* ---------- 版本与自动更新（弹窗式） ---------- */
-var APP_VERSION='0.9.2';
+var APP_VERSION='0.9.3';
 (function(){
   var inv=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke;
   if(!inv) return;
