@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-f97316?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#-download)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/arthurleo24/memo-box/main/latest.json&query=$.version&label=Version&color=f97316&style=flat-square)](https://github.com/arthurleo24/memo-box/releases/latest)
-[![10 Games](https://img.shields.io/badge/Games-10-10b981?style=flat-square)](#-10-mini-games)
+[![10 Games](https://img.shields.io/badge/Games-12-10b981?style=flat-square)](#-12-mini-games)
 [![Built with Tauri](https://img.shields.io/badge/Built%20with-Tauri%202-24c8db?style=flat-square)](https://tauri.app)
 
 <img src="docs/banner.png" alt="MemoBox banner" width="860" />
@@ -32,14 +32,14 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_0.9.3_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
+| **MemoBox_1.0.0_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
 | **memo-box.exe** | Portable single executable (if WebView2 is already installed) |
 
 **Requirements:** Windows 10 / 11 (64-bit). Windows 11 ships with WebView2; most Windows 10 machines already have it, and the installer will guide you if it is missing.
 
 ---
 
-## 10 Mini-Games
+## 12 Mini-Games
 
 A row of monochrome line icons - hover to see the name. Pure rules, no IAP, no energy bars.
 
