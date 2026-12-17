@@ -3,6 +3,24 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.1.0 — 2026-12-17
+
+### English
+- **Difficulty selector** for all 12 games: Easy / Normal / Hard pills appear in the ready row; each game remembers its own setting.
+- **Endless progression**: Breakout, Minesweeper, Tetris, Sky Shooter, Flappy, Gomoku, Memory, Sudoku and Sliding Puzzle now have levels/rounds that keep going and scale up.
+- **Sudoku upgraded**: dynamic 4×4 / 6×6 / 9×9 boards (6 / 14 / 34 blanks) with a real generator instead of only 1-4.
+- **Sliding Puzzle upgraded**: 3×3 / 4×4 / 5×5 boards with deeper shuffles; endless rounds.
+- **Sokoban**: 3 handcrafted levels for each difficulty (easy / normal / hard packs).
+- Fixed an internal bug where the `gameOver` parameter shadowed the translation function.
+
+### 中文
+- **12 款游戏全部支持难度选择**：准备行直接选 简单 / 普通 / 困难，每款独立记忆；
+- **无尽关卡/轮次**：打砖块、扫雷、俄罗斯方块、打飞机、Flappy、五子棋、记忆翻牌、数独、数字华容道均可持续升级加难；
+- **数独大升级**：4×4 / 6×6 / 9×9 动态棋盘（6 / 14 / 34 个空），真正生成器出题；
+- **数字华容道大升级**：3×3 / 4×4 / 5×5 棋盘，越难越大、打乱更多；
+- **推箱子**：每个难度 3 个手工关卡；
+- 修复 gameOver 参数名遮蔽翻译函数的内部 bug。
+
 ## v1.0.3 — 2026-12-17
 
 ### English
