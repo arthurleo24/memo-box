@@ -32,7 +32,7 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_1.3.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
+| **MemoBox_1.3.1_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
 
 **Requirements:** Windows 10 / 11 (64-bit) with WebView2 (included in Windows 11, preinstalled on most Windows 10 machines).
 
