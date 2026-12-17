@@ -5,3 +5,7 @@ src-tauri/gen/
 .DS_Store
 Thumbs.db
 MemoBox_*_portable.exe
+MemoBox_*.exe.new
+cos_upload/
+github_latest.json
+.shots_tmp/

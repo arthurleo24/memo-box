@@ -2,168 +2,208 @@
 
 [**English**](README.md) | [简体中文](README.zh-CN.md)
 
-<img src="docs/icon.png" width="110" alt="MemoBox icon" />
+<img src="docs/icon.png" width="96" alt="MemoBox icon" />
 
 # MemoBox
 
-**A tiny translucent mini-game box tucked into the corner of your desktop**
+**A tiny stealth mini-game box for your desktop.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f97316?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#-download)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#download)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/arthurleo24/memo-box/main/latest.json&query=$.version&label=Version&color=f97316&style=flat-square)](https://github.com/arthurleo24/memo-box/releases/latest)
-[![10 Games](https://img.shields.io/badge/Games-14-10b981?style=flat-square)](#-14-mini-games)
+[![Games](https://img.shields.io/badge/Games-14-10b981?style=flat-square)](#the-14-mini-games)
+[![Portable](https://img.shields.io/badge/Portable-single%20exe%20%C2%B7%209.3%20MB-8b5cf6?style=flat-square)](#download)
 [![Built with Tauri](https://img.shields.io/badge/Built%20with-Tauri%202-24c8db?style=flat-square)](https://tauri.app)
 
-<img src="docs/banner.png" alt="MemoBox banner" width="860" />
+<img src="docs/banner-en.png" alt="MemoBox — a tiny stealth mini-game box for your desktop" width="880" />
 
 </div>
 
-## What is this
+## What is MemoBox?
 
-A **minimal, semi-transparent mini-game collection** that looks like an ordinary office utility: a **308 x 460** frosted-glass card that follows your system light/dark theme, wears a plain calculator icon, makes no sound, and works completely offline.
+MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in the corner of your desktop and looks like an ordinary office utility. It packs **14 complete mini-games** — each with three difficulties and endless levels — into a single ~9 MB portable executable.
 
-> Play for two minutes between tasks. When someone walks up, press **Alt+T** and the whole window vanishes; press again to bring it back. Games auto-pause when the window loses focus or is hidden, so you never come back to a Game Over.
+> **The one-minute pitch:** play for two minutes between tasks. Move the pointer off the window and it hides itself — **paused, with your exact progress kept**. Someone walks up? Press **Alt+T** and the whole window vanishes; press again and you are right back at the same move. Games auto-pause whenever the window loses focus, so you never come back to a *Game Over*.
+
+### Highlights
+
+- **14 games, 3 difficulties each** — Snake, 2048, Minesweeper, Breakout, Tetris, Memory Match, Sky Shooter, Gomoku vs AI, Flappy Bird, Sudoku, Sokoban, Sliding Puzzle, Word Builder and Character Merge.
+- **Quiet by design** — no sound, no ads, no account, no pop-ups; plays fully offline; the title bar always reads `MemoBox` and the icon is a plain calculator.
+- **Stealth that never costs you a run** — turn on *Auto-hide on mouse leave* (0.3–2.0 s delay) and the window hides the moment your pointer leaves, pausing the game first so **not a single move is lost**. Prefer a manual exit? A global panic key (default `Alt+T`, five presets), `Esc` to hide, window opacity 55–100%, always-on-top and start-minimized-to-tray.
+- **Looks like it belongs** — a frosted-glass card that follows your system light / dark theme, a slim dock with 6 pinned games + `⋯`, and a fully bilingual UI (**English / 中文**) with one-click switching.
+- **No installation** — one portable `.exe`: no setup, no registry writes, no admin rights. It updates itself in place after verifying the SHA-256.
+
+---
+
+## Screenshots
+
+<div align="center">
+<img src="docs/showcase-en.png" alt="MemoBox screenshots — English UI" width="860" />
+</div>
+
+<details>
+<summary><b>Every screen has a 中文 version too — click to preview</b></summary>
+<br />
+<div align="center">
+<img src="docs/showcase-zh.png" alt="MemoBox 中文界面截图" width="860" />
+</div>
+</details>
 
 ---
 
 ## Download
 
-Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/releases/latest)**:
-
-| File | Description |
-|---|---|
-| **MemoBox_1.8.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
-
-**Requirements:** Windows 10 / 11 (64-bit) with WebView2 (included in Windows 11, preinstalled on most Windows 10 machines).
-
-**Auto-update without installers:** the portable exe checks `latest.json`, downloads the new portable exe, verifies its SHA-256, then swaps itself after exit and restarts in place.
-
----
-
-## 14 Mini-Games
-
-A row of monochrome line icons - hover to see the name. Pure rules, no IAP, no energy bars.
-
-| | Game | How to play |
+| Source | Link | Best for |
 |---|---|---|
-| 🐍 | **Snake** | Arrow keys / WASD to turn; Hard adds rocks every 50 points |
-| 🔢 | **2048** | Arrow keys / WASD to merge tiles; Hard has more 4s and an extra tile every 8 moves |
-| 💣 | **Minesweeper** | Left-click to dig (first click safe), right-click to flag; board grows 9×9 → 11×11 → 12×12 with rising mine density |
-| 🧱 | **Breakout** | Mouse paddle, click to launch; each level adds rows, speed, shorter paddle; steel 2-hit bricks and moving bricks from mid levels |
-| 🧩 | **Tetris** | Left/Right move, Up rotate, Down soft drop, Space hard drop; garbage rows from level 3 (Hard from level 2) |
-| 🃏 | **Memory Match** | Easy 3×2 / Normal 4×3 / Hard 4×5; peek time shortens on harder tiers |
-| ✈ | **Sky Shooter** | Auto-fire, Left/Right or A/D; enemies curve from level 3 and shoot back from level 6 |
-| ⚫ | **Gomoku (vs AI)** | 9×9 / 11×11 / 13×13; hover ghost cursor and last-move marker; local α-β engine (Hard 6-ply) |
-| 🐤 | **Flappy Bird** | Space / click to flap; Hard pipes sway after 10 points |
-| 🔢 | **Sudoku** | Easy 4×4 / Normal 6×6 / Hard 9×9 with 50 blanks; every puzzle is guaranteed to have a unique solution |
-| 📦 | **Sokoban** | 6 handcrafted levels per difficulty; after clearing all 6 the pack reshuffles into endless rounds |
-| 🧩 | **Sliding Puzzle** | Easy 3×3 / Normal 4×4 / Hard 5×5 with deeper shuffles |
-| 🔤 | **Word Builder** | Read the clue and build a 4-character Chinese idiom or 4-letter English word from shuffled tiles with decoys |
-| 合 | **Character Merge** | Top shows a short poem or passage with orange target characters (or English words). Tap two tiles to merge a target character (some Hard targets use 3 parts); in English mode tap letters to spell the orange words. Wrong picks shake and clear; hints glow a correct set of tiles (2 / 2 / 1 per level); hints reset each level. **65 classic Chinese poems and 49 English lines**, endless shuffled levels |
+| **Tencent COS** (recommended) | **[MemoBox_1.8.0_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.8.0_portable.exe)** | Mainland China — fast direct download, and the primary update source |
+| **GitHub Releases** | [Latest release](https://github.com/arthurleo24/memo-box/releases/latest) | Mirror, release notes & version history |
 
----
-
-## Preview
-
-<div align="center">
-<img src="docs/preview.png" alt="MemoBox preview" width="480" />
-</div>
-
----
-
-## Difficulty & endless levels
-
-Before starting a game, pick **Easy / Normal / Hard** in the ready row (each game remembers its choice). All levels are **untimed** — difficulty comes from counts, decoys, and mechanics only. Restart retries the current level; "Play Again" returns to the ready screen.
-
-- **Snake** — speed curves 180/140/100 ms; Hard spawns rocks every 50 points (max 8)
-- **2048** — 4-tile chance 0% / 12% / 35%; Hard injects an extra tile every 8 moves and starts with a 4
-- **Minesweeper** — board 9×9 (Lv1–2) → 11×11 (Lv3–4) → 12×12 (Lv5+); density 12% / 16% / 20%, +0.8% per level (cap 27%); Hard first click protects only that cell
-- **Breakout** — ball speed +18% per level (cap 8.6), paddle shortest 42; rows grow every 2 levels (cap 8); steel 2-hit bricks from Lv4 (Hard Lv3)
-- **Tetris** — drop 820/620/380 ms; garbage rows added on level-up from Lv3 (Hard Lv2)
-- **Memory** — 3×2 / 4×3 / 4×5; mismatch peek 800 / 520 / 380 ms; endless rounds
-- **Sky Shooter** — 5/3/2 lives; spawning and speed scale every 100 pts; curved enemies from Lv3, enemy bullets from Lv6
-- **Gomoku** — 9/11/13 boards; Normal 3-ply, Hard 6-ply α-β search with open-four / broken-three threat evaluation
-- **Flappy** — gap 145/118/90 → floor 74/64/54; speed +0.14 per level; Hard pipes sway after 10 points
-- **Sudoku** — 4×4 (6 blanks) / 6×6 (18) / 9×9 (50 blanks, uniqueness-checked)
-- **Sokoban** — 6 handcrafted levels per difficulty (BFS-verified); after clearing, **endless randomly generated levels** (reverse-pull generator, always solvable; Easy 2 boxes, Normal 2–3, Hard 3–4)
-- **Sliding Puzzle** — 3×3 / 4×4 / 5×5 with 35 / 120 / 260 shuffles
-- **Word Builder** — unchanged (4-slot idioms / 4-letter words, 2/4/6 decoys)
-- **Character Merge** — Easy 3 targets + 1 decoy; Normal 5 targets + 3 decoys; Hard 7 targets (one 3-part) + 5 decoys + 1 hint. English: 3 shortest words, 5 words, all words + 1 decoy letter. 65 Chinese poems + 49 English lines
-
----
-
-## Stealth essentials
-
-| Action | Effect |
-|---|---|
-| **Panic key** | Default **Alt+T** (customizable in Settings: Alt+T / Alt+Q / Alt+M / Ctrl+Shift+X / Alt+Shift+M): hides the whole window and auto-pauses; press again to restore. Tray icon is the fallback |
-| **Esc** | Hide window (or close an open dialog first) |
-| **Space** | Pause / resume (in Flappy, Space flaps) |
-| **R** | Restart the current level |
-| **? button** | Rules card for the current game with difficulty details |
-| **Favorites dock** | Only 6 pinned icons are visible by default; `⋯` opens the full 14-game list where you can pin any 7 (less conspicuous) |
-| **Settings (gear)** | Start minimized to tray · Always on top · **Auto-hide on mouse leave** (optional; delay 0.3 / 0.6 / 1.0 / 1.5 / 2.0 s, pauses first) · Window opacity 55–100% · Theme (System / Light / Dark) · Panic key |
-| Window loses focus | Running game pauses automatically, canvas shows a paused card, and the window fades to 72% of your chosen opacity |
-| High scores | Saved per game **and per difficulty** |
-| Tray icon | Left-click toggles visibility; right-click menu has Show/Hide and Quit |
-
-- Fixed small size (308×460, canvas 264×264), frosted glass lets the window behind show through;
-- Silent by default, no account, no pop-up ads, no registry writes; window title is always `MemoBox`;
-- Calculator icon and `memo-box` process name keep it inconspicuous.
-
----
-
-## Auto Update (GitHub Releases)
-
-On launch, MemoBox checks `latest.json`:
-
-1. If a newer release exists, an update dialog shows the new version and notes;
-2. Click **Update now** -> downloads the new portable exe -> verifies SHA-256 -> replaces itself and restarts;
-3. If there is no update or the network is unreachable, it **skips silently**;
-4. Office intranets that block GitHub simply will not update there; the app keeps working, and it will pick up the update next time you are on a network with GitHub access.
+**Requirements:** Windows 10 / 11 (64-bit) with WebView2 — built into Windows 11 and preinstalled on most Windows 10 machines.  
+**Size:** 9.27 MB, single portable executable.  
+**First launch:** the build is not code-signed, so SmartScreen may say *"Windows protected your PC"* → **More info → Run anyway**.
 
 <details>
-<summary><b>Publishing a new version (maintainers)</b></summary>
+<summary><b>What exactly gets installed?</b></summary>
 
-1. Bump the version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, and `APP_VERSION` in `index.html`;
-2. Build with the update signing key (exact commands are in [README.zh-CN.md](README.zh-CN.md)), producing the installer and `.sig`;
-3. Run `python publish_update.py --github arthurleo24/memo-box "release notes"` to generate `latest.json`;
-4. Run `release.ps1` or manually create a GitHub Release uploading the installer, `.sig`, `latest.json`, and portable exe;
-5. Existing installs will offer the update on their next launch.
-
-> The private signing key lives only at `~/.tauri/moyu-box.key` on the maintainer machine and is **never committed**. The public key is embedded in the client for signature verification.
+Nothing. MemoBox is a single `.exe`. It writes no registry keys and needs no admin rights. The only things it creates are its own `settings.json` in the Tauri app-config folder and a few `localStorage` keys inside the embedded WebView. Delete the exe and it is gone.
 
 </details>
 
 ---
 
-## Changelog
+## The 14 mini-games
 
-See [CHANGELOG.md](CHANGELOG.md) for the full version history, or browse the [Releases](https://github.com/arthurleo24/memo-box/releases) page.
+Every game is **untimed** — difficulty comes from counts, decoys, mechanics and speed only. Pick **Easy / Normal / Hard** before starting; each game remembers its own choice, and high scores are stored per game *and* per difficulty.
+
+| # | Game | How it plays | Difficulty differences |
+|---|---|---|---|
+| 1 | 🐍 **Snake** | Arrow keys / WASD to turn | Speed 180 / 140 / 100 ms; Hard spawns rocks every 50 pts (max 8) |
+| 2 | 🔢 **2048** | Slide & merge tiles, with slide / merge / pop animations | 4-spawn chance 0 / 12 / 35%; Hard injects an extra tile every 8 moves |
+| 3 | 💣 **Minesweeper** | Left-click dig (first click safe), right-click flag | Board 9×9 → 11×11 → 12×12; mine density 12 / 16 / 20% (+0.8% per level, cap 27%) |
+| 4 | 🧱 **Breakout** | Mouse paddle, click to launch; steel bricks take two hits | Faster ball, more rows and a shorter paddle each level; moving bricks from mid levels |
+| 5 | 🧩 **Tetris** | ←→ move, ↑ rotate, ↓ soft drop, Space hard drop | Drop speed 820 / 620 / 380 ms; garbage rows from Lv3 (Hard Lv2) |
+| 6 | 🃏 **Memory Match** | Flip cards to find pairs; endless rounds | 3×2 / 4×3 / 4×5 grids; mismatch peek 800 / 520 / 380 ms |
+| 7 | ✈ **Sky Shooter** | Auto-fire; ←→ or A/D to dodge | 5 / 3 / 2 lives; curving enemies from Lv3, enemy bullets from Lv6 |
+| 8 | ⚫ **Gomoku vs AI** | Click to place; you are black and move first | 9 / 11 / 13 boards; local α-β engine (Normal 3-ply, Hard 6-ply); ghost cursor & last-move dot |
+| 9 | 🐤 **Flappy Bird** | Space / click to flap | Gap 145 / 118 / 90; Hard pipes sway after 10 points |
+| 10 | 🔢 **Sudoku** | Click a cell and type 1–9; every puzzle has a unique solution | 4×4 (6 blanks) / 6×6 (18 blanks) / 9×9 (50 blanks) |
+| 11 | 📦 **Sokoban** | Push boxes onto targets; `R` restarts the level | 6 handcrafted levels per difficulty, then **endless randomly generated, always-solvable levels** |
+| 12 | 🧩 **Sliding Puzzle** | Click a tile or use the arrow keys | 3×3 / 4×4 / 5×5 with 35 / 120 / 260 shuffles |
+| 13 | 🔤 **Word Builder** | Fill 4 slots from shuffled tiles — 4-character idioms / 4-letter English words | 2 / 4 / 6 decoy tiles |
+| 14 | 合 **Character Merge** | **中文:** merge tiles into the orange target characters of a classic poem or passage. **English (Word Hunt):** spell the orange words of a line from letter tiles | CN: 3 / 5 / 7 targets (Hard includes 3-part characters) · EN: 3 shortest / 5 / all words · hints 2 / 2 / 1 per level · **65 Chinese poems + 49 English lines**, endless |
 
 ---
 
-## Settings & stealth
+## Stealth & controls
 
-Open the gear button in the HUD:/n/n- **Panic key**: pick Alt+T / Alt+Q / Alt+M / Ctrl+Shift+X / Alt+Shift+M; the app tries to register it immediately and reports if it is occupied (falls back to the previous key).
-- **Always on top** and **Start minimized to tray** are stored in the app config folder (`settings.json`), applied by the Rust shell on launch.
-- **Window opacity** and **Theme** (System / Light / Dark) are stored locally and applied instantly.
-- **Mouse-leave auto-hide**: optional toggle plus delay select (0.3–2.0 s, default 0.6 s); hides and pauses the game after the pointer leaves the window.
-- **Dock pins**: in the `⋯` all-games panel, click ☆ to pin/unpin a game in the top dock (3–7 pins).
+| Action | What happens |
+|---|---|
+| **Panic key** (default `Alt+T`) | The whole window hides and the running game pauses. Press again to bring it back exactly as you left it. Presets: `Alt+T`, `Alt+Q`, `Alt+M`, `Ctrl+Shift+X`, `Alt+Shift+M` — a key that is already taken is rejected and the previous one is restored |
+| **Esc** | Closes an open dialog first; otherwise hides the window |
+| **Space** | Pause / resume (in Flappy Bird: flap) |
+| **R** | Restart the current level |
+| **?** | Rules and difficulty card for the current game |
+| **Tray icon** | Left-click toggles the window; right-click → Show / Hide · Quit — the fallback whenever a shortcut is unavailable |
+| **Mouse leaves the window** (optional) | With *Auto-hide on mouse leave* enabled, the game pauses first — progress stays exactly where it was — and the window hides after the chosen delay (0.3–2.0 s). Restore it with the panic key or the tray, then press Space / Resume and carry on from the same move |
+| **Window loses focus** | The game pauses automatically, a paused card appears, and the window fades to 72% of your chosen opacity |
+
+### Settings (gear icon)
+
+<div align="center">
+<img src="docs/settings-en.png" alt="MemoBox settings panel" width="250" />
+</div>
+
+- **Panic key** — five presets, applied live.
+- **Always on top** and **Start minimized to tray** — persisted by the Rust shell in `settings.json`.
+- **Auto-hide on mouse leave** — optional and off by default; the headline stealth move: it pauses first (**progress intact**), then hides after the selected delay (**0.3 / 0.6 / 1.0 / 1.5 / 2.0 s**, default 0.6 s). Restore with the panic key or the tray and keep playing from the same spot.
+- **Window opacity** — 55% to 100%.
+- **Theme** — System / Light / Dark.
+- **Dock pins** — the dock shows 6 pinned games plus `⋯`; open `⋯` to see all 14 and pin or unpin any game (keep 3–7 for the most inconspicuous look).
+- **Bilingual UI** — the `EN / 中文` button in the HUD switches the entire app instantly.
+
+Other quiet details: fixed **308 × 460** window (canvas 264 × 264), no sound at all, binary named `memo-box.exe`, and a title bar that always reads `MemoBox`.
+
+---
+
+## Auto-update
+
+On launch, MemoBox looks for `latest.json` — **Tencent COS first** (fast inside mainland China), **GitHub Releases as a fallback**:
+
+1. If a newer version exists, an update card shows the version and release notes;
+2. **Update now** downloads the new portable exe, verifies its **SHA-256**, swaps itself out after exit and restarts in place;
+3. No update, or no network? It skips silently — the app never nags and works fully offline;
+4. Settings, pinned games, difficulties and high scores survive the update.
+
+<details>
+<summary><b>Publishing a new version (maintainers)</b></summary>
+
+1. Bump the version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, and `APP_VERSION` in `index.html` (mirror it to `dist/index.html`).
+2. Build the portable exe:
+   ```powershell
+   CI=true; npx tauri build --no-bundle
+   ```
+3. Generate the manifest and portable copy:
+   ```bash
+   python publish_update.py https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo "release notes"
+   ```
+4. Upload to Tencent COS (credentials are read from `~/.memo_box/cos.json`, never committed) and verify from the public URL:
+   ```bash
+   python deploy_cos.py
+   ```
+5. Mirror the release on GitHub — tag `v<version>` and upload `MemoBox_<version>_portable.exe` plus `latest.json` (`release.ps1` automates this step with `gh`).
+
+</details>
 
 ---
 
 ## Build from source
 
 ```bash
+# prerequisites: Node.js 18+, Rust (stable), Tauri 2 CLI, WebView2
 npm install
-npx tauri build --bundles nsis
+npx tauri build --no-bundle
 ```
 
-The frontend is `index.html` at the repo root (mirrored to `dist/index.html` for Tauri), the shell lives in `src-tauri/`, and the update public key / endpoint are in `src-tauri/tauri.conf.json`.
+The output is `src-tauri/target/release/memo-box.exe`. The entire frontend — all 14 games, HUD, settings and i18n — lives in the single root file `index.html` (mirrored to `dist/index.html` for Tauri), and the Rust shell lives in `src-tauri/`.
 
-## License
+| Path | Purpose |
+|---|---|
+| `index.html` / `dist/index.html` | Frontend: 14 games, HUD, settings, i18n (中 / EN) |
+| `src-tauri/src/main.rs` | Tauri shell: tray, global shortcut, hide logic, settings, update check & self-replace |
+| `publish_update.py` · `deploy_cos.py` · `release.ps1` | Release tooling: manifest, COS upload, GitHub release |
+| `docs/` | Banner, showcase and settings images used in these READMEs |
 
-[MIT](LICENSE) Copyright (c) 2026 MemoBox Contributors
+---
 
-Issues, PRs, forks, skins, and new mini-games are welcome - if you like it, a star goes a long way.
+## FAQ
+
+**Is it safe? Does it phone home?**  
+No account, no telemetry, no ads, no analytics. The only network request is the update check, and it fails silently. The source is fully open (MIT).
+
+**Does hiding remove it from the taskbar and Alt+Tab?**  
+Yes — the window is hidden through the OS, not just moved off-screen, and it comes back with the panic key or the tray icon.
+
+**What happens to my game if someone walks up mid-run?**  
+Nothing is lost. Whether you hide with the panic key, `Esc`, mouse-leave auto-hide or simply alt-tab away, the game freezes at the exact move, square or line. Bring the window back, press **Space** (or *Resume*) and continue from there — the same progress, score and board.
+
+**Will it leave anything behind?**  
+No registry writes, no installer, no services. Settings live in one `settings.json` inside the app-config folder; delete the exe and that folder to remove it completely.
+
+**Why does SmartScreen warn on first launch?**  
+The build is not code-signed (certificates are a recurring cost for a free hobby project). Click **More info → Run anyway**.
+
+**Does it run on macOS or Linux?**  
+Not today — only Windows 10 / 11 builds are published. The stack (Tauri 2 + a single HTML file) is cross-platform, so a community port is feasible; the Windows-specific parts are the self-replacing updater and the tray / window-visibility polish.
+
+**Can I add a game or reskin it?**  
+Yes — fork it, add a draw / handler pair in `index.html` and an entry in the dock. PRs, skins, new games and translations are welcome.
+
+---
+
+## Changelog & license
+
+Full history: [CHANGELOG.md](CHANGELOG.md) · Releases: [github.com/arthurleo24/memo-box/releases](https://github.com/arthurleo24/memo-box/releases)
+
+[MIT](LICENSE) © 2026 MemoBox Contributors
+
+If MemoBox makes your workday a little more bearable, a ⭐ goes a long way.
