@@ -3,6 +3,18 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.3.0 — 2026-12-17
+
+### English
+- **Gomoku AI rebuilt** with a local engine: win/block detection, five-in-a-row threat patterns, open-four / broken-three evaluation, and alpha-beta minimax search.
+- Difficulty now really matters: Easy = loose heuristic, Normal = 3-ply search, Hard = 4-ply alpha-beta search with stronger threat evaluation. No API key, no network, instant replies (~10–150 ms).
+- Draw detection added when the 9×9 board is full.
+
+### 中文
+- **五子棋 AI 重做**：本地引擎，必赢/必堵检测、活四/冲四/跳三/双威胁评估、α-β 极小化极大搜索；
+- 难度真实有效：简单=松散的启发式，普通=3 层搜索，困难=4 层 α-β 搜索；不联网、无 API Key、出招毫秒级；
+- 补上棋盘下满平局判定。
+
 ## v1.2.1 — 2026-12-17
 
 ### English
