@@ -1,12 +1,12 @@
 {
-  "version": "1.2.0",
-  "notes": "改为纯免安装绿色版单文件\n自动检测更新并原地替换 · 不产生安装目录",
-  "pub_date": "2026-12-17T10:36:58+08:00",
+  "version": "1.2.1",
+  "notes": "接入国内COS更新源 · 不挂VPN可下载可更新\n纯绿色单文件免安装自更新",
+  "pub_date": "2026-12-17T10:51:36+08:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_1.2.0_portable.exe",
-      "sha256": "e7136a6d5084f7b43f08d83c5ebd8050f6bbcfd492c665d0058e5df92b1b05b8",
-      "size": 9223680
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.2.1_portable.exe",
+      "sha256": "c8aa1cda80d49ba198863ff991105c08d03f6734af97a74565057538665ef166",
+      "size": 9224192
     }
   }
 }
