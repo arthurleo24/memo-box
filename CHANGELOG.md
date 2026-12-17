@@ -3,6 +3,20 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.6.0 — 2026-12-17
+
+### English
+- **New game: Word Builder (拼字)** — 13th game: read the clue and tap shuffled character tiles to fill 4 slots. Chinese mode builds 4-character idioms (24 items with meanings); English mode builds 4-letter words (24 items with clues). Easy/Normal/Hard add 2/4/6 decoy tiles; tap a filled slot to take the tile back; wrong order shakes and clears; correct answers advance to the next puzzle endlessly.
+- **2048 animation**: smooth sliding of tiles across cells, merge pop (scale bounce + highlight), new tile spawn pop, and score number bounce — matching the reference video's feel; input is briefly locked during the ~210 ms animation.
+- 13 tabs wrap into a centered 7+6 icon dock.
+- (From earlier in this release cycle) current-level restart, 18 Sokoban levels, dark-mode Gomoku stones, MemoBox-only window title.
+
+### 中文
+- **新增第 13 款游戏「拼字成词」**：看顶部提示，从打乱的字块里点选填入 4 个槽位；中文模式拼四字成语（24 条带释义），英文模式拼 4 字母单词（24 条带英文提示）；简单/普通/困难分别加入 2/4/6 个干扰字块；点已填槽位可取回字块；顺序错误抖动并清空，正确自动进入下一题，无尽题库。
+- **2048 动态效果**：方块平滑滑动、合并弹跳缩放+高亮、新方块弹出、分数数字弹跳，接近参考视频的手感；约 210ms 动画期间锁定输入。
+- 13 个图标自动换行为居中 7+6 布局。
+- 本版本周期还包含：当前关重开、推箱子 18 关、深色五子棋黑子修复、标题只显示 MemoBox。
+
 ## v1.5.0 — 2026-12-17
 
 ### English
