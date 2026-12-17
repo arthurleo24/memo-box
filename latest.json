@@ -1,12 +1,12 @@
 {
-  "version": "1.6.0",
-  "notes": "新增第13款「拼字成词」：中英双语题库 · 难度干扰\n2048滑动/合并/新块动画 · 体验升级",
-  "pub_date": "2026-12-17T13:53:25+08:00",
+  "version": "1.7.0",
+  "notes": "新增第14款「合字」：古诗文合字 + 英文找词 · 37篇/30条\n13款游戏难度机制全面升级 · 每关更耐玩",
+  "pub_date": "2026-12-17T15:11:01+08:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.6.0_portable.exe",
-      "sha256": "27ac232ab5860053ed596d6bad411642dc14e40a2311fd2c2e955e39aa64b6a0",
-      "size": 9230848
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.7.0_portable.exe",
+      "sha256": "b21d933781c5f1e6f8e9b5f80ce4f08d98ce33ff691eff2a9bf1e2c68c49bfc6",
+      "size": 9242624
     }
   }
 }
