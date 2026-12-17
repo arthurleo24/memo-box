@@ -1,12 +1,12 @@
 {
-  "version": "1.3.0",
-  "notes": "五子棋AI重做：本地α-β搜索引擎\n必赢必堵 · 会做双威胁 · 难度真实有效",
-  "pub_date": "2026-12-17T11:14:27+08:00",
+  "version": "1.3.1",
+  "notes": "12款游戏难度全面重调：简单轻松/普通标准/困难真难\n五子棋困难档5层搜索 · 推箱子9关BFS验证可解",
+  "pub_date": "2026-12-17T11:29:15+08:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.3.0_portable.exe",
-      "sha256": "682ffc27f4606e2e8133d68f4ce6a7a1a0ab27195611a3e7c3ad83cca94ff527",
-      "size": 9225216
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.3.1_portable.exe",
+      "sha256": "49e2dc8abd4419e7c44dff582acdd8e9098fbf47af514198f6dec6f9deaf4fa5",
+      "size": 9225728
     }
   }
 }
