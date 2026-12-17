@@ -1,11 +1,11 @@
 {
-  "version": "1.0.2",
-  "notes": "画布顶部状态文字放大加粗\n界面字号整体提一档 · 小窗高度 444",
-  "pub_date": "2026-12-17T09:27:52+08:00",
+  "version": "1.0.3",
+  "notes": "准备开始与 EN 间距拉开\n状态文字固定居中列 · 更清爽",
+  "pub_date": "2026-12-17T09:33:49+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFc0ZVphZE1uckJrT21mUklzS3QwdGJPU2dUSkN2RWVWSCtzTTloZjFDTm5XbEZ5ZW0zMjQrdys2YnhXblVPZ3hPdDZoRUMrbnE4L0luNnZxVGFUdFE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDcwODQ0CWZpbGU6TWVtb0JveF8xLjAuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjIKNjQycEtZa1JGUjFOUzR5M3JqRHg5djkwaHhMcUtzUnFoOXZjcFY2WVhXK21xcGM4d2h0Z3ZDYXRhY1I5TXdwVmdjbXFyRWgrenhsTWJyTEZUWFJQQWc9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_1.0.2_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFhXWU1sVlNhbjhMSkZWSjhKSGUraFlTTVVMWk9KZE1RYmtKM3NPc2hFZTNRaS9RaVV1YzdVdUpCcURQU2lqMGg3WWtaVmxnOXBpaXFPamNuSEhJTkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDcxMTkyCWZpbGU6TWVtb0JveF8xLjAuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjMKaWM1WHhvWXhYVGQ2TCtxWktsZ2psWVlRWlo3VzBSdFhpSUQ5QjVjbWFZenFENEJVcEppRzVtZDBsczQrTkZzVHNraEh4cWVFTWpmWGRkYkNoSk1qQ1E9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_1.0.3_x64-setup.exe"
     }
   }
 }
