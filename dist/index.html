@@ -70,10 +70,10 @@
   .wrap { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:8px 10px 9px;
           box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; gap:4px;
           width:288px; backdrop-filter:blur(14px) saturate(1.2); }
-  .hud { display:grid; grid-template-columns:1fr auto 28px; align-items:center; width:252px; height:18px; font-size:12px; line-height:18px; color:var(--muted); padding:0 2px; }
+  .hud { display:grid; grid-template-columns:1fr 70px 28px; column-gap:7px; align-items:center; width:256px; height:18px; font-size:12px; line-height:18px; color:var(--muted); padding:0 2px; }
   .hud-left { display:flex; gap:10px; align-items:center; white-space:nowrap; }
   .hud b { color:#fb923c; font-weight:700; }
-  #stateLabel { text-align:center; color:var(--ink); opacity:.78; white-space:nowrap; }
+  #stateLabel { text-align:center; color:var(--ink); opacity:.78; white-space:nowrap; justify-self:center; }
   canvas { display:block; width:228px; height:228px; background:transparent; border-radius:10px; }
   .msg { text-align:center; font-size:12px; color:var(--muted); height:17px; line-height:17px; overflow:hidden; white-space:nowrap; max-width:264px; display:block; }
   .btns { display:flex; gap:6px; justify-content:center; }
@@ -1098,7 +1098,7 @@ cv.addEventListener('touchend',function(e){
 },{passive:true});
 
 /* ---------- 版本与自动更新（弹窗式） ---------- */
-var APP_VERSION='1.0.2';
+var APP_VERSION='1.0.3';
 (function(){
   var inv=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke;
   if(!inv) return;
