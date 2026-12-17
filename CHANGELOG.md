@@ -3,6 +3,16 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.2.1 — 2026-12-17
+
+### English
+- Update source now points to **Tencent COS first** (`memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/latest.json`) with GitHub as fallback; download and auto-update work in mainland China without VPN once the two files are uploaded to COS.
+- Still a single portable exe — no installer.
+
+### 中文
+- 更新源改为 **腾讯云 COS 优先**（`memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/latest.json`），GitHub 备用；把绿色 exe 与 latest.json 上传到 COS 后，国内不用 VPN 即可下载和自动更新；
+- 仍是单个免安装绿色 exe，无安装包。
+
 ## v1.2.0 — 2026-12-17
 
 ### English
