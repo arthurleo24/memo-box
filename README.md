@@ -32,7 +32,7 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_1.4.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
+| **MemoBox_1.5.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
 
 **Requirements:** Windows 10 / 11 (64-bit) with WebView2 (included in Windows 11, preinstalled on most Windows 10 machines).
 
@@ -80,7 +80,7 @@ Before starting a game, pick **Easy / Normal / Hard** right in the ready row (ch
 - Memory: Easy 3×2, Normal 4×3, Hard 4×4, rounds keep coming
 - Sudoku: 4×4 / 6×6 / 9×9 with 6 / 14 / 34 blanks; endless new puzzles
 - Sliding Puzzle: 3×3 / 4×4 / 5×5 with increasing shuffle; endless rounds
-- Sokoban: 3 handcrafted levels per difficulty; Snake & 2048: score-chasing endless runs
+- Sokoban: 6 handcrafted levels per difficulty (18 total, all solver-verified); Snake & 2048: score-chasing endless runs
 
 ---
 
