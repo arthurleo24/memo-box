@@ -3,6 +3,18 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.0.1 — 2026-12-17
+
+### English
+- Fixed Sudoku 4×4 starting with all cells filled; 7 cells are now blank as intended.
+- Reordered bottom hints: game controls first, common shortcuts (`Alt+T Hide/Show · Space pause · R restart`) on a single line at the very bottom.
+- Clearer Sudoku instructions: fill blanks 1–4 with no repeats per row, column, or 2×2 box.
+
+### 中文
+- 修复数独 4×4 开局全部数字已填满的问题，现在会留出 7 个空格；
+- 底部提示重排：游戏操作说明在上，通用快捷键「Alt+T 隐藏/显示 · 空格暂停 · R 重开」合并为最下面一行；
+- 数独说明更明确：每行/列/宫 1-4 不重复。
+
 ## v1.0.0 — 2026-12-16
 
 ### English
