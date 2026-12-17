@@ -3,6 +3,20 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.2.0 — 2026-12-17
+
+### English
+- **Portable-only distribution**: no more installer; one `MemoBox_<ver>_portable.exe` file, double-click to play, nothing written to registry.
+- **Portable self-update**: checks `latest.json`, downloads the new portable exe, verifies SHA-256, then replaces itself after the process exits and relaunches. No installation directory is created.
+- Update manifest now carries `url` + `sha256` + `size`; supports configurable COS first / GitHub fallback endpoints.
+- All v1.1.0 difficulty and endless-level features included.
+
+### 中文
+- **纯绿色版分发**：不再提供安装包，只发单个 `MemoBox_<版本>_portable.exe`，双击即玩、不写注册表；
+- **绿色版自更新**：检查 `latest.json` → 下载新版 exe → 校验 SHA-256 → 程序退出后自动替换自身并重启，不产生安装目录；
+- 更新清单改为 `url + sha256 + size`，支持「COS 优先 + GitHub 备用」多源；
+- 包含 v1.1.0 的全部难度与无尽关卡功能。
+
 ## v1.1.0 — 2026-12-17
 
 ### English
