@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-f97316?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#-download)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/arthurleo24/memo-box/main/latest.json&query=$.version&label=Version&color=f97316&style=flat-square)](https://github.com/arthurleo24/memo-box/releases/latest)
-[![10 Games](https://img.shields.io/badge/Games-13-10b981?style=flat-square)](#-13-mini-games)
+[![10 Games](https://img.shields.io/badge/Games-14-10b981?style=flat-square)](#-14-mini-games)
 [![Built with Tauri](https://img.shields.io/badge/Built%20with-Tauri%202-24c8db?style=flat-square)](https://tauri.app)
 
 <img src="docs/banner.png" alt="MemoBox banner" width="860" />
@@ -32,7 +32,7 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_1.6.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
+| **MemoBox_1.7.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
 
 **Requirements:** Windows 10 / 11 (64-bit) with WebView2 (included in Windows 11, preinstalled on most Windows 10 machines).
 
@@ -40,22 +40,26 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 ---
 
-## 13 Mini-Games
+## 14 Mini-Games
 
 A row of monochrome line icons - hover to see the name. Pure rules, no IAP, no energy bars.
 
 | | Game | How to play |
 |---|---|---|
-| 🐍 | **Snake** | Arrow keys / WASD to turn; eat, grow, speed up each bite |
-| 🔢 | **2048** | Arrow keys / WASD to merge tiles; keep going past 2048 |
-| 💣 | **Minesweeper** | 9x9, left-click to dig (first click safe), right-click to flag |
-| 🧱 | **Breakout** | Move the paddle with your mouse, click to launch; each level adds bricks, speed, and a shorter paddle |
-| 🧩 | **Tetris** | Left/Right move, Up rotate, Down soft drop, Space hard drop; lines speed you up |
-| 🃏 | **Memory Match** | 4x3 cards, flip pairs, count your moves |
-| ✈ | **Sky Shooter** | Auto-fire, Left/Right or A/D to move, three lives |
-| ⚫ | **Gomoku (vs AI)** | 9x9, you play black first, the AI blocks and attacks, five in a row wins |
-| 🐤 | **Flappy Bird** | Space / click to flap through the pipes |
-| 🔢 | **Sudoku 4x4** | Click a cell and press 1-4; conflicts are flagged |
+| 🐍 | **Snake** | Arrow keys / WASD to turn; Hard adds rocks every 50 points |
+| 🔢 | **2048** | Arrow keys / WASD to merge tiles; Hard has more 4s and an extra tile every 8 moves |
+| 💣 | **Minesweeper** | Left-click to dig (first click safe), right-click to flag; board grows 9×9 → 11×11 → 12×12 with rising mine density |
+| 🧱 | **Breakout** | Mouse paddle, click to launch; each level adds rows, speed, shorter paddle; steel 2-hit bricks and moving bricks from mid levels |
+| 🧩 | **Tetris** | Left/Right move, Up rotate, Down soft drop, Space hard drop; garbage rows from level 3 (Hard from level 2) |
+| 🃏 | **Memory Match** | Easy 3×2 / Normal 4×3 / Hard 4×5; peek time shortens on harder tiers |
+| ✈ | **Sky Shooter** | Auto-fire, Left/Right or A/D; enemies curve from level 3 and shoot back from level 6 |
+| ⚫ | **Gomoku (vs AI)** | 9×9 / 11×11 / 13×13; hover ghost cursor and last-move marker; local α-β engine (Hard 6-ply) |
+| 🐤 | **Flappy Bird** | Space / click to flap; Hard pipes sway after 10 points |
+| 🔢 | **Sudoku** | Easy 4×4 / Normal 6×6 / Hard 9×9 with 50 blanks; every puzzle is guaranteed to have a unique solution |
+| 📦 | **Sokoban** | 6 handcrafted levels per difficulty; after clearing all 6 the pack reshuffles into endless rounds |
+| 🧩 | **Sliding Puzzle** | Easy 3×3 / Normal 4×4 / Hard 5×5 with deeper shuffles |
+| 🔤 | **Word Builder** | Read the clue and build a 4-character Chinese idiom or 4-letter English word from shuffled tiles with decoys |
+| 合 | **Character Merge** | Top shows a short poem or passage with orange target characters (or English words). Tap two tiles to merge a target character (some Hard targets use 3 parts); in English mode tap letters to spell the orange words. Wrong picks shake and clear; hints glow a correct set of tiles (2 / 2 / 1 per level); hints reset each level. 37 classic Chinese poems and 30 English lines, endless shuffled levels |
 
 ---
 
@@ -69,18 +73,22 @@ A row of monochrome line icons - hover to see the name. Pure rules, no IAP, no e
 
 ## Difficulty & endless levels
 
-Before starting a game, pick **Easy / Normal / Hard** right in the ready row (choice is remembered per game).
+Before starting a game, pick **Easy / Normal / Hard** in the ready row (each game remembers its choice). All levels are **untimed** — difficulty comes from counts, decoys, and mechanics only. Restart retries the current level; "Play Again" returns to the ready screen.
 
-- Breakout: endless levels — more rows, faster ball, shorter paddle each level
-- Minesweeper: clear the board to advance; every level adds more mines
-- Tetris: level rises every 10 lines, drop speed keeps increasing
-- Sky Shooter: waves speed up every 100 points
-- Flappy Bird: every 5 pipes shrink the gap and speed up pipes
-- Gomoku: Easy AI sometimes plays loose; Hard AI punishes mistakes; win to raise the level
-- Memory: Easy 3×2, Normal 4×3, Hard 4×4, rounds keep coming
-- Sudoku: 4×4 / 6×6 / 9×9 with 6 / 14 / 34 blanks; endless new puzzles
-- Sliding Puzzle: 3×3 / 4×4 / 5×5 with increasing shuffle; endless rounds
-- Sokoban: 6 handcrafted levels per difficulty (18 total, all solver-verified); Snake & 2048: score-chasing endless runs
+- **Snake** — speed curves 180/140/100 ms; Hard spawns rocks every 50 points (max 8)
+- **2048** — 4-tile chance 0% / 12% / 35%; Hard injects an extra tile every 8 moves and starts with a 4
+- **Minesweeper** — board 9×9 (Lv1–2) → 11×11 (Lv3–4) → 12×12 (Lv5+); density 12% / 16% / 20%, +0.8% per level (cap 27%); Hard first click protects only that cell
+- **Breakout** — ball speed +18% per level (cap 8.6), paddle shortest 42; rows grow every 2 levels (cap 8); steel 2-hit bricks from Lv4 (Hard Lv3)
+- **Tetris** — drop 820/620/380 ms; garbage rows added on level-up from Lv3 (Hard Lv2)
+- **Memory** — 3×2 / 4×3 / 4×5; mismatch peek 800 / 520 / 380 ms; endless rounds
+- **Sky Shooter** — 5/3/2 lives; spawning and speed scale every 100 pts; curved enemies from Lv3, enemy bullets from Lv6
+- **Gomoku** — 9/11/13 boards; Normal 3-ply, Hard 6-ply α-β search with open-four / broken-three threat evaluation
+- **Flappy** — gap 145/118/90 → floor 74/64/54; speed +0.14 per level; Hard pipes sway after 10 points
+- **Sudoku** — 4×4 (6 blanks) / 6×6 (18) / 9×9 (50 blanks, uniqueness-checked)
+- **Sokoban** — 6 levels per difficulty (all BFS-verified); after clearing, endless reshuffled rounds
+- **Sliding Puzzle** — 3×3 / 4×4 / 5×5 with 35 / 120 / 260 shuffles
+- **Word Builder** — unchanged (4-slot idioms / 4-letter words, 2/4/6 decoys)
+- **Character Merge** — Easy 3 targets + 1 decoy; Normal 5 targets + 3 decoys; Hard 7 targets (one 3-part) + 5 decoys + 1 hint. English: 3 shortest words, 5 words, all words + 1 decoy letter
 
 ---
 
