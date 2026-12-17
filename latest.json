@@ -1,12 +1,12 @@
 {
-  "version": "1.5.0",
-  "notes": "重开=当前关重开 · 推箱子扩到18关 · 深色五子棋黑子修复\n标题统一MemoBox · 五子棋移除虚假关卡 · 关卡显示第x/6关",
-  "pub_date": "2026-12-17T13:24:32+08:00",
+  "version": "1.6.0",
+  "notes": "新增第13款「拼字成词」：中英双语题库 · 难度干扰\n2048滑动/合并/新块动画 · 体验升级",
+  "pub_date": "2026-12-17T13:53:25+08:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.5.0_portable.exe",
-      "sha256": "59f94cacc29465fef10b5744095ca31246f777cfa2e1db20b9cb1585b2d49be7",
-      "size": 9226752
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.6.0_portable.exe",
+      "sha256": "27ac232ab5860053ed596d6bad411642dc14e40a2311fd2c2e955e39aa64b6a0",
+      "size": 9230848
     }
   }
 }
