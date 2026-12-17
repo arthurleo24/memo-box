@@ -32,10 +32,11 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_1.1.0_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
-| **memo-box.exe** | Portable single executable (if WebView2 is already installed) |
+| **MemoBox_1.2.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
 
-**Requirements:** Windows 10 / 11 (64-bit). Windows 11 ships with WebView2; most Windows 10 machines already have it, and the installer will guide you if it is missing.
+**Requirements:** Windows 10 / 11 (64-bit) with WebView2 (included in Windows 11, preinstalled on most Windows 10 machines).
+
+**Auto-update without installers:** the portable exe checks `latest.json`, downloads the new portable exe, verifies its SHA-256, then swaps itself after exit and restarts in place.
 
 ---
 
@@ -106,8 +107,8 @@ Before starting a game, pick **Easy / Normal / Hard** right in the ready row (ch
 
 On launch, MemoBox checks `latest.json`:
 
-1. If a newer GitHub Release exists, a small "new version" bar appears at the top;
-2. Click **Update now** -> downloads the signed installer -> verifies the signature with the built-in public key -> installs and relaunches;
+1. If a newer release exists, an update dialog shows the new version and notes;
+2. Click **Update now** -> downloads the new portable exe -> verifies SHA-256 -> replaces itself and restarts;
 3. If there is no update or the network is unreachable, it **skips silently**;
 4. Office intranets that block GitHub simply will not update there; the app keeps working, and it will pick up the update next time you are on a network with GitHub access.
 
