@@ -1,12 +1,12 @@
 {
-  "version": "1.7.0",
-  "notes": "新增第14款「合字」：古诗文合字 + 英文找词 · 37篇/30条\n13款游戏难度机制全面升级 · 每关更耐玩",
-  "pub_date": "2026-12-17T15:11:01+08:00",
+  "version": "1.8.0",
+  "notes": "隐蔽设置：老板键自定义/置顶/启动最小化/透明度/鼠标移出隐藏(延迟可调)\n快捷栏低调化·画布264·推箱子随机关·合字题库65+49",
+  "pub_date": "2026-12-17T16:06:33+08:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.7.0_portable.exe",
-      "sha256": "b21d933781c5f1e6f8e9b5f80ce4f08d98ce33ff691eff2a9bf1e2c68c49bfc6",
-      "size": 9242624
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.8.0_portable.exe",
+      "sha256": "3f94498f72fbb9eee8c0fb829e8c5ab3485af859c56ef60a2f785540776cf800",
+      "size": 9274368
     }
   }
 }
