@@ -1197,13 +1197,14 @@ cv.addEventListener('touchend',function(e){
 },{passive:true});
 
 /* ---------- 版本与自动更新（弹窗式） ---------- */
-var APP_VERSION='1.1.0';
+var APP_VERSION='1.2.0';
 (function(){
   var inv=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke;
   if(!inv) return;
   window.__moyuHide=function(){ inv('hide_window').catch(function(){}); };
-  var mask=document.getElementById('updateMask');
+  var mask=document.getElementById('updateMask'); var curUpdate=null;
   function openModal(upd){
+    curUpdate=upd;
     document.getElementById('upTitle').textContent=t('up.found');
     document.getElementById('upVer').textContent='v'+upd.version;
     document.getElementById('upNotes').textContent=upd.notes||t('up.noNotes');
@@ -1216,10 +1217,13 @@ var APP_VERSION='1.1.0';
   }
   document.getElementById('upLater').onclick=function(){ mask.classList.remove('show'); };
   document.getElementById('upGo').onclick=function(){
+    if(!curUpdate) return;
     var go=this, later=document.getElementById('upLater'), st=document.getElementById('upStatus');
     go.disabled=true; later.disabled=true;
     go.textContent=t('up.installing'); st.style.display='block'; st.textContent=t('up.progress');
-    inv('install_update').then(function(){ st.textContent=t('up.done'); }).catch(function(err){
+    inv('install_update',{url:curUpdate.url, sha256:curUpdate.sha256||''}).then(function(){
+      st.textContent=t('up.done');
+    }).catch(function(err){
       st.textContent=t('up.failmsg')+' '+err; go.disabled=false; later.disabled=false; go.textContent=t('up.now');
     });
   };
