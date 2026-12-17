@@ -3,6 +3,14 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.0.3 — 2026-12-17
+
+### English
+- Added breathing room between the HUD state label and the language button: state label now sits in a fixed 70px centered column with a 7px gap before `EN/中文`.
+
+### 中文
+- 放大「准备开始」与 `EN` 语言按钮之间的间距：状态文字放进固定 70px 居中列，语言按钮前留 7px 间隔，中英文位置一致。
+
 ## v1.0.2 — 2026-12-17
 
 ### English
