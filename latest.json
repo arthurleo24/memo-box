@@ -1,11 +1,11 @@
 {
-  "version": "1.0.1",
-  "notes": "修复数独开局全填满的问题\n底部提示改为操作在上 · 通用键一行在最下",
-  "pub_date": "2026-12-17T09:19:29+08:00",
+  "version": "1.0.2",
+  "notes": "画布顶部状态文字放大加粗\n界面字号整体提一档 · 小窗高度 444",
+  "pub_date": "2026-12-17T09:27:52+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFREMXBTTk16UUlzcm1ONVVRenZod2FSSTYvNGxXMzk3Q1RuUVVmTmxvTHJVaWJZMUZ1K1BJUEpXTFBMK2tidk1iV3gzWmtuWmFlcVhQY2trUFlvemdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDcwMzQyCWZpbGU6TWVtb0JveF8xLjAuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjEKbGQ3VlphTzNYelNEZTdYWkFKQVU2c0VwNS9oMG14ZkFMc2NTT1dzcFBUTldzVFI0NUpaYlpxMWtoRTdsUFViWWgzMUtVZEZEemNBRWZzdXhlbEtiQ0E9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_1.0.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFc0ZVphZE1uckJrT21mUklzS3QwdGJPU2dUSkN2RWVWSCtzTTloZjFDTm5XbEZ5ZW0zMjQrdys2YnhXblVPZ3hPdDZoRUMrbnE4L0luNnZxVGFUdFE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDcwODQ0CWZpbGU6TWVtb0JveF8xLjAuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjIKNjQycEtZa1JGUjFOUzR5M3JqRHg5djkwaHhMcUtzUnFoOXZjcFY2WVhXK21xcGM4d2h0Z3ZDYXRhY1I5TXdwVmdjbXFyRWgrenhsTWJyTEZUWFJQQWc9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_1.0.2_x64-setup.exe"
     }
   }
 }
