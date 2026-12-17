@@ -3,6 +3,24 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.8.0 — 2026-12-17
+
+### English
+- **Mouse-leave auto-hide (optional)**: when enabled in Settings, the window hides and pauses the running game 0.6s after the pointer leaves the window (off by default to avoid surprises in keyboard games); recover with the panic key or tray.
+- **Stealth & comfort settings**: customizable panic key (Alt+T / Alt+Q / Alt+M / Ctrl+Shift+X / Alt+Shift+M, switchable at runtime with fallback), always-on-top toggle, start minimized to tray (Rust-persisted `settings.json`), window opacity 55–100%, manual theme (System / Light / Dark), and pause card overlay.
+- **Less conspicuous dock**: only 6 pinned game icons + `⋯` by default; `⋯` opens the full 14-game panel with ☆ pin toggle (3–7 pins). Canvas enlarged from 244 to 264px (window stays 308×460).
+- **Per-difficulty high scores** (game + difficulty key), `?` rules card for all 14 games, dynamic panic-key labels in hints, Esc closes dialogs before hiding.
+- **Sokoban endless mode**: after the 6 handcrafted levels, generates random solvable levels forever (reverse-pull generator; Easy 2 boxes 8×7, Normal 2–3 boxes 9×8, Hard 3–4 boxes 10×9).
+- **Character Merge bank expanded** to 65 Chinese poems/passages + 49 English lines (all validated: targets in text, unique part-sets).
+
+### 中文
+- **鼠标移出自动隐藏（可选）**：开启后鼠标离开窗口自动隐藏并暂停当前游戏，延迟可选 0.3 / 0.6 / 1.0 / 1.5 / 2.0 秒（默认 0.6 秒，默认关闭避免键盘游戏误触）；老板键/托盘恢复。
+- **隐蔽与体验设置**：老板键可切换（Alt+T / Alt+Q / Alt+M / Ctrl+Shift+X / Alt+Shift+M，运行时立即注册，被占用回退）、窗口置顶、启动最小化到托盘（Rust 写入 `settings.json`）、透明度 55–100%、主题手动切换（跟随系统/浅色/深色）、暂停半透明卡片。
+- **快捷栏低调化**：默认只显示 6 个固定图标 + `⋯`，点开是全部 14 款并可 ☆ 固定（3–7 个）；画布 244 → 264（窗口仍 308×460）。
+- **最高分按难度分开**、全部 14 款 `?` 玩法说明、提示文字跟随老板键、Esc 先关弹窗。
+- **推箱子无尽模式**：6 个手工关之后随机生成可解关卡（逆向拉箱生成；简单 2 箱 8×7、普通 2–3 箱 9×8、困难 3–4 箱 10×9）。
+- **合字题库扩容**：65 篇古诗文 + 49 条英文短句。
+
 ## v1.7.0 — 2026-12-17
 
 ### English
