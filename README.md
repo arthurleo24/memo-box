@@ -20,7 +20,7 @@
 
 ## What is this
 
-A **minimal, semi-transparent mini-game collection** that looks like an ordinary office utility: a **308 x 396** frosted-glass card that follows your system light/dark theme, wears a plain calculator icon, makes no sound, and works completely offline.
+A **minimal, semi-transparent mini-game collection** that looks like an ordinary office utility: a **308 x 460** frosted-glass card that follows your system light/dark theme, wears a plain calculator icon, makes no sound, and works completely offline.
 
 > Play for two minutes between tasks. When someone walks up, press **Alt+T** and the whole window vanishes; press again to bring it back. Games auto-pause when the window loses focus or is hidden, so you never come back to a Game Over.
 
@@ -32,7 +32,7 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_1.7.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
+| **MemoBox_1.8.0_portable.exe** | **Portable single executable — no installation, no registry, no admin. Double-click and play.** |
 
 **Requirements:** Windows 10 / 11 (64-bit) with WebView2 (included in Windows 11, preinstalled on most Windows 10 machines).
 
@@ -59,7 +59,7 @@ A row of monochrome line icons - hover to see the name. Pure rules, no IAP, no e
 | 📦 | **Sokoban** | 6 handcrafted levels per difficulty; after clearing all 6 the pack reshuffles into endless rounds |
 | 🧩 | **Sliding Puzzle** | Easy 3×3 / Normal 4×4 / Hard 5×5 with deeper shuffles |
 | 🔤 | **Word Builder** | Read the clue and build a 4-character Chinese idiom or 4-letter English word from shuffled tiles with decoys |
-| 合 | **Character Merge** | Top shows a short poem or passage with orange target characters (or English words). Tap two tiles to merge a target character (some Hard targets use 3 parts); in English mode tap letters to spell the orange words. Wrong picks shake and clear; hints glow a correct set of tiles (2 / 2 / 1 per level); hints reset each level. 37 classic Chinese poems and 30 English lines, endless shuffled levels |
+| 合 | **Character Merge** | Top shows a short poem or passage with orange target characters (or English words). Tap two tiles to merge a target character (some Hard targets use 3 parts); in English mode tap letters to spell the orange words. Wrong picks shake and clear; hints glow a correct set of tiles (2 / 2 / 1 per level); hints reset each level. **65 classic Chinese poems and 49 English lines**, endless shuffled levels |
 
 ---
 
@@ -85,10 +85,10 @@ Before starting a game, pick **Easy / Normal / Hard** in the ready row (each gam
 - **Gomoku** — 9/11/13 boards; Normal 3-ply, Hard 6-ply α-β search with open-four / broken-three threat evaluation
 - **Flappy** — gap 145/118/90 → floor 74/64/54; speed +0.14 per level; Hard pipes sway after 10 points
 - **Sudoku** — 4×4 (6 blanks) / 6×6 (18) / 9×9 (50 blanks, uniqueness-checked)
-- **Sokoban** — 6 levels per difficulty (all BFS-verified); after clearing, endless reshuffled rounds
+- **Sokoban** — 6 handcrafted levels per difficulty (BFS-verified); after clearing, **endless randomly generated levels** (reverse-pull generator, always solvable; Easy 2 boxes, Normal 2–3, Hard 3–4)
 - **Sliding Puzzle** — 3×3 / 4×4 / 5×5 with 35 / 120 / 260 shuffles
 - **Word Builder** — unchanged (4-slot idioms / 4-letter words, 2/4/6 decoys)
-- **Character Merge** — Easy 3 targets + 1 decoy; Normal 5 targets + 3 decoys; Hard 7 targets (one 3-part) + 5 decoys + 1 hint. English: 3 shortest words, 5 words, all words + 1 decoy letter
+- **Character Merge** — Easy 3 targets + 1 decoy; Normal 5 targets + 3 decoys; Hard 7 targets (one 3-part) + 5 decoys + 1 hint. English: 3 shortest words, 5 words, all words + 1 decoy letter. 65 Chinese poems + 49 English lines
 
 ---
 
@@ -96,18 +96,20 @@ Before starting a game, pick **Easy / Normal / Hard** in the ready row (each gam
 
 | Action | Effect |
 |---|---|
-| **Alt+T** | Global shortcut: hide the entire window / press again to restore (auto-pauses before hiding) |
-| **Esc** | Hide window |
+| **Panic key** | Default **Alt+T** (customizable in Settings: Alt+T / Alt+Q / Alt+M / Ctrl+Shift+X / Alt+Shift+M): hides the whole window and auto-pauses; press again to restore. Tray icon is the fallback |
+| **Esc** | Hide window (or close an open dialog first) |
 | **Space** | Pause / resume (in Flappy, Space flaps) |
-| **R** | Restart the current game |
-| **Tray icon** | Left-click toggles visibility; right-click menu has Show/Hide and Quit as a fallback |
-| Window loses focus | Running game pauses automatically |
-| Theme change | Follows Windows light/dark automatically; board palettes switch too |
-| Language | Built-in English / 简体中文 toggle (button in the HUD), follows system language on first launch; window title switches too |
+| **R** | Restart the current level |
+| **? button** | Rules card for the current game with difficulty details |
+| **Favorites dock** | Only 6 pinned icons are visible by default; `⋯` opens the full 14-game list where you can pin any 7 (less conspicuous) |
+| **Settings (gear)** | Start minimized to tray · Always on top · **Auto-hide on mouse leave** (optional; delay 0.3 / 0.6 / 1.0 / 1.5 / 2.0 s, pauses first) · Window opacity 55–100% · Theme (System / Light / Dark) · Panic key |
+| Window loses focus | Running game pauses automatically, canvas shows a paused card, and the window fades to 72% of your chosen opacity |
+| High scores | Saved per game **and per difficulty** |
+| Tray icon | Left-click toggles visibility; right-click menu has Show/Hide and Quit |
 
-- Fixed small size, frosted glass lets the window behind show through;
-- Silent by default, no account, no pop-up ads, high scores stay local;
-- Calculator icon and `memo-box` taskbar name keep it inconspicuous.
+- Fixed small size (308×460, canvas 264×264), frosted glass lets the window behind show through;
+- Silent by default, no account, no pop-up ads, no registry writes; window title is always `MemoBox`;
+- Calculator icon and `memo-box` process name keep it inconspicuous.
 
 ---
 
@@ -138,6 +140,16 @@ On launch, MemoBox checks `latest.json`:
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for the full version history, or browse the [Releases](https://github.com/arthurleo24/memo-box/releases) page.
+
+---
+
+## Settings & stealth
+
+Open the gear button in the HUD:/n/n- **Panic key**: pick Alt+T / Alt+Q / Alt+M / Ctrl+Shift+X / Alt+Shift+M; the app tries to register it immediately and reports if it is occupied (falls back to the previous key).
+- **Always on top** and **Start minimized to tray** are stored in the app config folder (`settings.json`), applied by the Rust shell on launch.
+- **Window opacity** and **Theme** (System / Light / Dark) are stored locally and applied instantly.
+- **Mouse-leave auto-hide**: optional toggle plus delay select (0.3–2.0 s, default 0.6 s); hides and pauses the game after the pointer leaves the window.
+- **Dock pins**: in the `⋯` all-games panel, click ☆ to pin/unpin a game in the top dock (3–7 pins).
 
 ---
 
