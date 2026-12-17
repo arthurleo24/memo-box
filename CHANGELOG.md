@@ -3,6 +3,18 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.7.0 — 2026-12-17
+
+### English
+- **New 14th game: Character Merge (合字 / Word Hunt)** — passages and classic poems with orange target characters; tap two tiles (one Hard target uses 3 parts) to merge a target. English mode switches to letter tiles: spell the orange words (3–7 letters, variable length). Wrong picks only shake and clear; hints (2/2/1 per level) glow a correct set of tiles; 37 Chinese poems/passages + 30 English lines, endless shuffled levels; dark/light theme aware.
+- **Difficulty mechanics upgraded for all 13 existing games (no timers)**: Snake rocks on Hard; 2048 extra-tile rule; Minesweeper dynamic 9→11→12 boards with rising density; Breakout steel bricks / faster scaling / 8-row cap; Tetris garbage rows; Memory 4×5 + shorter peek; Sky Shooter curving enemies and enemy bullets; Gomoku Hard 6-ply α-β; Flappy late-game swaying pipes; Sudoku unique-solution 9×9 with 50 blanks; Sokoban endless reshuffled rounds; deeper Sliding Puzzle shuffles.
+- Tabs wrap into 7+7 icons; README tables and difficulty notes brought up to date.
+
+### 中文
+- **新增第 14 款「合字」**：上方为古诗/短文，橙色字为目标；点两个字块合成（困难含三部件字），英文模式切换为字母找词（3–7 字母可变长，拼出橙色单词）；拼错只抖动清空；每关提示 2/2/1 次并高亮正确部件；37 篇古诗文 + 30 条英文短句，无尽循环，深浅主题适配。
+- **其余 13 款每关加难（全部不限时）**：贪吃蛇石头、2048 额外生成、扫雷 9→11→12 动态棋盘、打砖块钢砖与提速、俄罗斯垃圾行、记忆 4×5 与更短翻牌停留、打飞机曲线敌机与子弹、五子棋困难 6 层搜索、Flappy 摆动水管、数独唯一解 50 空、推箱子无尽轮次、华容道加深打乱。
+- 14 个图标自动排成 7+7；README 中英文表格与难度说明同步更新。
+
 ## v1.6.0 — 2026-12-17
 
 ### English
