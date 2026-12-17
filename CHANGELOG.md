@@ -3,6 +3,24 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.5.0 — 2026-12-17
+
+### English
+- **Restart now retries the current level/round** (R and the Restart button): Brick keeps the current level with full lives, Minesweeper keeps its level & mine count, Sokoban retries the same level, Gomoku keeps its level, Memory keeps its round, Sudoku/Sliding Puzzle keep their progress; "Play Again" after game over returns to the ready screen with difficulty pills so you can switch difficulty.
+- **Sokoban expanded to 18 levels**: 6 Easy (1–8 moves), 6 Normal (12–17), 6 Hard (19–29), all verified solvable by BFS; header shows "Level x / 6 · Moves".
+- **Dark theme Gomoku fix**: black stones get a light outline and highlight so they stand out on dark boards.
+- **Window title always "MemoBox"** in both Chinese and English (no more conspicuous Chinese game-box title in the title bar).
+- **Gomoku fake "level" removed**: it is a match-based game — header now shows difficulty + board size (e.g. Normal · 11×11); winning shows the win message; press Restart (重开) for another game with the same difficulty, or Play Again (再来一局) to return to the difficulty picker.
+- Verified in regression: title stays MemoBox in both languages, restart keeps levels for Sokoban/Mines/Brick/Memory/Sudoku/Puzzle, Gomoku boards 9/11/13, dark draw path works.
+
+### 中文
+- **重开改为当前关/当前局重开**（重开按钮与 R）：打砖块保留当前关与命数，扫雷保留关卡与雷数，推箱子重开当前关，五子棋保留等级，记忆翻牌保留轮次，数独/华容道保留进度；结束后「再来一局」回准备状态可重选难度；
+- **推箱子扩到 18 关**：简单 6 关（1–8 步）、普通 6 关（12–17 步）、困难 6 关（19–29 步），全部 BFS 验证可解，顶部显示「第 x / 6 关 · 步数」；
+- **深色模式五子棋黑子修复**：黑子加浅色描边与高光，深色棋盘上清晰可见；
+- **窗口标题统一为 MemoBox**（中英文一致，标题栏不再出现“摸鱼”字样）；
+- **移除五子棋虚假的“第几关”**：五子棋按对局进行，顶部改为显示难度 + 棋盘路数（如 普通 · 11×11）；赢棋后点「重开」同难度再开一局，点「再来一局」回难度选择。
+- 回归测试：双语标题、各游戏重开保留关卡、五子棋 9/11/13 路、深色绘制全部通过。
+
 ## v1.4.0 — 2026-12-17
 
 ### English
