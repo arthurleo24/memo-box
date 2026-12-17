@@ -10,7 +10,7 @@ use tauri_plugin_global_shortcut::GlobalShortcutExt;
 
 /// 国内 COS 目录（例如 https://bucket-125xxxx.cos.ap-shanghai.myqcloud.com/memo）。
 /// 留空时只走 GitHub；填上后 COS 优先，GitHub 作为海外备用。
-const COS_BASE: &str = "";
+const COS_BASE: &str = "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo";
 const GITHUB_MANIFEST: &str =
     "https://github.com/arthurleo24/memo-box/releases/latest/download/latest.json";
 
