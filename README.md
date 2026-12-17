@@ -32,7 +32,7 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_1.0.0_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
+| **MemoBox_1.0.1_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
 | **memo-box.exe** | Portable single executable (if WebView2 is already installed) |
 
 **Requirements:** Windows 10 / 11 (64-bit). Windows 11 ships with WebView2; most Windows 10 machines already have it, and the installer will guide you if it is missing.
