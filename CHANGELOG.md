@@ -3,6 +3,20 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.4.0 — 2026-12-17
+
+### English
+- **Gomoku board grows with difficulty**: Easy 9×9, Normal 11×11, Hard 13×13; AI engine adapts to the larger boards (still ~50–60 ms opening replies).
+- **Ghost cursor**: hovering the board shows a translucent dashed orange stone preview at the nearest intersection; the last move (yours or AI's) gets an orange marker.
+- **Restart returns to difficulty selection**: 重开 / R / 再来一局 now go back to the ready state where Easy / Normal / Hard pills are shown, so you can pick a new difficulty before pressing Start.
+- Canvas enlarged from 228 to 244px (window 308×460) for clearer stones and UI across all games.
+
+### 中文
+- **五子棋棋盘随难度变大**：简单 9×9、普通 11×11、困难 13×13；AI 适配大棋盘，开局仍 50–60ms 出招；
+- **落子光标**：鼠标悬停显示半透明橙色虚线“幽灵棋子”，上一手（自己或 AI）有橙色标记；
+- **重开后可重选难度**：「重开 / R / 再来一局」回到准备状态并显示 简单/普通/困难 胶囊，选好再点开始；
+- 画布 228→244（窗口 308×460），所有游戏棋子和文字更清晰。
+
 ## v1.3.1 — 2026-12-17
 
 ### English
