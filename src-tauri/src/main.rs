@@ -6,7 +6,7 @@ use std::time::Duration;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager};
-use tauri_plugin_global_shortcut::GlobalShortcutExt;
+use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
 /// 国内 COS 目录（例如 https://bucket-125xxxx.cos.ap-shanghai.myqcloud.com/memo）。
 /// 留空时只走 GitHub；填上后 COS 优先，GitHub 作为海外备用。
@@ -157,6 +157,85 @@ async fn install_update(app: AppHandle, url: String, sha256: String) -> Result<(
     }
 }
 
+
+/* ---------- 本机设置（老板键 / 置顶 / 启动最小化） ---------- */
+fn panic_shortcut(key: &str) -> Option<Shortcut> {
+    match key {
+        "Alt+T" => Some(Shortcut::new(Some(Modifiers::ALT), Code::KeyT)),
+        "Alt+Q" => Some(Shortcut::new(Some(Modifiers::ALT), Code::KeyQ)),
+        "Alt+M" => Some(Shortcut::new(Some(Modifiers::ALT), Code::KeyM)),
+        "Ctrl+Shift+X" => Some(Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::KeyX)),
+        "Alt+Shift+M" => Some(Shortcut::new(Some(Modifiers::ALT | Modifiers::SHIFT), Code::KeyM)),
+        _ => None,
+    }
+}
+
+fn settings_file(app: &AppHandle) -> PathBuf {
+    let dir = app.path().app_config_dir().unwrap_or_else(|_| std::env::temp_dir());
+    let _ = std::fs::create_dir_all(&dir);
+    dir.join("settings.json")
+}
+
+fn load_settings(app: &AppHandle) -> serde_json::Value {
+    let path = settings_file(app);
+    std::fs::read_to_string(path)
+        .ok()
+        .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+        .unwrap_or_else(|| serde_json::json!({}))
+}
+
+fn save_settings(app: &AppHandle, v: &serde_json::Value) {
+    let _ = std::fs::write(settings_file(app), serde_json::to_string_pretty(v).unwrap_or_default());
+}
+
+#[tauri::command]
+fn get_settings(app: AppHandle) -> serde_json::Value {
+    let s = load_settings(&app);
+    let key = s.get("panic_key").and_then(|x| x.as_str()).unwrap_or("Alt+T");
+    serde_json::json!({
+        "panic_key": key,
+        "always_on_top": s.get("always_on_top").and_then(|x| x.as_bool()).unwrap_or(false),
+        "start_minimized": s.get("start_minimized").and_then(|x| x.as_bool()).unwrap_or(false)
+    })
+}
+
+#[tauri::command]
+fn set_panic_key(app: AppHandle, key: String) -> Result<(), String> {
+    let new_sc = panic_shortcut(&key).ok_or_else(|| String::from("unsupported key"))?;
+    let mut s = load_settings(&app);
+    let old_key = s.get("panic_key").and_then(|x| x.as_str()).unwrap_or("Alt+T").to_string();
+    let gs = app.global_shortcut();
+    gs.unregister_all().map_err(|e| e.to_string())?;
+    if let Err(e) = gs.register(new_sc) {
+        if let Some(old) = panic_shortcut(&old_key) {
+            let _ = gs.register(old);
+        }
+        return Err(format!("register failed: {e}"));
+    }
+    s["panic_key"] = serde_json::json!(key);
+    save_settings(&app, &s);
+    Ok(())
+}
+
+#[tauri::command]
+fn set_always_on_top(app: AppHandle, enabled: bool) -> Result<(), String> {
+    if let Some(win) = app.get_webview_window("main") {
+        win.set_always_on_top(enabled).map_err(|e| e.to_string())?;
+    }
+    let mut s = load_settings(&app);
+    s["always_on_top"] = serde_json::json!(enabled);
+    save_settings(&app, &s);
+    Ok(())
+}
+
+#[tauri::command]
+fn set_start_minimized(app: AppHandle, enabled: bool) -> Result<(), String> {
+    let mut s = load_settings(&app);
+    s["start_minimized"] = serde_json::json!(enabled);
+    save_settings(&app, &s);
+    Ok(())
+}
+
 fn toggle_window(app: &AppHandle) {
     if let Some(win) = app.get_webview_window("main") {
         let visible = win.is_visible().unwrap_or(false);
@@ -187,7 +266,7 @@ fn set_window_title(app: AppHandle, title: String) -> Result<(), String> {
 }
 
 fn build_tray(app: &tauri::App) -> tauri::Result<()> {
-    let toggle = MenuItem::with_id(app, "toggle", "显示 / 隐藏 (Alt+T)", true, None::<&str>)?;
+    let toggle = MenuItem::with_id(app, "toggle", "显示 / 隐藏", true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&toggle, &quit])?;
     let mut builder = TrayIconBuilder::with_id("memo-tray")
@@ -221,33 +300,52 @@ fn main() {
         .plugin(tauri_plugin_process::init())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
-                .with_handler(|app, shortcut, event| {
-                    if event.state() == tauri_plugin_global_shortcut::ShortcutState::Pressed
-                        && shortcut.matches(
-                            tauri_plugin_global_shortcut::Modifiers::ALT,
-                            tauri_plugin_global_shortcut::Code::KeyT,
-                        )
-                    {
+                .with_handler(|app, _shortcut, event| {
+                    if event.state() == ShortcutState::Pressed {
                         toggle_window(app);
                     }
                 })
                 .build(),
         )
         .setup(|app| {
-            app.global_shortcut().register(
-                tauri_plugin_global_shortcut::Shortcut::new(
-                    Some(tauri_plugin_global_shortcut::Modifiers::ALT),
-                    tauri_plugin_global_shortcut::Code::KeyT,
-                ),
-            )?;
+            let handle: AppHandle = app.handle().clone();
+            let mut s = load_settings(&handle);
+            let saved_key = s
+                .get("panic_key")
+                .and_then(|x| x.as_str())
+                .unwrap_or("Alt+T")
+                .to_string();
+            let sc = panic_shortcut(&saved_key)
+                .unwrap_or_else(|| panic_shortcut("Alt+T").unwrap());
+            if app.global_shortcut().register(sc).is_err() {
+                if let Some(fallback) = panic_shortcut("Alt+T") {
+                    let _ = app.global_shortcut().register(fallback);
+                }
+                if saved_key != "Alt+T" {
+                    s["panic_key"] = serde_json::json!("Alt+T");
+                    save_settings(&handle, &s);
+                }
+            }
             let _ = build_tray(app);
+            if let Some(win) = handle.get_webview_window("main") {
+                if s.get("always_on_top").and_then(|x| x.as_bool()).unwrap_or(false) {
+                    let _ = win.set_always_on_top(true);
+                }
+                if s.get("start_minimized").and_then(|x| x.as_bool()).unwrap_or(false) {
+                    let _ = win.hide();
+                }
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             check_update,
             install_update,
             hide_window,
-            set_window_title
+            set_window_title,
+            get_settings,
+            set_panic_key,
+            set_always_on_top,
+            set_start_minimized
         ])
         .run(tauri::generate_context!())
         .expect("error while running moyu-box");
