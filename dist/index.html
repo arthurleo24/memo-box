@@ -55,10 +55,27 @@
     --modal-bg: #111827;
     --modal-border: rgba(255,255,255,.12);
   }
+  html[data-theme="light"] {
+    --card-bg: rgba(255,255,255,.66);
+    --card-border: rgba(255,255,255,.82);
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --dock-bg: rgba(255,255,255,.55);
+    --tab-bg: transparent;
+    --tab-border: transparent;
+    --tab-hover: rgba(0,0,0,.05);
+    --active-a: #fb923c;
+    --active-b: #f97316;
+    --active-text: #fff;
+    --btn-secondary: rgba(243,244,246,.9);
+    --shadow: 0 10px 28px rgba(15,23,42,.14);
+    --modal-bg: #ffffff;
+    --modal-border: rgba(15,23,42,.10);
+  }
   body { font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif; color:var(--ink);
          height:100vh; width:100vw; overflow:hidden; display:flex; flex-direction:column; align-items:center;
          justify-content:center; padding:4px 8px 8px; gap:5px; -webkit-font-smoothing:antialiased; }
-  .tabs { display:flex; flex-wrap:wrap; gap:3px; justify-content:center; padding:4px; max-width:216px;
+  .tabs { display:flex; flex-wrap:nowrap; align-items:center; gap:3px; justify-content:center; padding:4px 6px;
           background:var(--dock-bg); border:1px solid var(--card-border); border-radius:12px;
           backdrop-filter:blur(10px); box-shadow:0 2px 8px rgba(0,0,0,.08); }
   .tab { width:26px; height:25px; display:grid; place-items:center; border:0; background:var(--tab-bg);
@@ -70,11 +87,11 @@
   .wrap { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:8px 10px 9px;
           box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; gap:4px;
           width:288px; backdrop-filter:blur(14px) saturate(1.2); }
-  .hud { display:grid; grid-template-columns:1fr 70px 28px; column-gap:7px; align-items:center; width:256px; height:18px; font-size:12px; line-height:18px; color:var(--muted); padding:0 2px; }
+  .hud { display:grid; grid-template-columns:1fr 64px auto; column-gap:6px; align-items:center; width:264px; height:18px; font-size:12px; line-height:18px; color:var(--muted); padding:0 2px; }
   .hud-left { display:flex; gap:10px; align-items:center; white-space:nowrap; }
   .hud b { color:#fb923c; font-weight:700; }
   #stateLabel { text-align:center; color:var(--ink); opacity:.78; white-space:nowrap; justify-self:center; }
-  canvas { display:block; width:244px; height:244px; background:transparent; border-radius:10px; }
+  canvas { display:block; width:264px; height:264px; background:transparent; border-radius:10px; }
   .msg { text-align:center; font-size:12px; color:var(--muted); height:17px; line-height:17px; overflow:hidden; white-space:nowrap; max-width:264px; display:block; }
   .btns { display:flex; gap:6px; justify-content:center; }
   button.act { border:0; border-radius:999px; height:27px; padding:0 20px; display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:12px; cursor:pointer;
@@ -89,8 +106,38 @@
   #score { display:inline-block; }
   #score.bump { animation: scoreBump .22s ease; }
   @keyframes scoreBump { 0%{transform:scale(1)} 45%{transform:scale(1.35); color:#f97316} 100%{transform:scale(1)} }
-  #langBtn { justify-self:end; width:28px; height:17px; border:1px solid var(--card-border); background:var(--tab-hover); color:var(--muted); border-radius:6px; font-size:10px; padding:0; cursor:pointer; line-height:1; display:grid; place-items:center; font-family:inherit; }
+  #langBtn { width:28px; height:17px; border:1px solid var(--card-border); background:var(--tab-hover); color:var(--muted); border-radius:6px; font-size:10px; padding:0; cursor:pointer; line-height:1; display:grid; place-items:center; font-family:inherit; }
   #langBtn:hover { color:var(--ink); }
+  .hud-right { display:flex; align-items:center; gap:3px; justify-self:end; }
+  #gearBtn { width:18px; height:17px; border:1px solid var(--card-border); background:var(--tab-hover); color:var(--muted); border-radius:6px; padding:0; cursor:pointer; display:grid; place-items:center; font-family:inherit; }
+  #gearBtn:hover { color:var(--ink); }
+  #gearBtn svg { width:11px; height:11px; display:block; }
+  .moreTab { font-size:15px; line-height:1; font-weight:700; }
+  .helpBtn { width:27px; padding:0; border-radius:50%; font-weight:800; font-size:12px; flex:none; }
+  .modalMask { display:none; position:fixed; inset:0; z-index:960; background:rgba(2,6,23,.55); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:12px; box-sizing:border-box; }
+  .modalMask.show { display:flex; }
+  .modalCard { width:100%; max-width:284px; max-height:calc(100vh - 24px); overflow:auto; background:var(--modal-bg); border:1px solid var(--modal-border); border-radius:16px; box-shadow:0 14px 40px rgba(0,0,0,.35); padding:12px 13px 12px; color:var(--ink); }
+  .modalHead { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .modalHead > span { font-size:13px; font-weight:700; }
+  .modalClose { width:22px; height:22px; border:0; border-radius:50%; background:var(--tab-hover); color:var(--muted); font-size:15px; line-height:1; cursor:pointer; display:grid; place-items:center; }
+  .modalClose:hover { color:var(--ink); }
+  .gamesGrid { display:grid; grid-template-columns:1fr 1fr; gap:3px 6px; }
+  .gameItem { display:flex; align-items:center; gap:5px; padding:4px 5px; border-radius:8px; cursor:pointer; font-size:11px; color:var(--ink); border:1px solid transparent; }
+  .gameItem:hover { background:var(--tab-hover); }
+  .gameItem.active { background:var(--tab-hover); border-color:var(--card-border); font-weight:700; }
+  .gameItem .giIcon { width:15px; height:15px; display:grid; place-items:center; flex:none; }
+  .gameItem .giIcon svg { width:14px; height:14px; display:block; }
+  .gameItem .giName { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .gameItem .pin { width:16px; text-align:center; color:var(--muted); opacity:.5; font-size:12px; line-height:1; flex:none; }
+  .gameItem .pin.on { color:#f97316; opacity:1; }
+  .setRow { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:27px; font-size:11px; }
+  .setRow label { color:var(--ink); flex:none; }
+  .setRow select { background:var(--btn-secondary); color:var(--ink); border:1px solid var(--card-border); border-radius:7px; font-size:11px; padding:2px 5px; font-family:inherit; max-width:128px; }
+  .setRow input[type=checkbox] { accent-color:#f97316; width:14px; height:14px; }
+  .setRow input[type=range] { width:104px; accent-color:#f97316; }
+  .setNote { font-size:10px; line-height:1.5; color:var(--muted); margin:3px 0 4px; }
+  .helpBody { font-size:11.5px; line-height:1.65; color:var(--ink); }
+  .helpFoot { margin-top:8px; padding-top:7px; border-top:1px solid var(--card-border); font-size:10px; color:var(--muted); text-align:center; }
   .diffRow { display:none; height:21px; align-items:center; justify-content:center; gap:6px; }
   .diffBtn { border:1px solid var(--card-border); background:var(--tab-hover); color:var(--muted); border-radius:999px; font-size:10px; padding:2px 11px; cursor:pointer; font-family:inherit; line-height:1.25; }
   .diffBtn.on { background:linear-gradient(135deg,var(--active-a),var(--active-b)); color:#fff; border-color:transparent; font-weight:700; box-shadow:0 2px 6px rgba(249,115,22,.28); }
@@ -123,6 +170,49 @@
       </div>
     </div>
   </div>
+  <div id="allGamesMask" class="modalMask">
+    <div class="modalCard">
+      <div class="modalHead"><span data-t="more.title">全部游戏</span><button class="modalClose" data-close="allGamesMask">×</button></div>
+      <div class="gamesGrid" id="allGamesGrid">
+      <div class="gameItem" data-pick="snake"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-3 3-5 6-5h4a4 4 0 0 0 0-8h-2"/><circle cx="16.5" cy="8.5" r=".8" fill="currentColor" stroke="none"/><path d="M4 15c0 3 3 5 6 5h5a3 3 0 0 0 0-6"/></svg></span><span class="giName" data-t="game.snake">snake</span><span class="pin" data-pin="snake" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="g2048"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span class="giName" data-t="game.g2048">g2048</span><span class="pin" data-pin="g2048" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="mine"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="5.5"/><path d="M12 4v2M6.8 6.8l1.5 1.5M17.2 6.8l-1.5 1.5M19 13h2M3 13h2"/></svg></span><span class="giName" data-t="game.mine">mine</span><span class="pin" data-pin="mine" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="brick"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="7" height="4" rx="1"/><rect x="14" y="5" width="7" height="4" rx="1"/><rect x="8" y="11" width="8" height="4" rx="1"/><path d="M4 20h16"/><circle cx="16" cy="16.5" r="2.2"/></svg></span><span class="giName" data-t="game.brick">brick</span><span class="pin" data-pin="brick" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="tetris"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="8.5" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="giName" data-t="game.tetris">tetris</span><span class="pin" data-pin="tetris" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="memory"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="6" width="11" height="14" rx="2"/><rect x="9" y="4" width="11" height="14" rx="2"/><path d="M14 9h2M14 12h2"/></svg></span><span class="giName" data-t="game.memory">memory</span><span class="pin" data-pin="memory" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="shooter"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l5 16-5-3-5 3z"/><path d="M12 10v3"/></svg></span><span class="giName" data-t="game.shooter">shooter</span><span class="pin" data-pin="shooter" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="gomoku"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/><circle cx="8" cy="8" r="2.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="2.3"/></svg></span><span class="giName" data-t="game.gomoku">gomoku</span><span class="pin" data-pin="gomoku" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="flappy"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="10" cy="12" r="5"/><path d="M15 11l5 2-5 2zM9 10h.01"/><path d="M6 17l-2 2"/></svg></span><span class="giName" data-t="game.flappy">flappy</span><span class="pin" data-pin="flappy" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="sudoku"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></span><span class="giName" data-t="game.sudoku">sudoku</span><span class="pin" data-pin="sudoku" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="sokoban"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg></span><span class="giName" data-t="game.sokoban">sokoban</span><span class="pin" data-pin="sokoban" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="puzzle"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M14 17h7M17.5 13.5v7"/></svg></span><span class="giName" data-t="game.puzzle">puzzle</span><span class="pin" data-pin="puzzle" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="word"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg></span><span class="giName" data-t="game.word">word</span><span class="pin" data-pin="word" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="hg"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><path d="M6.5 10v3.2M17.5 10v3.2M6.5 13.2h11M12 13.2V17"/><rect x="8" y="17" width="8" height="5" rx="1.6"/></svg></span><span class="giName" data-t="game.hg">hg</span><span class="pin" data-pin="hg" title="置顶">☆</span></div>
+      </div>
+      <div class="setNote" data-t="more.note">点游戏开始；点右侧 ☆ 固定到上方快捷栏（最多 7 个）</div>
+    </div>
+  </div>
+  <div id="settingsMask" class="modalMask">
+    <div class="modalCard">
+      <div class="modalHead"><span data-t="set.title">设置</span><button class="modalClose" data-close="settingsMask">×</button></div>
+      <div class="setRow"><label data-t="set.panic">老板键（隐藏/显示）</label><select id="setPanic"><option value="Alt+T">Alt+T</option><option value="Alt+Q">Alt+Q</option><option value="Alt+M">Alt+M</option><option value="Ctrl+Shift+X">Ctrl+Shift+X</option><option value="Alt+Shift+M">Alt+Shift+M</option></select></div>
+      <div class="setNote" id="setPanicNote" data-t="set.panicNote">按此键整窗隐藏并自动暂停，再按显示；托盘图标作为兜底。</div>
+      <div class="setRow"><label data-t="set.top">窗口置顶</label><input type="checkbox" id="setTop"></div>
+      <div class="setRow"><label data-t="set.min">启动时最小化到托盘</label><input type="checkbox" id="setMin"></div>
+      <div class="setRow"><label data-t="set.mouseHide">鼠标移出窗口自动隐藏</label><input type="checkbox" id="setMouseHide"></div>
+      <div class="setRow"><label data-t="set.mouseDelay">移出后延迟</label><select id="setMouseDelay"><option value="300">0.3 秒</option><option value="600">0.6 秒</option><option value="1000">1.0 秒</option><option value="1500">1.5 秒</option><option value="2000">2.0 秒</option></select></div>
+      <div class="setRow"><label data-t="set.opacity">窗口透明度</label><span style="display:flex;align-items:center;gap:5px"><input type="range" id="setOpacity" min="55" max="100" step="1" value="100"><span id="setOpacityVal" style="width:30px;text-align:right;color:var(--muted)">100%</span></span></div>
+      <div class="setRow"><label data-t="set.theme">界面主题</label><select id="setTheme"><option value="auto" data-t="set.themeAuto">跟随系统</option><option value="light" data-t="set.themeLight">浅色</option><option value="dark" data-t="set.themeDark">深色</option></select></div>
+      <div class="setNote" data-t="set.stealth">失焦或隐藏时自动暂停并变淡；Win 自带 WebView2，不写注册表、无声音。</div>
+    </div>
+  </div>
+  <div id="helpMask" class="modalMask">
+    <div class="modalCard">
+      <div class="modalHead"><span id="helpTitle">玩法说明</span><button class="modalClose" data-close="helpMask">×</button></div>
+      <div class="helpBody" id="helpBody"></div>
+      <div class="helpFoot" data-t="help.foot">空格 暂停/继续 · R 重开当前关 · Esc 隐藏窗口</div>
+    </div>
+  </div>
   <div class="tabs" id="tabs">
     <button class="tab active" data-game="snake" title="贪吃蛇" data-t="game.snake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-3 3-5 6-5h4a4 4 0 0 0 0-8h-2"/><circle cx="16.5" cy="8.5" r=".8" fill="currentColor" stroke="none"/><path d="M4 15c0 3 3 5 6 5h5a3 3 0 0 0 0-6"/></svg></button>
     <button class="tab" data-game="g2048" title="2048" data-t="game.g2048"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
@@ -138,9 +228,11 @@
     <button class="tab" data-game="puzzle" title="数字华容道" data-t="game.puzzle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M14 17h7M17.5 13.5v7"/></svg></button>
     <button class="tab" data-game="word" title="拼字" data-t="game.word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg></button>
     <button class="tab" data-game="hg" title="合字" data-t="game.hg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><path d="M6.5 10v3.2M17.5 10v3.2M6.5 13.2h11M12 13.2V17"/><rect x="8" y="17" width="8" height="5" rx="1.6"/></svg></button>
+  
+    <button class="tab moreTab" id="moreBtn" title="全部游戏">⋯</button>
   </div>
   <div class="wrap">
-    <div class="hud"><div class="hud-left"><span><span id="scoreLabel">分数</span> <b id="score">0</b></span><span><span id="bestLabel">最高</span> <b id="best">0</b></span></div><span id="stateLabel">准备开始</span><button id="langBtn" title="切换语言 / Switch language">EN</button></div>
+    <div class="hud"><div class="hud-left"><span><span id="scoreLabel">分数</span> <b id="score">0</b></span><span><span id="bestLabel">最高</span> <b id="best">0</b></span></div><span id="stateLabel">准备开始</span><div class="hud-right"><button id="langBtn" title="切换语言 / Switch language">EN</button><button id="gearBtn" title="设置 / Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></div>
     <canvas id="cv" width="360" height="360"></canvas>
     <div class="msg" id="msg">点开始开玩</div>
     <div class="diffRow" id="diffRow">
@@ -151,6 +243,7 @@
     <div class="btns">
       <button class="act" id="mainBtn">开始</button>
       <button class="act secondary" id="resetBtn">重开</button>
+      <button class="act secondary helpBtn" id="helpBtn" title="玩法说明 / How to play">?</button>
     </div>
     <div class="keys" id="keysHint"></div>
   </div>
@@ -163,54 +256,51 @@ var scoreEl=document.getElementById('score'), bestEl=document.getElementById('be
     mainBtn=document.getElementById('mainBtn'), resetBtn=document.getElementById('resetBtn'),
     keysHint=document.getElementById('keysHint');
 var game='snake', running=false, paused=false, raf=0, lastT=0, score=0, won=false, runState='ready';
-try{
-  var savedGame=localStorage.getItem('memo_last_game');
-  if(savedGame){
-    var tabEls=document.querySelectorAll('.tab');
-    for(var ti=0;ti<tabEls.length;ti++){
-      if(tabEls[ti].dataset && tabEls[ti].dataset.game===savedGame){
-        game=savedGame;
-        for(var tj=0;tj<tabEls.length;tj++) tabEls[tj].classList.remove('active');
-        tabEls[ti].classList.add('active');
-        break;
-      }
-    }
-  }
-}catch(e){}
+var GAME_IDS=['snake','g2048','mine','brick','tetris','memory','shooter','gomoku','flappy','sudoku','sokoban','puzzle','word','hg'];
+try{ var savedGame=localStorage.getItem('memo_last_game'); if(savedGame&&GAME_IDS.indexOf(savedGame)>=0) game=savedGame; }catch(e){}
+var PANIC_KEY='Alt+T';
 
 /* ---------- i18n (中文 / English) ---------- */
-var I18N={"zh": {"game.snake": "贪吃蛇", "game.g2048": "2048", "game.mine": "扫雷", "game.brick": "打砖块", "game.tetris": "俄罗斯方块", "game.memory": "记忆翻牌", "game.shooter": "打飞机", "game.gomoku": "五子棋（人机）", "game.flappy": "Flappy 小鸟", "game.sudoku": "数独", "ui.score": "分数", "ui.best": "最高", "state.ready": "准备开始", "state.playing": "游戏中", "state.paused": "已暂停", "state.over": "结束", "btn.start": "开始", "btn.pause": "暂停", "btn.resume": "继续", "btn.again": "再来一局", "lang.btn": "EN", "tip.first": "第一次玩？按 Alt+T 一键隐藏/显示", "tip.ready": "点「开始」开玩，帮助在下方", "hint.snake": "WASD / 方向键 转向", "hint.g2048": "WASD / 方向键 合并", "hint.mine": "左键挖开 · 右键插旗", "hint.brick": "鼠标挡板 · 点击发射", "hint.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速", "hint.memory": "点击翻牌 · 配对消除", "hint.shooter": "←→ / A D 移动", "hint.gomoku": "点击落子 · 你执黑先手", "hint.flappy": "空格 / 点击 起飞", "hint.sudoku": "点格子 + 数字键 1-9", "r.snake": "点「开始」或按方向键", "r.g2048": "点「开始」或按方向键合并", "r.mine": "左键挖开 · 右键插旗（首点安全）", "r.brick": "点「开始」或点击画布发射小球", "r.tetris": "点「开始」或按方向键开玩", "r.memory": "点卡片翻开，找成对图案", "r.shooter": "点「开始」自动开火，←→ 移动", "r.gomoku": "点棋盘落黑子，先连五获胜", "r.flappy": "点「开始」，按空格或点击起飞", "r.sudoku": "点空格子填数字，每行/列/宫不重复", "p.snake": "WASD/方向键 转向，空格暂停", "p.g2048": "方向键/WASD 移动合并，拼出 2048", "p.mine": "左键挖开（首点安全）· 右键插旗", "p.brick": "点击画布发射小球，鼠标控制挡板", "p.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速 · 空格暂停", "p.memory": "点卡片翻开配对", "p.shooter": "自动开火，←→ 或 A/D 移动", "p.gomoku": "点击棋盘落子", "p.flappy": "按空格/点击起飞，穿过水管", "p.sudoku": "点空格子，按数字键填写（4×4 / 6×6 / 9×9）", "msg.paused": "已暂停 · R 重开", "msg.resume": "继续游戏中", "snake.wall": "撞墙啦！这局 {s} 分", "snake.self": "咬到自己啦！这局 {s} 分", "g2048.win": "🎉 合出 2048 啦！继续冲更高分", "g2048.over": "无路可走啦！最终 {s} 分{done}", "g2048.done": "（已达成 2048）", "g2048.keep": "已达成 2048，继续冲高分！", "g2048.move": "方向键/WASD 移动合并", "mine.boom": "踩到雷啦💥 已挖开 {n} 格", "mine.clear": "全清啦 🎉 用时 {m} 步挖开 {n} 格", "mine.prog": "第 {lv} 关 · 已挖开 {n} / {total} 格 · 右键插旗", "mine.flag": "旗子 {f} / {m} · 左键挖开", "brick.hud": "生命 {l} · 第 {lv} 关 · 分数 {s}", "brick.launch": "点击发射小球", "brick.level": "过关！第 {lv} 关 · 砖更多/球更快/挡板变短", "brick.lost": "小球掉啦！最终 {s} 分（共 {lv} 关）", "brick.life": "掉了一颗，还剩 {l} 条命，点画布发射", "brick.go": "小球发射！鼠标移动挡板", "tetris.over": "堆到顶啦！这局 {s} 分", "mem.done": "全部配对！用了 {m} 步", "sh.score": "分数 {s}", "sh.over": "被敌机突破啦！这局 {s} 分", "gm.aiwin": "电脑连成五子，再试一局吧", "gm.turn": "轮到你了", "gm.win": "五子连珠！你赢啦 🎉", "gm.thinking": "电脑思考中…", "gm.youblack": "你执黑 · 点棋盘落子", "gm.aithink": "电脑思考中…", "fl.score": "分数 {s}", "fl.over": "撞地/撞顶啦！这局 {s} 分", "fl.pipe": "撞到水管啦！这局 {s} 分", "su.hint": "每行/列/宫 不重复", "su.bad": "有冲突，再想想～", "su.done": "第 {lv} 题完成！🎉 用了 {s} 次填写", "up.new": "发现新版本 v{v}{note}", "up.now": "立即更新", "up.downloading": "正在下载更新…", "up.installing": "更新中…", "up.done": "更新完成，正在重启…", "up.fail": "更新失败：", "up.retry": "重试", "brick.msg": "点击画布发射小球，鼠标控制挡板", "btn.restart": "重开", "up.found": "发现新版本", "up.later": "稍后", "up.progress": "正在下载并安装，请稍候…", "up.failmsg": "更新失败，请稍后重试", "up.noNotes": "稳定性与体验优化", "game.sokoban": "推箱子", "game.puzzle": "数字华容道", "hint.sokoban": "WASD / 方向键 移动推箱子", "hint.puzzle": "点方块或方向键移动", "r.sokoban": "把箱子推到目标点上，全部归位过关", "r.puzzle": "点相邻方块或方向键，按顺序还原 1 到最后", "p.sokoban": "WASD/方向键 移动，把箱子推到目标", "p.puzzle": "点方块或方向键滑动；越难棋盘越大", "soko.win": "第 {n} 关完成！", "soko.done": "全部箱子归位，通关啦 🎉", "soko.steps": "第 {n} / {total} 关 · 步数 {s}", "puz.win": "还原成功！用了 {m} 步", "puz.steps": "步数 {m}", "hint.common": "<b>Alt+T 隐藏/显示</b> · 空格暂停 · R 重开", "hint.common.flappy": "<b>Alt+T 隐藏/显示</b> · R 重开", "diff.easy": "简单", "diff.normal": "普通", "diff.hard": "困难", "level.n": "第 {n} 关", "mine.next": "第 {lv} 关清盘！下一关雷更多 🎉", "memory.win": "第 {lv} 轮全配对！用了 {m} 步", "memory.hud": "第 {r} 轮 · {m} 步", "gm.draw": "平局！棋盘满了", "brick.retry": "重开第 {lv} 关", "soko.retry": "重开第 {n} 关", "game.word": "拼字", "hint.word": "点字块填入下方槽位", "r.word": "看提示，用字块拼出四字成语", "p.word": "点字块填入槽位，点槽位可取回", "wb.done": "拼对啦！", "wb.bad": "顺序不对，再试试", "wb.level": "第 {n} 题", "game.hg": "合字", "hint.hg": "点字块合成文章里的字", "r.hg": "看文章里的橙色字，用下方字块合成它", "p.hg": "点字块组成橙色目标 · 点已选可取消", "hg.level": "第 {n} 关", "hg.hintbtn": "提示 {n}", "hg.empty": "点两个字块合成汉字", "hg.emptyEn": "点字母拼出橙色单词", "hg.done": "合出「{c}」！", "hg.bad": "拼不成本关的字", "hg.need": "还差一个部件", "hg.hint": "提示：高亮了一组部件", "hg.hintNone": "提示用完了", "hg.win": "第 {n} 关完成！进入下一关", "hg.typing": "当前：{w}", "hg.enlabel": "Word Hunt", "snake.rock": "撞到石头啦！这局 {s} 分", "soko.round": "第 {n} 轮完成！重新洗牌再来", "snake.rocktip": "石头出现！注意绕开", "tetris.gab": "垃圾行出现，小心！", "sh.hit": "被击中！还剩 {l} 条命"}, "en": {"game.snake": "Snake", "game.g2048": "2048", "game.mine": "Minesweeper", "game.brick": "Breakout", "game.tetris": "Tetris", "game.memory": "Memory Match", "game.shooter": "Sky Shooter", "game.gomoku": "Gomoku (vs AI)", "game.flappy": "Flappy Bird", "game.sudoku": "Sudoku", "ui.score": "Score", "ui.best": "Best", "state.ready": "Ready", "state.playing": "Playing", "state.paused": "Paused", "state.over": "Game Over", "btn.start": "Start", "btn.pause": "Pause", "btn.resume": "Resume", "btn.again": "Play Again", "lang.btn": "中文", "tip.first": "First time? Press Alt+T to hide / show", "tip.ready": "Press Start to play - hints below", "hint.snake": "WASD / Arrows turn", "hint.g2048": "WASD / Arrows merge", "hint.mine": "Left-click dig · Right-click flag", "hint.brick": "Mouse paddle · Click launch", "hint.tetris": "Left/Right move · Up rotate · Down drop", "hint.memory": "Click cards · Match pairs", "hint.shooter": "Left/Right or A D move", "hint.gomoku": "Click to place · You are black", "hint.flappy": "Space / Click flap", "hint.sudoku": "Click cell + number keys 1-9", "r.snake": "Press Start or arrow keys", "r.g2048": "Press Start or arrow keys to merge", "r.mine": "Left-click dig · Right-click flag (first click safe)", "r.brick": "Press Start or click the board to launch", "r.tetris": "Press Start or arrow keys to play", "r.memory": "Click cards to find matching pairs", "r.shooter": "Press Start - auto fire, Left/Right move", "r.gomoku": "Click the board to place black; five wins", "r.flappy": "Press Start, Space or click to flap", "r.sudoku": "Fill blanks; no repeats in any row, column or box", "p.snake": "WASD/Arrows turn, Space pauses", "p.g2048": "Arrows/WASD merge tiles, reach 2048", "p.mine": "Left-click dig (first safe) · Right-click flag", "p.brick": "Click to launch, move paddle with mouse", "p.tetris": "Left/Right move · Up rotate · Down drop · Space pause", "p.memory": "Click cards to match pairs", "p.shooter": "Auto-fire, Left/Right or A/D to move", "p.gomoku": "Click the board to place a stone", "p.flappy": "Space/click to flap through pipes", "p.sudoku": "Click a blank cell, then press number keys (4x4 / 6x6 / 9x9)", "msg.paused": "Paused · R to restart", "msg.resume": "Resuming", "snake.wall": "Hit the wall! Score {s}", "snake.self": "Bit yourself! Score {s}", "g2048.win": "🎉 2048! Keep going for a higher score", "g2048.over": "No moves left! Final score {s}{done}", "g2048.done": " (2048 reached)", "g2048.keep": "2048 reached - keep going!", "g2048.move": "Arrows/WASD to merge", "mine.boom": "Boom! You opened {n} cells", "mine.clear": "Cleared! {n} cells in {m} moves", "mine.prog": "Level {lv} · Opened {n} / {total} · right-click to flag", "mine.flag": "Flags {f} / {m} · left-click to dig", "brick.hud": "Lives {l} · Level {lv} · Score {s}", "brick.launch": "Click to launch", "brick.level": "Level {lv}! More bricks / faster ball / shorter paddle", "brick.lost": "Ball lost! Final score {s} (level {lv})", "brick.life": "Lost a ball, {l} lives left. Click to launch", "brick.go": "Ball launched! Move the paddle with your mouse", "tetris.over": "Stack reached the top! Score {s}", "mem.done": "All matched! {m} moves", "sh.score": "Score {s}", "sh.over": "Overrun! Score {s}", "gm.aiwin": "AI got five in a row. Try again", "gm.turn": "Your turn", "gm.win": "Five in a row! You win 🎉", "gm.thinking": "AI thinking…", "gm.youblack": "You are black · click to place", "gm.aithink": "AI thinking…", "fl.score": "Score {s}", "fl.over": "Crashed! Score {s}", "fl.pipe": "Hit a pipe! Score {s}", "su.hint": "No repeats per row / col / box", "su.bad": "Conflict! Try another number", "su.done": "Puzzle {lv} solved! 🎉 {s} entries", "up.new": "New version v{v}{note}", "up.now": "Update now", "up.downloading": "Downloading update…", "up.installing": "Installing…", "up.done": "Updated, restarting…", "up.fail": "Update failed: ", "up.retry": "Retry", "brick.msg": "Click the board to launch, mouse controls paddle", "btn.restart": "Restart", "up.found": "New version available", "up.later": "Later", "up.progress": "Downloading and installing…", "up.failmsg": "Update failed, please try again later", "up.noNotes": "Bug fixes and improvements", "game.sokoban": "Sokoban", "game.puzzle": "Sliding Puzzle", "hint.sokoban": "WASD / Arrows move & push boxes", "hint.puzzle": "Click a tile or use arrow keys", "r.sokoban": "Push every box onto a target", "r.puzzle": "Swap tiles into order 1 to last using clicks or arrows", "p.sokoban": "WASD/Arrows move; push boxes onto targets", "p.puzzle": "Click tiles or use arrows; bigger boards on harder levels", "soko.win": "Level {n} solved!", "soko.done": "All boxes on target. You win! 🎉", "soko.steps": "Level {n} / {total} · Moves {s}", "puz.win": "Solved! {m} moves", "puz.steps": "Moves {m}", "hint.common": "<b>Alt+T Hide/Show</b> · Space pause · R restart", "hint.common.flappy": "<b>Alt+T Hide/Show</b> · R restart", "diff.easy": "Easy", "diff.normal": "Normal", "diff.hard": "Hard", "level.n": "Lv.{n}", "mine.next": "Level {lv} cleared! More mines next 🎉", "memory.win": "Round {lv} cleared! {m} moves", "memory.hud": "Round {r} · {m} moves", "gm.draw": "Draw! Board is full", "brick.retry": "Restarting level {lv}", "soko.retry": "Restarting level {n}", "game.word": "Word Builder", "hint.word": "Tap tiles to fill the slots", "r.word": "Read the clue and build the 4-letter word", "p.word": "Tap tiles to fill slots; tap a slot to take it back", "wb.done": "Correct!", "wb.bad": "Wrong order, try again", "wb.level": "Puzzle {n}", "game.hg": "Character Merge", "hint.hg": "Tap letter tiles to spell the words", "r.hg": "Merge the orange characters in the passage using the tiles below", "p.hg": "Tap tiles to build the orange target", "hg.level": "Lv.{n}", "hg.hintbtn": "Hint {n}", "hg.empty": "Tap two tiles to merge a character", "hg.emptyEn": "Tap letters to spell an orange word", "hg.done": "Made “{c}”!", "hg.bad": "Not a target here", "hg.need": "Need one more part", "hg.hint": "Hint: highlighted a set of tiles", "hg.hintNone": "No hints left", "hg.win": "Level {n} cleared! Next...", "hg.typing": "Word: {w}", "hg.enlabel": "Word Hunt", "snake.rock": "Hit a rock! Score {s}", "soko.round": "Round {n} complete! Shuffled again", "snake.rocktip": "Rocks appeared! Avoid them", "tetris.gab": "Garbage row added!", "sh.hit": "Hit! {l} lives left"}};
+var I18N={"zh": {"game.snake": "贪吃蛇", "game.g2048": "2048", "game.mine": "扫雷", "game.brick": "打砖块", "game.tetris": "俄罗斯方块", "game.memory": "记忆翻牌", "game.shooter": "打飞机", "game.gomoku": "五子棋（人机）", "game.flappy": "Flappy 小鸟", "game.sudoku": "数独", "ui.score": "分数", "ui.best": "最高", "state.ready": "准备开始", "state.playing": "游戏中", "state.paused": "已暂停", "state.over": "结束", "btn.start": "开始", "btn.pause": "暂停", "btn.resume": "继续", "btn.again": "再来一局", "lang.btn": "EN", "tip.first": "第一次玩？按 Alt+T 一键隐藏/显示", "tip.ready": "点「开始」开玩，帮助在下方", "hint.snake": "WASD / 方向键 转向", "hint.g2048": "WASD / 方向键 合并", "hint.mine": "左键挖开 · 右键插旗", "hint.brick": "鼠标挡板 · 点击发射", "hint.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速", "hint.memory": "点击翻牌 · 配对消除", "hint.shooter": "←→ / A D 移动", "hint.gomoku": "点击落子 · 你执黑先手", "hint.flappy": "空格 / 点击 起飞", "hint.sudoku": "点格子 + 数字键 1-9", "r.snake": "点「开始」或按方向键", "r.g2048": "点「开始」或按方向键合并", "r.mine": "左键挖开 · 右键插旗（首点安全）", "r.brick": "点「开始」或点击画布发射小球", "r.tetris": "点「开始」或按方向键开玩", "r.memory": "点卡片翻开，找成对图案", "r.shooter": "点「开始」自动开火，←→ 移动", "r.gomoku": "点棋盘落黑子，先连五获胜", "r.flappy": "点「开始」，按空格或点击起飞", "r.sudoku": "点空格子填数字，每行/列/宫不重复", "p.snake": "WASD/方向键 转向，空格暂停", "p.g2048": "方向键/WASD 移动合并，拼出 2048", "p.mine": "左键挖开（首点安全）· 右键插旗", "p.brick": "点击画布发射小球，鼠标控制挡板", "p.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速 · 空格暂停", "p.memory": "点卡片翻开配对", "p.shooter": "自动开火，←→ 或 A/D 移动", "p.gomoku": "点击棋盘落子", "p.flappy": "按空格/点击起飞，穿过水管", "p.sudoku": "点空格子，按数字键填写（4×4 / 6×6 / 9×9）", "msg.paused": "已暂停 · R 重开", "msg.resume": "继续游戏中", "snake.wall": "撞墙啦！这局 {s} 分", "snake.self": "咬到自己啦！这局 {s} 分", "g2048.win": "🎉 合出 2048 啦！继续冲更高分", "g2048.over": "无路可走啦！最终 {s} 分{done}", "g2048.done": "（已达成 2048）", "g2048.keep": "已达成 2048，继续冲高分！", "g2048.move": "方向键/WASD 移动合并", "mine.boom": "踩到雷啦💥 已挖开 {n} 格", "mine.clear": "全清啦 🎉 用时 {m} 步挖开 {n} 格", "mine.prog": "第 {lv} 关 · 已挖开 {n} / {total} 格 · 右键插旗", "mine.flag": "旗子 {f} / {m} · 左键挖开", "brick.hud": "生命 {l} · 第 {lv} 关 · 分数 {s}", "brick.launch": "点击发射小球", "brick.level": "过关！第 {lv} 关 · 砖更多/球更快/挡板变短", "brick.lost": "小球掉啦！最终 {s} 分（共 {lv} 关）", "brick.life": "掉了一颗，还剩 {l} 条命，点画布发射", "brick.go": "小球发射！鼠标移动挡板", "tetris.over": "堆到顶啦！这局 {s} 分", "mem.done": "全部配对！用了 {m} 步", "sh.score": "分数 {s}", "sh.over": "被敌机突破啦！这局 {s} 分", "gm.aiwin": "电脑连成五子，再试一局吧", "gm.turn": "轮到你了", "gm.win": "五子连珠！你赢啦 🎉", "gm.thinking": "电脑思考中…", "gm.youblack": "你执黑 · 点棋盘落子", "gm.aithink": "电脑思考中…", "fl.score": "分数 {s}", "fl.over": "撞地/撞顶啦！这局 {s} 分", "fl.pipe": "撞到水管啦！这局 {s} 分", "su.hint": "每行/列/宫 不重复", "su.bad": "有冲突，再想想～", "su.done": "第 {lv} 题完成！🎉 用了 {s} 次填写", "up.new": "发现新版本 v{v}{note}", "up.now": "立即更新", "up.downloading": "正在下载更新…", "up.installing": "更新中…", "up.done": "更新完成，正在重启…", "up.fail": "更新失败：", "up.retry": "重试", "brick.msg": "点击画布发射小球，鼠标控制挡板", "btn.restart": "重开", "up.found": "发现新版本", "up.later": "稍后", "up.progress": "正在下载并安装，请稍候…", "up.failmsg": "更新失败，请稍后重试", "up.noNotes": "稳定性与体验优化", "game.sokoban": "推箱子", "game.puzzle": "数字华容道", "hint.sokoban": "WASD / 方向键 移动推箱子", "hint.puzzle": "点方块或方向键移动", "r.sokoban": "把箱子推到目标点上，全部归位过关", "r.puzzle": "点相邻方块或方向键，按顺序还原 1 到最后", "p.sokoban": "WASD/方向键 移动，把箱子推到目标", "p.puzzle": "点方块或方向键滑动；越难棋盘越大", "soko.win": "第 {n} 关完成！", "soko.done": "全部箱子归位，通关啦 🎉", "soko.steps": "第 {n} / {total} 关 · 步数 {s}", "puz.win": "还原成功！用了 {m} 步", "puz.steps": "步数 {m}", "hint.common": "<b>Alt+T 隐藏/显示</b> · 空格暂停 · R 重开", "hint.common.flappy": "<b>Alt+T 隐藏/显示</b> · R 重开", "diff.easy": "简单", "diff.normal": "普通", "diff.hard": "困难", "level.n": "第 {n} 关", "mine.next": "第 {lv} 关清盘！下一关雷更多 🎉", "memory.win": "第 {lv} 轮全配对！用了 {m} 步", "memory.hud": "第 {r} 轮 · {m} 步", "gm.draw": "平局！棋盘满了", "brick.retry": "重开第 {lv} 关", "soko.retry": "重开第 {n} 关", "game.word": "拼字", "hint.word": "点字块填入下方槽位", "r.word": "看提示，用字块拼出四字成语", "p.word": "点字块填入槽位，点槽位可取回", "wb.done": "拼对啦！", "wb.bad": "顺序不对，再试试", "wb.level": "第 {n} 题", "game.hg": "合字", "hint.hg": "点字块合成文章里的字", "r.hg": "看文章里的橙色字，用下方字块合成它", "p.hg": "点字块组成橙色目标 · 点已选可取消", "hg.level": "第 {n} 关", "hg.hintbtn": "提示 {n}", "hg.empty": "点两个字块合成汉字", "hg.emptyEn": "点字母拼出橙色单词", "hg.done": "合出「{c}」！", "hg.bad": "拼不成本关的字", "hg.need": "还差一个部件", "hg.hint": "提示：高亮了一组部件", "hg.hintNone": "提示用完了", "hg.win": "第 {n} 关完成！进入下一关", "hg.typing": "当前：{w}", "hg.enlabel": "Word Hunt", "snake.rock": "撞到石头啦！这局 {s} 分", "soko.round": "第 {n} 轮完成！重新洗牌再来", "snake.rocktip": "石头出现！注意绕开", "tetris.gab": "垃圾行出现，小心！", "sh.hit": "被击中！还剩 {l} 条命", "more.btn": "全部游戏", "more.title": "全部游戏", "more.note": "点游戏开始；点右侧 ☆ 固定到上方快捷栏（最多 7 个）", "set.title": "设置", "set.panic": "老板键（隐藏/显示）", "set.panicNote": "按此键整窗隐藏并自动暂停，再按显示；托盘图标作为兜底。", "set.panicOk": "老板键已切换为", "set.panicFail": "切换失败（可能被占用）：", "set.top": "窗口置顶", "set.min": "启动时最小化到托盘", "set.opacity": "窗口透明度", "set.theme": "界面主题", "set.themeAuto": "跟随系统", "set.themeLight": "浅色", "set.themeDark": "深色", "set.stealth": "失焦或隐藏时自动暂停并变淡；鼠标移出隐藏为可选项，延迟可调（默认 0.6 秒），隐藏前会先暂停游戏。", "help.title": "玩法说明", "help.foot": "空格 暂停/继续 · R 重开当前关 · Esc 隐藏窗口", "pause.tip": "空格 继续 · R 重开当前关", "rule.snake": "方向键 / WASD 转向，吃红豆得分并加速。\n困难模式每 50 分出现石头障碍；撞墙、撞自己或撞石头都会结束。", "rule.g2048": "方向键 / WASD 移动并合并相同数字，尽量合成 2048 及以上。\n困难模式更容易出现 4，并且每 8 次有效移动会额外生成一个方块。", "rule.mine": "左键挖开格子，右键插旗；数字表示周围 8 格的雷数。\n首点安全（困难只保点击格）；清盘进入下一关，棋盘 9×9 → 11×11 → 12×12，雷密度逐关提高。", "rule.brick": "鼠标移动挡板，点击画布发射小球；打光所有砖过下一关。\n每关球更快、挡板更短、砖排更多；第 4 关起（困难第 3 关）出现需要打 2 次的钢砖。", "rule.tetris": "←→ 移动，↑ 旋转，↓ 加速下落，空格直落；消行得分并提速。\n普通第 3 级、困难第 2 级起，每升一级底部会加入 1 行带洞的垃圾行。", "rule.memory": "点击卡片翻开，找到两张相同图案即可配对，步数越少越好。\n难度决定牌数：3×2 / 4×3 / 4×5；越难翻错后盖回越快。", "rule.shooter": "自动开火；←→ 或 A/D 移动战机，别让敌机飞过底线。\n第 3 级起敌机会曲线飞行，第 6 级起会发射子弹。", "rule.gomoku": "点击棋盘交叉点落黑子，先连成五子获胜。\n简单 9×9 / 普通 11×11 / 困难 13×13；AI 为本地 α-β 搜索，困难档 6 层。", "rule.flappy": "按空格或点击画布起飞，穿过水管得分，撞到管子/地面/顶部结束。\n每过 5 分升一级，缝隙变窄、速度变快；困难 10 分后水管会上下摆动。", "rule.sudoku": "点空格子，再按键盘 1–9 填数字；每行、每列、每个宫不能重复。\n简单 4×4 / 普通 6×6 / 困难 9×9（挖 50 空，保证唯一解）；填满且无冲突即过关。", "rule.sokoban": "方向键 / WASD 移动，把箱子推到橙色目标点；所有箱子归位过关。\n每档 6 个手工关卡，之后进入随机生成的无尽模式；重开 = 当前关重开。", "rule.puzzle": "点击空格相邻的方块（或方向键）滑动，把数字按顺序还原，空格留在最后。\n简单 3×3 / 普通 4×4 / 困难 5×5；点「重开」重新打乱本关。", "rule.word": "看顶部提示，从下方字块中选出组成成语/单词的字，依次填入 4 个槽位。\n中文为四字成语，英文为 4 字母单词；难度决定干扰字块 2/4/6 个；点已填槽位可取回。", "rule.hg": "顶部文章里橙色的字是本关目标，点下方两个字块合成它；拼对后字变绿，全部完成过关。\n困难档有少数三部件字；英文模式改为点字母拼出橙色单词（3–7 个字母）。\n拼错只会抖动清空，不扣分不限时；右上角「提示」每关 1–2 次，会高亮一组正确字块。", "soko.endless": "手工关卡全部完成！进入随机无尽模式", "soko.endlesshud": "无尽第 {n} 关 · 步数 {s}", "set.mouseHide": "鼠标移出窗口自动隐藏", "set.mouseDelay": "移出后延迟", "set.secUnit": "秒"}, "en": {"game.snake": "Snake", "game.g2048": "2048", "game.mine": "Minesweeper", "game.brick": "Breakout", "game.tetris": "Tetris", "game.memory": "Memory Match", "game.shooter": "Sky Shooter", "game.gomoku": "Gomoku (vs AI)", "game.flappy": "Flappy Bird", "game.sudoku": "Sudoku", "ui.score": "Score", "ui.best": "Best", "state.ready": "Ready", "state.playing": "Playing", "state.paused": "Paused", "state.over": "Game Over", "btn.start": "Start", "btn.pause": "Pause", "btn.resume": "Resume", "btn.again": "Play Again", "lang.btn": "中文", "tip.first": "First time? Press Alt+T to hide / show", "tip.ready": "Press Start to play - hints below", "hint.snake": "WASD / Arrows turn", "hint.g2048": "WASD / Arrows merge", "hint.mine": "Left-click dig · Right-click flag", "hint.brick": "Mouse paddle · Click launch", "hint.tetris": "Left/Right move · Up rotate · Down drop", "hint.memory": "Click cards · Match pairs", "hint.shooter": "Left/Right or A D move", "hint.gomoku": "Click to place · You are black", "hint.flappy": "Space / Click flap", "hint.sudoku": "Click cell + number keys 1-9", "r.snake": "Press Start or arrow keys", "r.g2048": "Press Start or arrow keys to merge", "r.mine": "Left-click dig · Right-click flag (first click safe)", "r.brick": "Press Start or click the board to launch", "r.tetris": "Press Start or arrow keys to play", "r.memory": "Click cards to find matching pairs", "r.shooter": "Press Start - auto fire, Left/Right move", "r.gomoku": "Click the board to place black; five wins", "r.flappy": "Press Start, Space or click to flap", "r.sudoku": "Fill blanks; no repeats in any row, column or box", "p.snake": "WASD/Arrows turn, Space pauses", "p.g2048": "Arrows/WASD merge tiles, reach 2048", "p.mine": "Left-click dig (first safe) · Right-click flag", "p.brick": "Click to launch, move paddle with mouse", "p.tetris": "Left/Right move · Up rotate · Down drop · Space pause", "p.memory": "Click cards to match pairs", "p.shooter": "Auto-fire, Left/Right or A/D to move", "p.gomoku": "Click the board to place a stone", "p.flappy": "Space/click to flap through pipes", "p.sudoku": "Click a blank cell, then press number keys (4x4 / 6x6 / 9x9)", "msg.paused": "Paused · R to restart", "msg.resume": "Resuming", "snake.wall": "Hit the wall! Score {s}", "snake.self": "Bit yourself! Score {s}", "g2048.win": "🎉 2048! Keep going for a higher score", "g2048.over": "No moves left! Final score {s}{done}", "g2048.done": " (2048 reached)", "g2048.keep": "2048 reached - keep going!", "g2048.move": "Arrows/WASD to merge", "mine.boom": "Boom! You opened {n} cells", "mine.clear": "Cleared! {n} cells in {m} moves", "mine.prog": "Level {lv} · Opened {n} / {total} · right-click to flag", "mine.flag": "Flags {f} / {m} · left-click to dig", "brick.hud": "Lives {l} · Level {lv} · Score {s}", "brick.launch": "Click to launch", "brick.level": "Level {lv}! More bricks / faster ball / shorter paddle", "brick.lost": "Ball lost! Final score {s} (level {lv})", "brick.life": "Lost a ball, {l} lives left. Click to launch", "brick.go": "Ball launched! Move the paddle with your mouse", "tetris.over": "Stack reached the top! Score {s}", "mem.done": "All matched! {m} moves", "sh.score": "Score {s}", "sh.over": "Overrun! Score {s}", "gm.aiwin": "AI got five in a row. Try again", "gm.turn": "Your turn", "gm.win": "Five in a row! You win 🎉", "gm.thinking": "AI thinking…", "gm.youblack": "You are black · click to place", "gm.aithink": "AI thinking…", "fl.score": "Score {s}", "fl.over": "Crashed! Score {s}", "fl.pipe": "Hit a pipe! Score {s}", "su.hint": "No repeats per row / col / box", "su.bad": "Conflict! Try another number", "su.done": "Puzzle {lv} solved! 🎉 {s} entries", "up.new": "New version v{v}{note}", "up.now": "Update now", "up.downloading": "Downloading update…", "up.installing": "Installing…", "up.done": "Updated, restarting…", "up.fail": "Update failed: ", "up.retry": "Retry", "brick.msg": "Click the board to launch, mouse controls paddle", "btn.restart": "Restart", "up.found": "New version available", "up.later": "Later", "up.progress": "Downloading and installing…", "up.failmsg": "Update failed, please try again later", "up.noNotes": "Bug fixes and improvements", "game.sokoban": "Sokoban", "game.puzzle": "Sliding Puzzle", "hint.sokoban": "WASD / Arrows move & push boxes", "hint.puzzle": "Click a tile or use arrow keys", "r.sokoban": "Push every box onto a target", "r.puzzle": "Swap tiles into order 1 to last using clicks or arrows", "p.sokoban": "WASD/Arrows move; push boxes onto targets", "p.puzzle": "Click tiles or use arrows; bigger boards on harder levels", "soko.win": "Level {n} solved!", "soko.done": "All boxes on target. You win! 🎉", "soko.steps": "Level {n} / {total} · Moves {s}", "puz.win": "Solved! {m} moves", "puz.steps": "Moves {m}", "hint.common": "<b>Alt+T Hide/Show</b> · Space pause · R restart", "hint.common.flappy": "<b>Alt+T Hide/Show</b> · R restart", "diff.easy": "Easy", "diff.normal": "Normal", "diff.hard": "Hard", "level.n": "Lv.{n}", "mine.next": "Level {lv} cleared! More mines next 🎉", "memory.win": "Round {lv} cleared! {m} moves", "memory.hud": "Round {r} · {m} moves", "gm.draw": "Draw! Board is full", "brick.retry": "Restarting level {lv}", "soko.retry": "Restarting level {n}", "game.word": "Word Builder", "hint.word": "Tap tiles to fill the slots", "r.word": "Read the clue and build the 4-letter word", "p.word": "Tap tiles to fill slots; tap a slot to take it back", "wb.done": "Correct!", "wb.bad": "Wrong order, try again", "wb.level": "Puzzle {n}", "game.hg": "Character Merge", "hint.hg": "Tap letter tiles to spell the words", "r.hg": "Merge the orange characters in the passage using the tiles below", "p.hg": "Tap tiles to build the orange target", "hg.level": "Lv.{n}", "hg.hintbtn": "Hint {n}", "hg.empty": "Tap two tiles to merge a character", "hg.emptyEn": "Tap letters to spell an orange word", "hg.done": "Made “{c}”!", "hg.bad": "Not a target here", "hg.need": "Need one more part", "hg.hint": "Hint: highlighted a set of tiles", "hg.hintNone": "No hints left", "hg.win": "Level {n} cleared! Next...", "hg.typing": "Word: {w}", "hg.enlabel": "Word Hunt", "snake.rock": "Hit a rock! Score {s}", "soko.round": "Round {n} complete! Shuffled again", "snake.rocktip": "Rocks appeared! Avoid them", "tetris.gab": "Garbage row added!", "sh.hit": "Hit! {l} lives left", "more.btn": "All games", "more.title": "All Games", "more.note": "Click a game to play; click ☆ to pin it to the top dock (up to 7).", "set.title": "Settings", "set.panic": "Panic key (hide/show)", "set.panicNote": "Press to hide the whole window and auto-pause; press again to show. Tray icon is the fallback.", "set.panicOk": "Panic key changed to", "set.panicFail": "Failed (maybe in use): ", "set.top": "Always on top", "set.min": "Start minimized to tray", "set.opacity": "Window opacity", "set.theme": "Theme", "set.themeAuto": "System", "set.themeLight": "Light", "set.themeDark": "Dark", "set.stealth": "Auto-pauses and fades when unfocused or hidden. Optional mouse-leave auto-hide with adjustable delay (default 0.6s); the game pauses before hiding.", "help.title": "How to play", "help.foot": "Space pause/resume · R restart level · Esc hide window", "pause.tip": "Space to resume · R to restart level", "rule.snake": "Arrow keys / WASD to turn; eat to score and speed up.\nHard spawns a rock every 50 points; hitting a wall, yourself or a rock ends the run.", "rule.g2048": "Arrow keys / WASD to slide and merge equal tiles; aim for 2048 and beyond.\nHard spawns 4s more often and adds an extra tile every 8 valid moves.", "rule.mine": "Left-click to dig, right-click to flag; numbers count mines in the 8 neighbours.\nFirst click is safe (Hard protects only that cell). Clear the board to advance: 9×9 → 11×11 → 12×12 with rising mine density.", "rule.brick": "Move the paddle with the mouse, click the board to launch; clear all bricks to advance.\nEach level is faster, with a shorter paddle and more rows; from Lv4 (Hard Lv3) steel bricks need 2 hits.", "rule.tetris": "Left/Right move, Up rotate, Down soft drop, Space hard drop; clearing lines scores and speeds up.\nNormal gets garbage rows from Lv3, Hard from Lv2 — one row with holes per level-up.", "rule.memory": "Click cards to flip; matching pairs stay open. Fewer moves is better.\nEasy 3×2 / Normal 4×3 / Hard 4×5; harder tiers hide mismatches sooner.", "rule.shooter": "Auto-fire; move with Left/Right or A/D. Do not let enemies cross the bottom.\nFrom Lv3 enemies weave; from Lv6 they shoot back.", "rule.gomoku": "Click an intersection to place a black stone; first to five in a row wins.\nEasy 9×9 / Normal 11×11 / Hard 13×13; local α-β search AI, Hard searches 6 plies.", "rule.flappy": "Press Space or click to flap through the pipes; hitting a pipe, ground or ceiling ends the run.\nEvery 5 points raises the level (narrower gap, faster pipes); Hard pipes sway after 10 points.", "rule.sudoku": "Click a blank cell, then press 1–9. No repeats in any row, column or box.\nEasy 4×4 / Normal 6×6 / Hard 9×9 (50 blanks, unique solution). Fill the board without conflicts to clear it.", "rule.sokoban": "Move with arrows / WASD and push every box onto an orange goal. All boxes placed clears the level.\n6 handcrafted levels per difficulty, then endless randomly generated levels; Restart retries the current level.", "rule.puzzle": "Click a tile next to the blank (or use arrow keys) to slide it; restore numbers in order with the blank last.\nEasy 3×3 / Normal 4×4 / Hard 5×5; Restart reshuffles this level.", "rule.word": "Read the clue, tap tiles to fill the 4 slots in order.\nChinese mode builds 4-character idioms, English builds 4-letter words; difficulty adds 2/4/6 decoy tiles; tap a filled slot to take a tile back.", "rule.hg": "Orange characters in the passage are this level's targets. Tap two tiles below to merge a target — solved characters turn green; solve all to clear the level.\nHard has a few 3-part targets. English mode switches to letter tiles: spell the orange words (3–7 letters).\nWrong picks only shake and clear — no score or life penalty; the Hint button (1–2 per level) glows a correct set of tiles.", "soko.endless": "All handcrafted levels cleared! Endless random mode starts", "soko.endlesshud": "Endless {n} · Moves {s}", "set.mouseHide": "Auto-hide on mouse leave", "set.mouseDelay": "Delay after leaving", "set.secUnit": "s"}};
 var LANG='zh';
 try{ LANG = localStorage.getItem('memo_lang') || ((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'); if(LANG!=='zh'&&LANG!=='en') LANG='zh'; }catch(e){}
 function t(k,vars){ var s=((I18N[LANG]&&I18N[LANG][k])||I18N.zh[k]||k); if(vars){ for(var p in vars){ s=s.split('{'+p+'}').join(vars[p]); } } return s; }
 
-/* 系统主题：深/浅自动切换画布配色 */
+/* ---------- 主题 / 透明度 / 红绘 ---------- */
 var PAL={bg:'#fdfaf3',grid:'#f0e7d7',ink:'#3d3a34',cell:'#d9e2c9',open:'#efe6d4',empty:'#cdc1b4'};
+var THEME='auto'; try{ THEME=localStorage.getItem('memo_theme')||'auto'; }catch(e){}
+var OPACITY=1; try{ OPACITY=Math.min(1,Math.max(0.55,parseFloat(localStorage.getItem('memo_opacity')||'1')||1)); }catch(e){}
+var winFocused=true;
+function applyOpacity(){ try{ document.body.style.opacity=String(((winFocused?OPACITY:OPACITY*0.72)).toFixed(2)); }catch(e){} }
+function currentDark(){
+  if(THEME==='dark') return true;
+  if(THEME==='light') return false;
+  try{ return window.matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){ return false; }
+}
+function redrawGame(){
+  if(game==='snake') drawSnake();
+  else if(game==='g2048') draw2048();
+  else if(game==='mine') drawMine();
+  else if(game==='brick') drawBrick();
+  else if(game==='tetris') tetDraw();
+  else if(game==='memory') memDraw();
+  else if(game==='shooter') shDraw();
+  else if(game==='gomoku') gmDraw();
+  else if(game==='flappy') flDraw();
+  else if(game==='sudoku') suDraw();
+  else if(game==='sokoban') skDraw();
+  else if(game==='puzzle') pzDraw();
+  else if(game==='word') wbDraw();
+  else if(game==='hg') hgDraw();
+}
 function applyTheme(){
-  var dark=false;
-  try{ dark = window.matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){}
+  var dark=currentDark();
   document.documentElement.setAttribute('data-theme', dark?'dark':'light');
   PAL = dark ? {bg:'#111827',grid:'#1f2937',ink:'#e5e7eb',cell:'#334155',open:'#1f2937',empty:'#374151'}
              : {bg:'#fdfaf3',grid:'#f0e7d7',ink:'#3d3a34',cell:'#d9e2c9',open:'#efe6d4',empty:'#cdc1b4'};
-  try{
-    if(game==='snake') drawSnake();
-    else if(game==='g2048') draw2048();
-    else if(game==='mine') drawMine();
-    else if(game==='brick') drawBrick();
-    else if(game==='tetris') tetDraw();
-    else if(game==='memory') memDraw();
-    else if(game==='shooter') shDraw();
-    else if(game==='gomoku') gmDraw();
-    else if(game==='flappy') flDraw();
-    else if(game==='sudoku') suDraw();
-    else if(game==='sokoban') skDraw();
-    else if(game==='puzzle') pzDraw();
-    else if(game==='word') wbDraw();
-    else if(game==='hg') hgDraw();
-  }catch(e){}
+  try{ redrawGame(); }catch(e){}
 }
-try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); }catch(e){}
-
+try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ if(THEME==='auto') applyTheme(); }); }catch(e){}
 
 /* ---------- 难度设置（每款游戏独立记忆） ---------- */
 var DIFF={}; try{ DIFF=JSON.parse(localStorage.getItem('memo_diff')||'{}')||{}; }catch(e){}
@@ -230,7 +320,7 @@ document.getElementById('diffRow').addEventListener('click',function(e){
   refreshForGame();
 });
 
-function bestKey(){ return 'moyu_best_'+game; }
+function bestKey(){ return 'moyu_best_'+game+'_'+getDiff(game); }
 function best(){ try{return +(localStorage.getItem(bestKey())||0);}catch(e){return 0;} }
 function setBest(v){ try{ if(v>best()) localStorage.setItem(bestKey(), v); }catch(e){} }
 function showBest(){ bestEl.textContent=best(); }
@@ -1342,7 +1432,7 @@ var SK={packs:{
   ["##########","#.#    # #","#     $ .#","#  $     #","#        #","# $      #","#  @ #  .#","##########"],
   ["##########","#        #","#  .  .  #","#  $  $  #","#  ## #  #","#   @    #","#        #","##########"]
  ]
-},pack:[],level:0,round:0,walls:[],goals:[],boxes:[],px:0,py:0,rows:0,cols:0,steps:0,over:false};
+},pack:[],level:0,round:0,endless:false,eCount:0,walls:[],goals:[],boxes:[],px:0,py:0,rows:0,cols:0,steps:0,over:false};
 function skLoad(idx){
   var lv=SK.pack[idx]; SK.rows=lv.length; SK.cols=lv[0].length; SK.walls=[]; SK.goals=[]; SK.boxes=[]; SK.steps=0; SK.over=false;
   for(var r=0;r<SK.rows;r++){ var wr=[],gr=[]; for(var c=0;c<SK.cols;c++){
@@ -1351,7 +1441,82 @@ function skLoad(idx){
     if(ch==='$'||ch==='*'){ SK.boxes.push({r:r,c:c}); }
   } SK.walls.push(wr); SK.goals.push(gr); }
 }
-function skReset(){ var df=getDiff('sokoban'); SK.pack=hgShuffle((SK.packs[df]||SK.packs.normal).slice()); SK.level=0; SK.round=0; score=0; skLoad(0); }
+function skGenLevel(seed){
+  var df=getDiff('sokoban');
+  var cols = df==='easy'?8:(df==='hard'?10:9);
+  var rows = df==='easy'?7:(df==='hard'?9:8);
+  var boxCount = df==='easy'?2:(df==='hard'?(3+Math.min(2,Math.floor((seed-1)/3))):(2+Math.min(1,Math.floor((seed-1)/4))));
+  if(boxCount>4) boxCount=4;
+  var pulls = df==='easy'?26:(df==='hard'?95:58);
+  var minApplied = df==='easy'?16:(df==='hard'?46:28);
+  var dirs=[[-1,0],[1,0],[0,-1],[0,1]];
+  for(var attempt=0;attempt<80;attempt++){
+    var grid=[]; for(var r=0;r<rows;r++){ var row=[]; for(var c=0;c<cols;c++) row.push(0); grid.push(row); }
+    var freeCells=[]; for(var r2=1;r2<rows-1;r2++) for(var c2=1;c2<cols-1;c2++) freeCells.push([r2,c2]);
+    hgShuffle(freeCells);
+    var wallN = df==='easy'?0:(df==='hard'?2+(seed%2):1+(seed%2));
+    for(var w=0;w<wallN && w<freeCells.length;w++){ grid[freeCells[w][0]][freeCells[w][1]]=1; }
+    var avail=freeCells.slice(wallN);
+    if(avail.length<boxCount*3+2) continue;
+    var boxes=[], goals=[];
+    for(var b=0;b<boxCount;b++){ boxes.push({r:avail[b][0],c:avail[b][1]}); goals.push({r:avail[b][0],c:avail[b][1]}); }
+    var pr=avail[boxCount][0], pc=avail[boxCount][1];
+    function boxAt(r,c){ for(var i=0;i<boxes.length;i++) if(boxes[i].r===r&&boxes[i].c===c) return i; return -1; }
+    function reach(sr,sc){
+      var seen={}, q=[[sr,sc]]; seen[sr*cols+sc]=true;
+      while(q.length){
+        var cur=q.pop();
+        for(var d=0;d<4;d++){
+          var nr=cur[0]+dirs[d][0], nc=cur[1]+dirs[d][1];
+          if(nr<1||nr>=rows-1||nc<1||nc>=cols-1) continue;
+          if(grid[nr][nc]||boxAt(nr,nc)>=0) continue;
+          var key=nr*cols+nc; if(seen[key]) continue;
+          seen[key]=true; q.push([nr,nc]);
+        }
+      }
+      return seen;
+    }
+    var applied=0, lastPos=[];
+    for(var k=0;k<pulls;k++){
+      var R=reach(pr,pc), moves=[];
+      for(var bi=0;bi<boxes.length;bi++){
+        var bx=boxes[bi];
+        for(var dd=0;dd<4;dd++){
+          var er=dirs[dd][0], ec=dirs[dd][1];
+          var prr=bx.r+er, pcc=bx.c+ec, tr=bx.r+2*er, tc=bx.c+2*ec;
+          if(prr<1||prr>=rows-1||pcc<1||pcc>=cols-1) continue;
+          if(tr<1||tr>=rows-1||tc<1||tc>=cols-1) continue;
+          if(grid[tr][tc]||boxAt(tr,tc)>=0) continue;
+          if(!R[prr*cols+pcc]) continue;
+          if(lastPos[bi] && lastPos[bi].r===prr && lastPos[bi].c===pcc) continue;
+          moves.push({bi:bi,pr:prr,pc:pcc,tr:tr,tc:tc});
+        }
+      }
+      if(!moves.length) break;
+      var mv=moves[(Math.random()*moves.length)|0], box=boxes[mv.bi];
+      lastPos[mv.bi]={r:box.r,c:box.c};
+      box.r=mv.pr; box.c=mv.pc; pr=mv.tr; pc=mv.tc; applied++;
+    }
+    if(applied<minApplied) continue;
+    var solved=true;
+    for(var sb=0;sb<boxes.length;sb++){ var onG=false; for(var gg=0;gg<goals.length;gg++) if(goals[gg].r===boxes[sb].r&&goals[gg].c===boxes[sb].c) onG=true; if(!onG) solved=false; }
+    if(solved||boxAt(pr,pc)>=0) continue;
+    var rowsOut=[];
+    for(var rr=0;rr<rows;rr++){
+      var str='';
+      for(var cc=0;cc<cols;cc++){
+        if(rr===0||rr===rows-1||cc===0||cc===cols-1||grid[rr][cc]===1){ str+='#'; continue; }
+        var isGoal=false; for(var g2=0;g2<goals.length;g2++) if(goals[g2].r===rr&&goals[g2].c===cc) isGoal=true;
+        var isBox=boxAt(rr,cc)>=0, isP=(pr===rr&&pc===cc);
+        if(isBox&&isGoal) str+='*'; else if(isBox) str+='$'; else if(isGoal) str+=(isP?'+':'.'); else if(isP) str+='@'; else str+=' ';
+      }
+      rowsOut.push(str);
+    }
+    return rowsOut;
+  }
+  return ["#######","#     #","#  .  #","#  $  #","#  @  #","#######"];
+}
+function skReset(){ var df=getDiff('sokoban'); SK.pack=hgShuffle((SK.packs[df]||SK.packs.normal).slice()); SK.level=0; SK.round=0; SK.endless=false; SK.eCount=0; score=0; skLoad(0); }
 function skBoxAt(r,c){ for(var i=0;i<SK.boxes.length;i++) if(SK.boxes[i].r===r&&SK.boxes[i].c===c) return SK.boxes[i]; return null; }
 function skDraw(now){
   ctx.fillStyle=PAL.bg; ctx.fillRect(0,0,360,360);
@@ -1378,7 +1543,7 @@ function skDraw(now){
   ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(px+cell/2,py+cell/2,cell*0.27,0,7); ctx.fill();
   ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(px+cell*0.42,py+cell*0.45,cell*0.05,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(px+cell*0.58,py+cell*0.45,cell*0.05,0,7); ctx.fill();
   ctx.fillStyle=PAL.ink; ctx.font='bold 17px sans-serif'; ctx.textAlign='center';
-  var head=(SK.round?('R'+(SK.round+1)+' · '):'')+t('soko.steps',{n:SK.level+1,total:SK.pack.length,s:SK.steps});
+  var head=SK.endless?t('soko.endlesshud',{n:SK.eCount,s:SK.steps}):t('soko.steps',{n:SK.level+1,total:SK.pack.length,s:SK.steps});
   ctx.fillText(head, 180, 28); ctx.textAlign='left';
 }
 function skMove(dr,dc){
@@ -1394,10 +1559,16 @@ function skMove(dr,dc){
   SK.px=nc; SK.py=nr; SK.steps++; setHud(); skDraw();
   var win=true; for(var i=0;i<SK.boxes.length;i++) if(!SK.goals[SK.boxes[i].r][SK.boxes[i].c]) win=false;
   if(win){
-    if(SK.level>=SK.pack.length-1){
-      SK.round=(SK.round||0)+1; SK.level=0; score+=200; SK.pack=hgShuffle(SK.pack.slice());
-      skLoad(0); setHud(); skDraw(); setMsg(t('soko.round',{n:SK.round}));
-    } else { SK.level++; score+=100; setHud(); skLoad(SK.level); skDraw(); setMsg(t('soko.win',{n:SK.level})); }
+    if(!SK.endless){
+      if(SK.level>=SK.pack.length-1){
+        SK.endless=true; SK.eCount=1; score+=200;
+        SK.pack=[skGenLevel(SK.eCount)]; SK.level=0;
+        skLoad(0); setHud(); skDraw(); setMsg(t('soko.endless'));
+      } else { SK.level++; score+=100; setHud(); skLoad(SK.level); skDraw(); setMsg(t('soko.win',{n:SK.level})); }
+    } else {
+      SK.eCount++; score+=100; SK.pack=[skGenLevel(SK.eCount)]; SK.level=0;
+      skLoad(0); setHud(); skDraw(); setMsg(t('soko.win',{n:SK.eCount}));
+    }
   }
 }
 
@@ -1606,7 +1777,7 @@ function wbFail(){
   },520);
 }
 function wbSuccess(){
-  WB.lock=true; WB.flash=performance.now(); score+=100; setHud(); setMsg(t('wb.done')); wbDraw();
+  WB.lock=true; WB.flash=performance.now(); score+=100; setBest(score); showBest(); setHud(); setMsg(t('wb.done')); wbDraw();
   var gen=WB.gen;
   clearTimeout(WB.timer);
   WB.timer=setTimeout(function(){
@@ -1649,9 +1820,9 @@ cv.addEventListener('click',function(e){
 });
 
 /* ---------- 合字（中文文章合字 / English Letter Hunt） ---------- */
-var HG_DECOYS=["丁", "不", "中", "主", "也", "亏", "云", "亡", "交", "京", "亭", "人", "亻", "今", "介", "仑", "付", "令", "何", "余", "儿", "元", "兄", "兆", "先", "免", "公", "关", "冫", "刀", "分", "则", "力", "办", "助", "勺", "包", "化", "十", "半", "卯", "原", "又", "反", "发", "口", "古", "只", "可", "台", "各", "向", "吾", "哥", "唐", "因", "土", "圣", "圭", "夕", "大", "夭", "央", "女", "娄", "子", "孚", "宀", "宗", "寸", "小", "少", "尧", "尸", "山", "工", "己", "巴", "帝", "干", "平", "广", "录", "彡", "彳", "心", "忄", "成", "我", "户", "手", "扌", "支", "攵", "斗", "斤", "方", "日", "早", "昔", "是", "月", "木", "未", "本", "欠", "止", "正", "每", "氏", "民", "水", "氵", "火", "牛", "犭", "王", "瓜", "生", "田", "白", "皮", "皿", "目", "相", "矛", "矢", "石", "禾", "穴", "立", "竹", "米", "纟", "羊", "羽", "耳", "舌", "舟", "良", "色", "艹", "虫", "衣", "讠", "谷", "责", "贵", "足", "车", "辶", "连", "酉", "采", "里", "钅", "门", "阝", "雨", "青", "非", "页", "风", "马", "鱼", "鸟", "黄"];
-var HG_ZH=[["静夜思", "床前明月光，疑是地上霜。举头望明月，低头思故乡。", [["床", "广", "木"], ["明", "日", "月"], ["地", "土", "也"], ["霜", "雨", "相"], ["思", "田", "心"], ["故", "古", "攵"], ["望", "亡", "月", "王"]]], ["春晓", "春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。", [["眠", "目", "民"], ["晓", "日", "尧"], ["闻", "门", "耳"], ["啼", "口", "帝"], ["花", "艹", "化"], ["知", "矢", "口"], ["多", "夕", "夕"], ["落", "艹", "氵", "各"]]], ["登鹳雀楼", "白日依山尽，黄河入海流。欲穷千里目，更上一层楼。", [["依", "亻", "衣"], ["河", "氵", "可"], ["海", "氵", "每"], ["欲", "谷", "欠"], ["穷", "穴", "力"], ["层", "尸", "云"], ["楼", "木", "娄"], ["里", "田", "土"]]], ["咏鹅", "鹅鹅鹅，曲项向天歌。白毛浮绿水，红掌拨清波。", [["鹅", "我", "鸟"], ["项", "工", "页"], ["歌", "哥", "欠"], ["浮", "氵", "孚"], ["绿", "纟", "录"], ["红", "纟", "工"], ["拨", "扌", "发"], ["清", "氵", "青"], ["波", "氵", "皮"]]], ["悯农", "锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦。", [["锄", "钅", "助"], ["汗", "氵", "干"], ["盘", "舟", "皿"], ["粒", "米", "立"], ["苦", "艹", "古"], ["辛", "立", "十"], ["知", "矢", "口"]]], ["江雪", "千山鸟飞绝，万径人踪灭。孤舟蓑笠翁，独钓寒江雪。", [["绝", "纟", "色"], ["踪", "足", "宗"], ["孤", "子", "瓜"], ["笠", "竹", "立"], ["翁", "公", "羽"], ["独", "犭", "虫"], ["钓", "钅", "勺"], ["江", "氵", "工"]]], ["望庐山瀑布", "日照香炉生紫烟，遥看瀑布挂前川。飞流直下三千尺，疑是银河落九天。", [["炉", "火", "户"], ["烟", "火", "因"], ["挂", "扌", "圭"], ["河", "氵", "可"], ["香", "禾", "日"], ["落", "艹", "氵", "各"]]], ["赠汪伦", "李白乘舟将欲行，忽闻岸上踏歌声。桃花潭水深千尺，不及汪伦送我情。", [["李", "木", "子"], ["欲", "谷", "欠"], ["闻", "门", "耳"], ["歌", "哥", "欠"], ["桃", "木", "兆"], ["汪", "氵", "王"], ["伦", "亻", "仑"], ["送", "辶", "关"], ["情", "忄", "青"]]], ["早发白帝城", "朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山。", [["间", "门", "日"], ["啼", "口", "帝"], ["轻", "车", "圣"], ["过", "辶", "寸"], ["住", "亻", "主"], ["还", "辶", "不"]]], ["山行", "远上寒山石径斜，白云生处有人家。停车坐爱枫林晚，霜叶红于二月花。", [["远", "辶", "元"], ["径", "彳", "圣"], ["斜", "余", "斗"], ["停", "亻", "亭"], ["枫", "木", "风"], ["林", "木", "木"], ["晚", "日", "免"], ["霜", "雨", "相"], ["叶", "口", "十"], ["红", "纟", "工"], ["花", "艹", "化"]]], ["回乡偶书", "少小离家老大回，乡音无改鬓毛衰。儿童相见不相识，笑问客从何处来。", [["音", "立", "日"], ["改", "己", "攵"], ["童", "立", "里"], ["相", "木", "目"], ["识", "讠", "只"], ["笑", "竹", "夭"], ["问", "门", "口"], ["客", "宀", "各"], ["从", "人", "人"], ["何", "亻", "可"]]], ["九月九日忆山东兄弟", "独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。", [["独", "犭", "虫"], ["客", "宀", "各"], ["思", "田", "心"], ["亲", "立", "木"], ["知", "矢", "口"], ["兄", "口", "儿"]]], ["送元二使安西", "渭城朝雨浥轻尘，客舍青青柳色新。劝君更尽一杯酒，西出阳关无故人。", [["城", "土", "成"], ["轻", "车", "圣"], ["尘", "小", "土"], ["客", "宀", "各"], ["舍", "人", "舌"], ["柳", "木", "卯"], ["劝", "又", "力"], ["杯", "木", "不"], ["酒", "氵", "酉"], ["阳", "阝", "日"], ["故", "古", "攵"]]], ["芙蓉楼送辛渐", "寒雨连江夜入吴，平明送客楚山孤。洛阳亲友如相问，一片冰心在玉壶。", [["连", "辶", "车"], ["江", "氵", "工"], ["明", "日", "月"], ["送", "辶", "关"], ["客", "宀", "各"], ["孤", "子", "瓜"], ["洛", "氵", "各"], ["阳", "阝", "日"], ["亲", "立", "木"], ["如", "女", "口"], ["相", "木", "目"], ["问", "门", "口"], ["冰", "冫", "水"]]], ["凉州词", "黄河远上白云间，一片孤城万仞山。羌笛何须怨杨柳，春风不度玉门关。", [["河", "氵", "可"], ["远", "辶", "元"], ["间", "门", "日"], ["孤", "子", "瓜"], ["城", "土", "成"], ["须", "彡", "页"], ["柳", "木", "卯"]]], ["出塞", "秦时明月汉时关，万里长征人未还。但使龙城飞将在，不教胡马度阴山。", [["时", "日", "寸"], ["明", "日", "月"], ["汉", "氵", "又"], ["征", "彳", "正"], ["还", "辶", "不"], ["城", "土", "成"], ["胡", "古", "月"], ["阴", "阝", "月"]]], ["鹿柴", "空山不见人，但闻人语响。返景入深林，复照青苔上。", [["空", "穴", "工"], ["闻", "门", "耳"], ["语", "讠", "吾"], ["响", "口", "向"], ["返", "辶", "反"], ["林", "木", "木"], ["苔", "艹", "台"]]], ["相思", "红豆生南国，春来发几枝。愿君多采撷，此物最相思。", [["红", "纟", "工"], ["枝", "木", "支"], ["愿", "原", "心"], ["多", "夕", "夕"], ["相", "木", "目"], ["思", "田", "心"]]], ["泊船瓜洲", "京口瓜洲一水间，钟山只隔数重山。春风又绿江南岸，明月何时照我还。", [["间", "门", "日"], ["钟", "钅", "中"], ["绿", "纟", "录"], ["江", "氵", "工"], ["明", "日", "月"], ["时", "日", "寸"], ["还", "辶", "不"]]], ["题西林壁", "横看成岭侧成峰，远近高低各不同。不识庐山真面目，只缘身在此山中。", [["横", "木", "黄"], ["岭", "山", "令"], ["侧", "亻", "则"], ["远", "辶", "元"], ["近", "辶", "斤"], ["识", "讠", "只"], ["庐", "广", "户"]]], ["绝句", "两个黄鹂鸣翠柳，一行白鹭上青天。窗含西岭千秋雪，门泊东吴万里船。", [["鸣", "口", "鸟"], ["柳", "木", "卯"], ["含", "今", "口"], ["岭", "山", "令"], ["秋", "禾", "火"], ["泊", "氵", "白"]]], ["春日", "胜日寻芳泗水滨，无边光景一时新。等闲识得东风面，万紫千红总是春。", [["胜", "月", "生"], ["芳", "艹", "方"], ["边", "辶", "力"], ["景", "日", "京"], ["时", "日", "寸"], ["闲", "门", "木"], ["识", "讠", "只"], ["红", "纟", "工"]]], ["小池", "泉眼无声惜细流，树阴照水爱晴柔。小荷才露尖尖角，早有蜻蜓立上头。", [["泉", "白", "水"], ["惜", "忄", "昔"], ["细", "纟", "田"], ["树", "木", "又", "寸"], ["阴", "阝", "月"], ["晴", "日", "青"], ["荷", "艹", "何"], ["尖", "小", "大"], ["早", "日", "十"], ["蜻", "虫", "青"]]], ["村居", "草长莺飞二月天，拂堤杨柳醉春烟。儿童散学归来早，忙趁东风放纸鸢。", [["草", "艹", "早"], ["堤", "土", "是"], ["柳", "木", "卯"], ["烟", "火", "因"], ["童", "立", "里"], ["忙", "忄", "亡"], ["纸", "纟", "氏"]]], ["晓出净慈寺送林子方", "毕竟西湖六月中，风光不与四时同。接天莲叶无穷碧，映日荷花别样红。", [["湖", "氵", "古", "月"], ["时", "日", "寸"], ["莲", "艹", "连"], ["叶", "口", "十"], ["穷", "穴", "力"], ["映", "日", "央"], ["荷", "艹", "何"], ["花", "艹", "化"], ["样", "木", "羊"], ["红", "纟", "工"]]], ["元日", "爆竹声中一岁除，春风送暖入屠苏。千门万户曈曈日，总把新桃换旧符。", [["除", "阝", "余"], ["送", "辶", "关"], ["苏", "艹", "办"], ["把", "扌", "巴"], ["桃", "木", "兆"], ["符", "竹", "付"]]], ["清明", "清明时节雨纷纷，路上行人欲断魂。借问酒家何处有，牧童遥指杏花村。", [["清", "氵", "青"], ["明", "日", "月"], ["时", "日", "寸"], ["纷", "纟", "分"], ["路", "足", "各"], ["欲", "谷", "欠"], ["借", "亻", "昔"], ["问", "门", "口"], ["酒", "氵", "酉"], ["何", "亻", "可"], ["牧", "牛", "攵"], ["童", "立", "里"], ["杏", "木", "口"], ["花", "艹", "化"], ["村", "木", "寸"]]], ["江南春", "千里莺啼绿映红，水村山郭酒旗风。南朝四百八十寺，多少楼台烟雨中。", [["啼", "口", "帝"], ["绿", "纟", "录"], ["映", "日", "央"], ["红", "纟", "工"], ["村", "木", "寸"], ["酒", "氵", "酉"], ["寺", "土", "寸"], ["多", "夕", "夕"], ["楼", "木", "娄"], ["烟", "火", "因"]]], ["书湖阴先生壁", "茅檐长扫净无苔，花木成畦手自栽。一水护田将绿绕，两山排闼送青来。", [["茅", "艹", "矛"], ["苔", "艹", "台"], ["花", "艹", "化"], ["护", "扌", "户"], ["绿", "纟", "录"], ["绕", "纟", "尧"], ["送", "辶", "关"]]], ["墨梅", "我家洗砚池头树，朵朵花开淡墨痕。不要人夸好颜色，只留清气满乾坤。", [["洗", "氵", "先"], ["池", "氵", "也"], ["树", "木", "又", "寸"], ["花", "艹", "化"], ["夸", "大", "亏"], ["好", "女", "子"], ["清", "氵", "青"]]], ["石灰吟", "千锤万凿出深山，烈火焚烧若等闲。粉骨碎身浑不怕，要留清白在人间。", [["烧", "火", "尧"], ["闲", "门", "木"], ["粉", "米", "分"], ["怕", "忄", "白"], ["清", "氵", "青"], ["间", "门", "日"]]], ["竹石", "咬定青山不放松，立根原在破岩中。千磨万击还坚劲，任尔东西南北风。", [["咬", "口", "交"], ["松", "木", "公"], ["破", "石", "皮"], ["岩", "山", "石"], ["还", "辶", "不"]]], ["观书有感", "半亩方塘一鉴开，天光云影共徘徊。问渠那得清如许？为有源头活水来。", [["塘", "土", "唐"], ["问", "门", "口"], ["清", "氵", "青"], ["源", "氵", "原"], ["活", "氵", "舌"]]], ["示儿", "死去元知万事空，但悲不见九州同。王师北定中原日，家祭无忘告乃翁。", [["知", "矢", "口"], ["空", "穴", "工"], ["悲", "非", "心"], ["忘", "亡", "心"], ["告", "牛", "口"], ["翁", "公", "羽"]]], ["秋夜将晓出篱门迎凉有感", "三万里河东入海，五千仞岳上摩天。遗民泪尽胡尘里，南望王师又一年。", [["河", "氵", "可"], ["海", "氵", "每"], ["遗", "辶", "贵"], ["泪", "氵", "目"], ["胡", "古", "月"], ["尘", "小", "土"], ["望", "亡", "月", "王"]]], ["四时田园杂兴", "昼出耘田夜绩麻，村庄儿女各当家。童孙未解供耕织，也傍桑阴学种瓜。", [["绩", "纟", "责"], ["村", "木", "寸"], ["庄", "广", "土"], ["童", "立", "里"], ["织", "纟", "只"], ["阴", "阝", "月"], ["种", "禾", "中"]]], ["宿新市徐公店", "篱落疏疏一径深，树头新绿未成阴。儿童急走追黄蝶，飞入菜花无处寻。", [["落", "艹", "氵", "各"], ["径", "彳", "圣"], ["树", "木", "又", "寸"], ["绿", "纟", "录"], ["阴", "阝", "月"], ["童", "立", "里"], ["菜", "艹", "采"], ["花", "艹", "化"]]]];
-var HG_EN=[["A red fox ran in the rain near a train.", ["RED", "RAN", "RAIN", "NEAR", "TRAIN"]], ["The plan: a neat, late plane on the lane.", ["PLAN", "NEAT", "LATE", "PLANE", "LANE"]], ["Make a kite, take time.", ["MAKE", "KITE", "TAKE", "TIME"]], ["The cat sat on the mat and ate.", ["CAT", "SAT", "MAT", "ATE", "THE", "AND"]], ["A king can sing and ring a bell.", ["KING", "SING", "RING", "BELL"]], ["Look at the book on the desk.", ["LOOK", "BOOK", "DESK"]], ["The moon is full soon; look at the pool.", ["MOON", "SOON", "LOOK", "POOL"]], ["A star can start a cart.", ["STAR", "START", "CART"]], ["The light of the night is bright.", ["LIGHT", "NIGHT", "BRIGHT", "THE"]], ["Five fine fish dive.", ["FIVE", "FINE", "FISH", "DIVE"]], ["A green tree grew by the stream.", ["GREEN", "TREE", "GREW", "STREAM"]], ["One stone stands alone on the road.", ["ONE", "STONE", "ALONE", "ROAD"]], ["Good food cooks and cools.", ["GOOD", "FOOD", "COOKS", "COOLS"]], ["Run in the sun and have fun.", ["SUN", "RUN", "FUN", "HAVE"]], ["Snow falls low on the old road.", ["SNOW", "LOW", "OLD", "ROAD"]], ["A small ball falls on the wall.", ["SMALL", "BALL", "WALL", "FALLS"]], ["She sees three green trees.", ["SHE", "SEES", "THREE", "GREEN", "TREES"]], ["Bake a cake in the lake.", ["BAKE", "CAKE", "LAKE"]], ["The cook took a good look.", ["COOK", "TOOK", "GOOD", "LOOK"]], ["Five bees live in the hive.", ["FIVE", "BEES", "LIVE", "HIVE"]], ["A gray train ran in the rain again.", ["TRAIN", "RAN", "RAIN", "AGAIN", "GRAY"]], ["The slow crow will grow old.", ["SLOW", "CROW", "GROW", "OLD"]], ["A deer can hear near the clear stream.", ["DEER", "HEAR", "NEAR", "CLEAR"]], ["The bear eats a pear and a peach.", ["BEAR", "EATS", "PEAR", "PEACH"]], ["A horn can warn the farm.", ["HORN", "WARN", "FARM", "CAN"]], ["The owl saw a small wall.", ["OWL", "SAW", "SMALL", "WALL"]], ["The brave wave can save the cave.", ["BRAVE", "WAVE", "SAVE", "CAVE"]], ["We went west to see the wet tent.", ["WENT", "WEST", "WET", "TENT", "SEE"]], ["A fine line of pine is in the mine.", ["FINE", "LINE", "PINE", "MINE"]], ["Wave a hand and land on the sand.", ["WAVE", "HAND", "LAND", "SAND"]]];
+var HG_DECOYS=["丁", "不", "中", "主", "乍", "乔", "也", "争", "亏", "云", "亡", "交", "京", "亭", "人", "亻", "今", "介", "仑", "付", "令", "何", "余", "儿", "元", "兄", "兆", "先", "免", "公", "关", "冫", "凡", "刀", "分", "则", "力", "办", "助", "勺", "包", "化", "区", "十", "半", "单", "卢", "卯", "原", "又", "反", "发", "口", "古", "句", "只", "召", "可", "台", "各", "向", "吾", "哥", "唐", "因", "土", "圣", "圭", "垂", "夕", "大", "夭", "央", "女", "娄", "子", "孙", "孚", "宀", "宗", "寸", "小", "少", "尧", "尸", "尺", "尼", "山", "工", "己", "巴", "巾", "帝", "干", "平", "广", "度", "弓", "录", "彡", "彳", "心", "忄", "戈", "成", "我", "户", "手", "扌", "才", "支", "攵", "斗", "斤", "方", "日", "早", "昔", "是", "月", "木", "未", "本", "朱", "条", "欠", "止", "正", "每", "毛", "氏", "民", "水", "氵", "火", "牛", "犭", "王", "瓜", "生", "甫", "田", "白", "皮", "皿", "目", "相", "矛", "矢", "石", "禾", "秋", "穴", "立", "竟", "竹", "米", "纟", "约", "羊", "羽", "耳", "舌", "舟", "良", "色", "艹", "虫", "衣", "讠", "谷", "责", "贵", "足", "车", "辰", "辶", "连", "酉", "采", "里", "钅", "门", "阝", "雨", "青", "非", "音", "页", "风", "饣", "首", "马", "鱼", "鸟", "黄"];
+var HG_ZH=[["静夜思", "床前明月光，疑是地上霜。举头望明月，低头思故乡。", [["床", "广", "木"], ["明", "日", "月"], ["地", "土", "也"], ["霜", "雨", "相"], ["思", "田", "心"], ["故", "古", "攵"], ["望", "亡", "月", "王"]]], ["春晓", "春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。", [["眠", "目", "民"], ["晓", "日", "尧"], ["闻", "门", "耳"], ["啼", "口", "帝"], ["花", "艹", "化"], ["知", "矢", "口"], ["多", "夕", "夕"], ["落", "艹", "氵", "各"]]], ["登鹳雀楼", "白日依山尽，黄河入海流。欲穷千里目，更上一层楼。", [["依", "亻", "衣"], ["河", "氵", "可"], ["海", "氵", "每"], ["欲", "谷", "欠"], ["穷", "穴", "力"], ["层", "尸", "云"], ["楼", "木", "娄"], ["里", "田", "土"]]], ["咏鹅", "鹅鹅鹅，曲项向天歌。白毛浮绿水，红掌拨清波。", [["鹅", "我", "鸟"], ["项", "工", "页"], ["歌", "哥", "欠"], ["浮", "氵", "孚"], ["绿", "纟", "录"], ["红", "纟", "工"], ["拨", "扌", "发"], ["清", "氵", "青"], ["波", "氵", "皮"]]], ["悯农", "锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦。", [["锄", "钅", "助"], ["汗", "氵", "干"], ["盘", "舟", "皿"], ["粒", "米", "立"], ["苦", "艹", "古"], ["辛", "立", "十"], ["知", "矢", "口"]]], ["江雪", "千山鸟飞绝，万径人踪灭。孤舟蓑笠翁，独钓寒江雪。", [["绝", "纟", "色"], ["踪", "足", "宗"], ["孤", "子", "瓜"], ["笠", "竹", "立"], ["翁", "公", "羽"], ["独", "犭", "虫"], ["钓", "钅", "勺"], ["江", "氵", "工"]]], ["望庐山瀑布", "日照香炉生紫烟，遥看瀑布挂前川。飞流直下三千尺，疑是银河落九天。", [["炉", "火", "户"], ["烟", "火", "因"], ["挂", "扌", "圭"], ["河", "氵", "可"], ["香", "禾", "日"], ["落", "艹", "氵", "各"]]], ["赠汪伦", "李白乘舟将欲行，忽闻岸上踏歌声。桃花潭水深千尺，不及汪伦送我情。", [["李", "木", "子"], ["欲", "谷", "欠"], ["闻", "门", "耳"], ["歌", "哥", "欠"], ["桃", "木", "兆"], ["汪", "氵", "王"], ["伦", "亻", "仑"], ["送", "辶", "关"], ["情", "忄", "青"]]], ["早发白帝城", "朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山。", [["间", "门", "日"], ["啼", "口", "帝"], ["轻", "车", "圣"], ["过", "辶", "寸"], ["住", "亻", "主"], ["还", "辶", "不"]]], ["山行", "远上寒山石径斜，白云生处有人家。停车坐爱枫林晚，霜叶红于二月花。", [["远", "辶", "元"], ["径", "彳", "圣"], ["斜", "余", "斗"], ["停", "亻", "亭"], ["枫", "木", "风"], ["林", "木", "木"], ["晚", "日", "免"], ["霜", "雨", "相"], ["叶", "口", "十"], ["红", "纟", "工"], ["花", "艹", "化"]]], ["回乡偶书", "少小离家老大回，乡音无改鬓毛衰。儿童相见不相识，笑问客从何处来。", [["音", "立", "日"], ["改", "己", "攵"], ["童", "立", "里"], ["相", "木", "目"], ["识", "讠", "只"], ["笑", "竹", "夭"], ["问", "门", "口"], ["客", "宀", "各"], ["从", "人", "人"], ["何", "亻", "可"]]], ["九月九日忆山东兄弟", "独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。", [["独", "犭", "虫"], ["客", "宀", "各"], ["思", "田", "心"], ["亲", "立", "木"], ["知", "矢", "口"], ["兄", "口", "儿"]]], ["送元二使安西", "渭城朝雨浥轻尘，客舍青青柳色新。劝君更尽一杯酒，西出阳关无故人。", [["城", "土", "成"], ["轻", "车", "圣"], ["尘", "小", "土"], ["客", "宀", "各"], ["舍", "人", "舌"], ["柳", "木", "卯"], ["劝", "又", "力"], ["杯", "木", "不"], ["酒", "氵", "酉"], ["阳", "阝", "日"], ["故", "古", "攵"]]], ["芙蓉楼送辛渐", "寒雨连江夜入吴，平明送客楚山孤。洛阳亲友如相问，一片冰心在玉壶。", [["连", "辶", "车"], ["江", "氵", "工"], ["明", "日", "月"], ["送", "辶", "关"], ["客", "宀", "各"], ["孤", "子", "瓜"], ["洛", "氵", "各"], ["阳", "阝", "日"], ["亲", "立", "木"], ["如", "女", "口"], ["相", "木", "目"], ["问", "门", "口"], ["冰", "冫", "水"]]], ["凉州词", "黄河远上白云间，一片孤城万仞山。羌笛何须怨杨柳，春风不度玉门关。", [["河", "氵", "可"], ["远", "辶", "元"], ["间", "门", "日"], ["孤", "子", "瓜"], ["城", "土", "成"], ["须", "彡", "页"], ["柳", "木", "卯"]]], ["出塞", "秦时明月汉时关，万里长征人未还。但使龙城飞将在，不教胡马度阴山。", [["时", "日", "寸"], ["明", "日", "月"], ["汉", "氵", "又"], ["征", "彳", "正"], ["还", "辶", "不"], ["城", "土", "成"], ["胡", "古", "月"], ["阴", "阝", "月"]]], ["鹿柴", "空山不见人，但闻人语响。返景入深林，复照青苔上。", [["空", "穴", "工"], ["闻", "门", "耳"], ["语", "讠", "吾"], ["响", "口", "向"], ["返", "辶", "反"], ["林", "木", "木"], ["苔", "艹", "台"]]], ["相思", "红豆生南国，春来发几枝。愿君多采撷，此物最相思。", [["红", "纟", "工"], ["枝", "木", "支"], ["愿", "原", "心"], ["多", "夕", "夕"], ["相", "木", "目"], ["思", "田", "心"]]], ["泊船瓜洲", "京口瓜洲一水间，钟山只隔数重山。春风又绿江南岸，明月何时照我还。", [["间", "门", "日"], ["钟", "钅", "中"], ["绿", "纟", "录"], ["江", "氵", "工"], ["明", "日", "月"], ["时", "日", "寸"], ["还", "辶", "不"]]], ["题西林壁", "横看成岭侧成峰，远近高低各不同。不识庐山真面目，只缘身在此山中。", [["横", "木", "黄"], ["岭", "山", "令"], ["侧", "亻", "则"], ["远", "辶", "元"], ["近", "辶", "斤"], ["识", "讠", "只"], ["庐", "广", "户"]]], ["绝句", "两个黄鹂鸣翠柳，一行白鹭上青天。窗含西岭千秋雪，门泊东吴万里船。", [["鸣", "口", "鸟"], ["柳", "木", "卯"], ["含", "今", "口"], ["岭", "山", "令"], ["秋", "禾", "火"], ["泊", "氵", "白"]]], ["春日", "胜日寻芳泗水滨，无边光景一时新。等闲识得东风面，万紫千红总是春。", [["胜", "月", "生"], ["芳", "艹", "方"], ["边", "辶", "力"], ["景", "日", "京"], ["时", "日", "寸"], ["闲", "门", "木"], ["识", "讠", "只"], ["红", "纟", "工"]]], ["小池", "泉眼无声惜细流，树阴照水爱晴柔。小荷才露尖尖角，早有蜻蜓立上头。", [["泉", "白", "水"], ["惜", "忄", "昔"], ["细", "纟", "田"], ["树", "木", "又", "寸"], ["阴", "阝", "月"], ["晴", "日", "青"], ["荷", "艹", "何"], ["尖", "小", "大"], ["早", "日", "十"], ["蜻", "虫", "青"]]], ["村居", "草长莺飞二月天，拂堤杨柳醉春烟。儿童散学归来早，忙趁东风放纸鸢。", [["草", "艹", "早"], ["堤", "土", "是"], ["柳", "木", "卯"], ["烟", "火", "因"], ["童", "立", "里"], ["忙", "忄", "亡"], ["纸", "纟", "氏"]]], ["晓出净慈寺送林子方", "毕竟西湖六月中，风光不与四时同。接天莲叶无穷碧，映日荷花别样红。", [["湖", "氵", "古", "月"], ["时", "日", "寸"], ["莲", "艹", "连"], ["叶", "口", "十"], ["穷", "穴", "力"], ["映", "日", "央"], ["荷", "艹", "何"], ["花", "艹", "化"], ["样", "木", "羊"], ["红", "纟", "工"]]], ["元日", "爆竹声中一岁除，春风送暖入屠苏。千门万户曈曈日，总把新桃换旧符。", [["除", "阝", "余"], ["送", "辶", "关"], ["苏", "艹", "办"], ["把", "扌", "巴"], ["桃", "木", "兆"], ["符", "竹", "付"]]], ["清明", "清明时节雨纷纷，路上行人欲断魂。借问酒家何处有，牧童遥指杏花村。", [["清", "氵", "青"], ["明", "日", "月"], ["时", "日", "寸"], ["纷", "纟", "分"], ["路", "足", "各"], ["欲", "谷", "欠"], ["借", "亻", "昔"], ["问", "门", "口"], ["酒", "氵", "酉"], ["何", "亻", "可"], ["牧", "牛", "攵"], ["童", "立", "里"], ["杏", "木", "口"], ["花", "艹", "化"], ["村", "木", "寸"]]], ["江南春", "千里莺啼绿映红，水村山郭酒旗风。南朝四百八十寺，多少楼台烟雨中。", [["啼", "口", "帝"], ["绿", "纟", "录"], ["映", "日", "央"], ["红", "纟", "工"], ["村", "木", "寸"], ["酒", "氵", "酉"], ["寺", "土", "寸"], ["多", "夕", "夕"], ["楼", "木", "娄"], ["烟", "火", "因"]]], ["书湖阴先生壁", "茅檐长扫净无苔，花木成畦手自栽。一水护田将绿绕，两山排闼送青来。", [["茅", "艹", "矛"], ["苔", "艹", "台"], ["花", "艹", "化"], ["护", "扌", "户"], ["绿", "纟", "录"], ["绕", "纟", "尧"], ["送", "辶", "关"]]], ["墨梅", "我家洗砚池头树，朵朵花开淡墨痕。不要人夸好颜色，只留清气满乾坤。", [["洗", "氵", "先"], ["池", "氵", "也"], ["树", "木", "又", "寸"], ["花", "艹", "化"], ["夸", "大", "亏"], ["好", "女", "子"], ["清", "氵", "青"]]], ["石灰吟", "千锤万凿出深山，烈火焚烧若等闲。粉骨碎身浑不怕，要留清白在人间。", [["烧", "火", "尧"], ["闲", "门", "木"], ["粉", "米", "分"], ["怕", "忄", "白"], ["清", "氵", "青"], ["间", "门", "日"]]], ["竹石", "咬定青山不放松，立根原在破岩中。千磨万击还坚劲，任尔东西南北风。", [["咬", "口", "交"], ["松", "木", "公"], ["破", "石", "皮"], ["岩", "山", "石"], ["还", "辶", "不"]]], ["观书有感", "半亩方塘一鉴开，天光云影共徘徊。问渠那得清如许？为有源头活水来。", [["塘", "土", "唐"], ["问", "门", "口"], ["清", "氵", "青"], ["源", "氵", "原"], ["活", "氵", "舌"]]], ["示儿", "死去元知万事空，但悲不见九州同。王师北定中原日，家祭无忘告乃翁。", [["知", "矢", "口"], ["空", "穴", "工"], ["悲", "非", "心"], ["忘", "亡", "心"], ["告", "牛", "口"], ["翁", "公", "羽"]]], ["秋夜将晓出篱门迎凉有感", "三万里河东入海，五千仞岳上摩天。遗民泪尽胡尘里，南望王师又一年。", [["河", "氵", "可"], ["海", "氵", "每"], ["遗", "辶", "贵"], ["泪", "氵", "目"], ["胡", "古", "月"], ["尘", "小", "土"], ["望", "亡", "月", "王"]]], ["四时田园杂兴", "昼出耘田夜绩麻，村庄儿女各当家。童孙未解供耕织，也傍桑阴学种瓜。", [["绩", "纟", "责"], ["村", "木", "寸"], ["庄", "广", "土"], ["童", "立", "里"], ["织", "纟", "只"], ["阴", "阝", "月"], ["种", "禾", "中"]]], ["宿新市徐公店", "篱落疏疏一径深，树头新绿未成阴。儿童急走追黄蝶，飞入菜花无处寻。", [["落", "艹", "氵", "各"], ["径", "彳", "圣"], ["树", "木", "又", "寸"], ["绿", "纟", "录"], ["阴", "阝", "月"], ["童", "立", "里"], ["菜", "艹", "采"], ["花", "艹", "化"]]], ["寻隐者不遇", "松下问童子，言师采药去。只在此山中，云深不知处。", [["松", "木", "公"], ["问", "门", "口"], ["童", "立", "里"], ["药", "艹", "约"], ["知", "矢", "口"]]], ["独坐敬亭山", "众鸟高飞尽，孤云独去闲。相看两不厌，只有敬亭山。", [["众", "人", "人", "人"], ["孤", "子", "瓜"], ["闲", "门", "木"], ["相", "木", "目"], ["看", "手", "目"]]], ["望洞庭", "湖光秋月两相和，潭面无风镜未磨。遥望洞庭山水翠，白银盘里一青螺。", [["湖", "氵", "古", "月"], ["秋", "禾", "火"], ["相", "木", "目"], ["和", "禾", "口"], ["镜", "钅", "竟"], ["望", "亡", "月", "王"], ["盘", "舟", "皿"]]], ["饮湖上初晴后雨", "水光潋滟晴方好，山色空蒙雨亦奇。欲把西湖比西子，淡妆浓抹总相宜。", [["晴", "日", "青"], ["好", "女", "子"], ["空", "穴", "工"], ["奇", "大", "可"], ["欲", "谷", "欠"], ["湖", "氵", "古", "月"], ["相", "木", "目"]]], ["六月二十七日望湖楼醉书", "黑云翻墨未遮山，白雨跳珠乱入船。卷地风来忽吹散，望湖楼下水如天。", [["跳", "足", "兆"], ["珠", "王", "朱"], ["望", "亡", "月", "王"], ["湖", "氵", "古", "月"], ["楼", "木", "娄"], ["如", "女", "口"]]], ["题临安邸", "山外青山楼外楼，西湖歌舞几时休。暖风熏得游人醉，直把杭州作汴州。", [["楼", "木", "娄"], ["湖", "氵", "古", "月"], ["歌", "哥", "欠"], ["时", "日", "寸"], ["休", "亻", "木"], ["把", "扌", "巴"], ["作", "亻", "乍"]]], ["游园不值", "应怜屐齿印苍苔，小扣柴扉久不开。春色满园关不住，一枝红杏出墙来。", [["怜", "忄", "令"], ["苔", "艹", "台"], ["扣", "扌", "口"], ["住", "亻", "主"], ["枝", "木", "支"], ["红", "纟", "工"], ["杏", "木", "口"]]], ["池上", "小娃撑小艇，偷采白莲回。不解藏踪迹，浮萍一道开。", [["娃", "女", "圭"], ["莲", "艹", "连"], ["浮", "氵", "孚"], ["道", "辶", "首"]]], ["小儿垂钓", "蓬头稚子学垂纶，侧坐莓苔草映身。路人借问遥招手，怕得鱼惊不应人。", [["纶", "纟", "仑"], ["侧", "亻", "则"], ["莓", "艹", "每"], ["苔", "艹", "台"], ["草", "艹", "早"], ["映", "日", "央"], ["路", "足", "各"], ["借", "亻", "昔"], ["问", "门", "口"], ["招", "扌", "召"], ["怕", "忄", "白"], ["惊", "忄", "京"]]], ["己亥杂诗", "九州生气恃风雷，万马齐喑究可哀。我劝天公重抖擞，不拘一格降人才。", [["雷", "雨", "田"], ["劝", "又", "力"], ["抖", "扌", "斗"], ["拘", "扌", "句"], ["格", "木", "各"]]], ["滁州西涧", "独怜幽草涧边生，上有黄鹂深树鸣。春潮带雨晚来急，野渡无人舟自横。", [["独", "犭", "虫"], ["怜", "忄", "令"], ["草", "艹", "早"], ["边", "辶", "力"], ["鸣", "口", "鸟"], ["晚", "日", "免"], ["渡", "氵", "度"], ["横", "木", "黄"]]], ["枫桥夜泊", "月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船。", [["落", "艹", "氵", "各"], ["啼", "口", "帝"], ["霜", "雨", "相"], ["江", "氵", "工"], ["枫", "木", "风"], ["渔", "氵", "鱼"], ["对", "又", "寸"], ["眠", "目", "民"], ["姑", "女", "古"], ["苏", "艹", "办"], ["城", "土", "成"], ["寺", "土", "寸"], ["钟", "钅", "中"], ["客", "宀", "各"]]], ["别董大", "千里黄云白日曛，北风吹雁雪纷纷。莫愁前路无知己，天下谁人不识君。", [["吹", "口", "欠"], ["纷", "纟", "分"], ["愁", "秋", "心"], ["路", "足", "各"], ["知", "矢", "口"], ["识", "讠", "只"]]], ["乐游原", "向晚意不适，驱车登古原。夕阳无限好，只是近黄昏。", [["晚", "日", "免"], ["意", "音", "心"], ["驱", "马", "区"], ["阳", "阝", "日"], ["好", "女", "子"], ["近", "辶", "斤"]]], ["悯农（其一）", "春种一粒粟，秋收万颗子。四海无闲田，农夫犹饿死。", [["种", "禾", "中"], ["粒", "米", "立"], ["秋", "禾", "火"], ["闲", "门", "木"], ["饿", "饣", "我"]]], ["江上渔者", "江上往来人，但爱鲈鱼美。君看一叶舟，出没风波里。", [["江", "氵", "工"], ["往", "彳", "主"], ["鲈", "鱼", "卢"], ["美", "羊", "大"], ["看", "手", "目"], ["叶", "口", "十"], ["波", "氵", "皮"]]], ["夏日绝句", "生当作人杰，死亦为鬼雄。至今思项羽，不肯过江东。", [["作", "亻", "乍"], ["思", "田", "心"], ["项", "工", "页"], ["过", "辶", "寸"], ["江", "氵", "工"]]], ["夜宿山寺", "危楼高百尺，手可摘星辰。不敢高声语，恐惊天上人。", [["楼", "木", "娄"], ["星", "日", "生"], ["语", "讠", "吾"], ["恐", "工", "凡", "心"], ["惊", "忄", "京"]]], ["咏柳", "碧玉妆成一树高，万条垂下绿丝绦。不知细叶谁裁出，二月春风似剪刀。", [["树", "木", "又", "寸"], ["绿", "纟", "录"], ["绦", "纟", "条"], ["知", "矢", "口"], ["细", "纟", "田"], ["叶", "口", "十"]]], ["竹里馆", "独坐幽篁里，弹琴复长啸。深林人不知，明月来相照。", [["独", "犭", "虫"], ["弹", "弓", "单"], ["林", "木", "木"], ["知", "矢", "口"], ["明", "日", "月"], ["相", "木", "目"]]], ["鸟鸣涧", "人闲桂花落，夜静春山空。月出惊山鸟，时鸣春涧中。", [["闲", "门", "木"], ["桂", "木", "圭"], ["花", "艹", "化"], ["落", "艹", "氵", "各"], ["静", "青", "争"], ["空", "穴", "工"], ["惊", "忄", "京"], ["时", "日", "寸"], ["鸣", "口", "鸟"]]], ["绝句（迟日江山丽）", "迟日江山丽，春风花草香。泥融飞燕子，沙暖睡鸳鸯。", [["迟", "辶", "尺"], ["江", "氵", "工"], ["花", "艹", "化"], ["草", "艹", "早"], ["香", "禾", "日"], ["泥", "氵", "尼"], ["沙", "氵", "少"], ["睡", "目", "垂"]]], ["舟夜书所见", "月黑见渔灯，孤光一点萤。微微风簇浪，散作满河星。", [["渔", "氵", "鱼"], ["灯", "火", "丁"], ["孤", "子", "瓜"], ["河", "氵", "可"], ["星", "日", "生"]]], ["山村咏怀", "一去二三里，烟村四五家。亭台六七座，八九十枝花。", [["里", "田", "土"], ["烟", "火", "因"], ["村", "木", "寸"], ["枝", "木", "支"], ["花", "艹", "化"]]], ["所见", "牧童骑黄牛，歌声振林樾。意欲捕鸣蝉，忽然闭口立。", [["牧", "牛", "攵"], ["童", "立", "里"], ["歌", "哥", "欠"], ["振", "扌", "辰"], ["林", "木", "木"], ["意", "音", "心"], ["欲", "谷", "欠"], ["捕", "扌", "甫"], ["鸣", "口", "鸟"], ["蝉", "虫", "单"], ["闭", "门", "才"]]], ["江畔独步寻花", "黄四娘家花满蹊，千朵万朵压枝低。留连戏蝶时时舞，自在娇莺恰恰啼。", [["娘", "女", "良"], ["花", "艹", "化"], ["枝", "木", "支"], ["连", "辶", "车"], ["戏", "又", "戈"], ["时", "日", "寸"], ["娇", "女", "乔"], ["啼", "口", "帝"]]], ["雪梅", "梅雪争春未肯降，骚人搁笔费评章。梅须逊雪三分白，雪却输梅一段香。", [["梅", "木", "每"], ["笔", "竹", "毛"], ["评", "讠", "平"], ["章", "立", "早"], ["须", "彡", "页"], ["逊", "辶", "孙"], ["香", "禾", "日"]]], ["望天门山", "天门中断楚江开，碧水东流至此回。两岸青山相对出，孤帆一片日边来。", [["江", "氵", "工"], ["相", "木", "目"], ["对", "又", "寸"], ["孤", "子", "瓜"], ["帆", "巾", "凡"], ["边", "辶", "力"]]]];
+var HG_EN=[["A red fox ran in the rain near a train.", ["RED", "RAN", "RAIN", "NEAR", "TRAIN"]], ["The plan: a neat, late plane on the lane.", ["PLAN", "NEAT", "LATE", "PLANE", "LANE"]], ["Make a kite, take time.", ["MAKE", "KITE", "TAKE", "TIME"]], ["The cat sat on the mat and ate.", ["CAT", "SAT", "MAT", "ATE", "THE", "AND"]], ["A king can sing and ring a bell.", ["KING", "SING", "RING", "BELL"]], ["Look at the book on the desk.", ["LOOK", "BOOK", "DESK"]], ["The moon is full soon; look at the pool.", ["MOON", "SOON", "LOOK", "POOL"]], ["A star can start a cart.", ["STAR", "START", "CART"]], ["The light of the night is bright.", ["LIGHT", "NIGHT", "BRIGHT", "THE"]], ["Five fine fish dive.", ["FIVE", "FINE", "FISH", "DIVE"]], ["A green tree grew by the stream.", ["GREEN", "TREE", "GREW", "STREAM"]], ["One stone stands alone on the road.", ["ONE", "STONE", "ALONE", "ROAD"]], ["Good food cooks and cools.", ["GOOD", "FOOD", "COOKS", "COOLS"]], ["Run in the sun and have fun.", ["SUN", "RUN", "FUN", "HAVE"]], ["Snow falls low on the old road.", ["SNOW", "LOW", "OLD", "ROAD"]], ["A small ball falls on the wall.", ["SMALL", "BALL", "WALL", "FALLS"]], ["She sees three green trees.", ["SHE", "SEES", "THREE", "GREEN", "TREES"]], ["Bake a cake in the lake.", ["BAKE", "CAKE", "LAKE"]], ["The cook took a good look.", ["COOK", "TOOK", "GOOD", "LOOK"]], ["Five bees live in the hive.", ["FIVE", "BEES", "LIVE", "HIVE"]], ["A gray train ran in the rain again.", ["TRAIN", "RAN", "RAIN", "AGAIN", "GRAY"]], ["The slow crow will grow old.", ["SLOW", "CROW", "GROW", "OLD"]], ["A deer can hear near the clear stream.", ["DEER", "HEAR", "NEAR", "CLEAR"]], ["The bear eats a pear and a peach.", ["BEAR", "EATS", "PEAR", "PEACH"]], ["A horn can warn the farm.", ["HORN", "WARN", "FARM", "CAN"]], ["The owl saw a small wall.", ["OWL", "SAW", "SMALL", "WALL"]], ["The brave wave can save the cave.", ["BRAVE", "WAVE", "SAVE", "CAVE"]], ["We went west to see the wet tent.", ["WENT", "WEST", "WET", "TENT", "SEE"]], ["A fine line of pine is in the mine.", ["FINE", "LINE", "PINE", "MINE"]], ["Wave a hand and land on the sand.", ["WAVE", "HAND", "LAND", "SAND"]], ["The small cat can catch a ball.", ["SMALL", "CAT", "CATCH"]], ["The tall man can call a small van.", ["TALL", "MAN", "CALL", "SMALL", "VAN"]], ["A red hen fed ten pens.", ["RED", "HEN", "FED", "TEN", "PENS"]], ["My dog can jog on a foggy log.", ["DOG", "JOG", "LOG", "FOGGY"]], ["The big pig digs a big wig.", ["BIG", "PIG", "DIGS", "WIG"]], ["A bee sees three bees in a tree.", ["BEE", "SEES", "THREE", "BEES", "TREE"]], ["The cook took a good look at the wood.", ["COOK", "TOOK", "GOOD", "LOOK", "WOOD"]], ["A neat team can make a name.", ["NEAT", "TEAM", "MAKE", "NAME"]], ["The king will sing and ring in spring.", ["KING", "WILL", "SING", "RING", "SPRING"]], ["A fine vine grows in the line of pine.", ["FINE", "VINE", "LINE", "PINE"]], ["The old gold mold sold for a bold price.", ["OLD", "GOLD", "MOLD", "SOLD", "BOLD"]], ["The bright light at night is quite right.", ["BRIGHT", "LIGHT", "NIGHT", "RIGHT"]], ["A green leaf fell near the stream.", ["GREEN", "LEAF", "FELL", "NEAR"]], ["The rose grows close to the road.", ["ROSE", "GROWS", "CLOSE"]], ["The train ran in the rain again and again.", ["TRAIN", "RAN", "RAIN", "AGAIN"]], ["She will fill the hill with lilies.", ["SHE", "WILL", "FILL", "HILL", "LILIES"]], ["The cat will nap and pat the warm mat.", ["CAT", "WILL", "NAP", "PAT", "MAT"]], ["The boy saw a toy in the soil.", ["BOY", "SAW", "TOY", "SOIL"]], ["The star can start a small cart.", ["STAR", "START", "CART", "SMALL"]]];
 var HG={mode:'zh',level:1,order:[],orderMode:'',cur:null,picked:null,targets:[],tiles:[],sel:[],maxSel:3,hintIds:[],hintUsed:0,hintMax:2,lock:false,shakeT:0,flashT:0,gen:0,grid:null,hintRect:{x:278,y:2,w:72,h:22},trayRect:{x:22,y:298,w:316,h:54},hintTimer:0,timer:0,animRaf:0,puzzleTitle:'',puzzleText:''};
 function hgShuffle(a){ for(var i=a.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function hgIsDark(){ return document.documentElement.getAttribute('data-theme')==='dark'; }
@@ -2038,7 +2209,8 @@ cv.addEventListener('click',function(e){
 });
 
 /* ---------- 统一流程：暂停 / 继续 / 重开 ---------- *//* ---------- 统一流程：暂停 / 继续 / 重开 ---------- */
-function hintHTML(g){ var c=t('hint.common'+(g==='flappy'?'.flappy':'')); return t('hint.'+g)+'<br><span class="hint-common">'+c+'</span>'; }
+function hintHTML(g){ var c=t('hint.common'+(g==='flappy'?'.flappy':'')).split('Alt+T').join(PANIC_KEY); return t('hint.'+g).split('Alt+T').join(PANIC_KEY)+'<br><span class="hint-common">'+c+'</span>'; }
+function refreshPanicTexts(){ try{ keysHint.innerHTML=hintHTML(game); }catch(e){} }
 
 var loopRef=null;
 function gameOver(msg){
@@ -2155,11 +2327,29 @@ function pauseGame(){
   if(!running||paused) return;
   paused=true; cancelAnimationFrame(raf);
   if(game==='g2048'&&G.anim){ stop2048Anim(); draw2048(); }
-  runState='paused'; stateEl.textContent=t('state.paused'); mainBtn.textContent=t('btn.resume'); setMsg(t('msg.paused'));
+  runState='paused'; stateEl.textContent=t('state.paused'); mainBtn.textContent=t('btn.resume'); setMsg(t('msg.paused')); drawPauseOverlay();
+}
+function drawPauseOverlay(){
+  var dark=(document.documentElement.getAttribute('data-theme')==='dark');
+  ctx.save();
+  ctx.fillStyle=dark?'rgba(15,23,42,.62)':'rgba(248,250,252,.70)';
+  ctx.beginPath(); ctx.roundRect(0,0,360,360,10); ctx.fill();
+  ctx.fillStyle=dark?'#0f172a':'#ffffff';
+  ctx.beginPath(); ctx.roundRect(46,116,268,128,20); ctx.fill();
+  ctx.strokeStyle=dark?'rgba(148,163,184,.35)':'rgba(15,23,42,.10)'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle=dark?'#f1f5f9':'#1f2937';
+  ctx.font='bold 30px "Microsoft YaHei","PingFang SC",sans-serif';
+  ctx.fillText(t('state.paused'),180,164);
+  ctx.fillStyle=dark?'#fb923c':'#ea580c';
+  ctx.font='bold 14.5px "Microsoft YaHei",sans-serif';
+  ctx.fillText(t('pause.tip'),180,206);
+  ctx.restore(); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
 }
 function resumeGame(){
   if(!running||!paused) return;
   paused=false; runState='running'; stateEl.textContent=t('state.playing'); mainBtn.textContent=t('btn.pause'); lastT=performance.now();
+  try{ redrawGame(); }catch(e){}
   if(loopRef){ cancelAnimationFrame(raf); raf=requestAnimationFrame(loopRef); }
   setMsg(t('msg.resume'));
 }
@@ -2170,14 +2360,6 @@ mainBtn.addEventListener('click',function(){
   else pauseGame();
 });
 resetBtn.addEventListener('click',function(){ restartCurrent(); });
-document.getElementById('tabs').addEventListener('click',function(e){
-  var b=e.target.closest('[data-game]'); if(!b) return;
-  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
-  b.classList.add('active');
-  game=b.dataset.game;
-  try{ localStorage.setItem('memo_last_game', game); }catch(e){}
-  refreshForGame();
-});
 /* 触摸滑动（2048） */
 var touchStart=null;
 cv.addEventListener('touchstart',function(e){ touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}; },{passive:true});
@@ -2189,8 +2371,150 @@ cv.addEventListener('touchend',function(e){
   if(Math.abs(dx)>Math.abs(dy)) move(dx>0?'right':'left'); else move(dy>0?'down':'up');
 },{passive:true});
 
+/* ---------- 快捷栏 / 全部游戏 / 设置 / 帮助 ---------- */
+var GAME_DEFS={};
+(function(){
+  var els=document.querySelectorAll('#tabs .tab[data-game]');
+  for(var i=0;i<els.length;i++){ var el=els[i]; GAME_DEFS[el.getAttribute('data-game')]={key:el.getAttribute('data-t')}; }
+})();
+var PINS=[]; try{ PINS=JSON.parse(localStorage.getItem('memo_pins')||'[]')||[]; }catch(e){}
+if(!Array.isArray(PINS)) PINS=[];
+PINS=PINS.filter(function(id){ return !!GAME_DEFS[id]; });
+if(!PINS.length) PINS=['snake','g2048','mine','brick','gomoku','hg'];
+function savePins(){ try{ localStorage.setItem('memo_pins', JSON.stringify(PINS)); }catch(e){} }
+function updateDockVisibility(){
+  var els=document.querySelectorAll('#tabs .tab[data-game]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i], id=el.getAttribute('data-game');
+    el.style.display = PINS.indexOf(id)>=0 ? '' : 'none';
+    if(id===game) el.classList.add('active'); else el.classList.remove('active');
+  }
+  var mb=document.getElementById('moreBtn');
+  if(mb){ if(PINS.indexOf(game)<0) mb.classList.add('active'); else mb.classList.remove('active'); }
+  var grid=document.querySelectorAll('#allGamesGrid .gameItem');
+  for(var k=0;k<grid.length;k++){
+    var it=grid[k], gid=it.getAttribute('data-pick');
+    if(gid===game) it.classList.add('active'); else it.classList.remove('active');
+    var pin=it.querySelector('.pin');
+    if(pin){ pin.classList.toggle('on', PINS.indexOf(gid)>=0); pin.textContent=PINS.indexOf(gid)>=0?'★':'☆'; }
+  }
+}
+function togglePin(id){
+  if(!GAME_DEFS[id]) return;
+  var idx=PINS.indexOf(id);
+  if(idx>=0){ if(PINS.length<=3) return; PINS.splice(idx,1); }
+  else { PINS.push(id); if(PINS.length>7) PINS.shift(); }
+  savePins(); updateDockVisibility();
+}
+function switchGame(id){
+  if(!GAME_DEFS[id]) return;
+  game=id;
+  try{ localStorage.setItem('memo_last_game', id); }catch(e){}
+  updateDockVisibility();
+  refreshForGame();
+}
+var openOverlay=null;
+function renderHelp(){
+  var title=document.getElementById('helpTitle'), body=document.getElementById('helpBody');
+  if(title) title.textContent=t('game.'+game);
+  if(body) body.innerHTML=t('rule.'+game).replace(/\n/g,'<br>');
+}
+function showOverlay(id){
+  if(id==='allGamesMask') updateDockVisibility();
+  if(id==='settingsMask') syncSettingsUI();
+  if(id==='helpMask') renderHelp();
+  if(running&&!paused) pauseGame();
+  openOverlay=id;
+  var el=document.getElementById(id); if(el) el.classList.add('show');
+}
+function hideOverlay(){
+  if(!openOverlay) return;
+  var el=document.getElementById(openOverlay); if(el) el.classList.remove('show');
+  openOverlay=null;
+}
+document.getElementById('tabs').addEventListener('click',function(e){
+  if(e.target.closest('#moreBtn')){ showOverlay('allGamesMask'); return; }
+  var b=e.target.closest('[data-game]'); if(!b) return;
+  switchGame(b.getAttribute('data-game'));
+});
+document.getElementById('allGamesGrid').addEventListener('click',function(e){
+  var pin=e.target.closest('[data-pin]');
+  if(pin){ togglePin(pin.getAttribute('data-pin')); return; }
+  var item=e.target.closest('[data-pick]');
+  if(item){ switchGame(item.getAttribute('data-pick')); hideOverlay(); }
+});
+var closeBtns=document.querySelectorAll('[data-close]');
+for(var ci=0;ci<closeBtns.length;ci++){ closeBtns[ci].addEventListener('click',function(){ hideOverlay(); }); }
+var maskIds=['allGamesMask','settingsMask','helpMask'];
+for(var mi=0;mi<maskIds.length;mi++){
+  (function(id){ var el=document.getElementById(id); if(el) el.addEventListener('click',function(e){ if(e.target===el) hideOverlay(); }); })(maskIds[mi]);
+}
+document.getElementById('gearBtn').addEventListener('click',function(){ showOverlay('settingsMask'); });
+document.getElementById('helpBtn').addEventListener('click',function(){ showOverlay('helpMask'); });
+
+/* 设置（老板键/置顶/启动最小化 由 Rust 持久化；主题/透明度/快捷栏在本地） */
+var SETTINGS={panicKey:'Alt+T',alwaysOnTop:false,startMinimized:false};
+var MOUSE_HIDE=false; try{ MOUSE_HIDE=localStorage.getItem('memo_mouse_hide')==='1'; }catch(e){}
+var MOUSE_DELAY=600; try{ MOUSE_DELAY=parseInt(localStorage.getItem('memo_mouse_delay')||'600',10)||600; MOUSE_DELAY=Math.max(200,Math.min(3000,MOUSE_DELAY)); }catch(e){}
+function tauriInvoke(cmd,args){ try{ if(window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke) return window.__TAURI__.core.invoke(cmd,args); }catch(e){} return null; }
+function syncSettingsUI(){
+  var sel=document.getElementById('setPanic'), top=document.getElementById('setTop'), min=document.getElementById('setMin'), mh=document.getElementById('setMouseHide'), op=document.getElementById('setOpacity'), opv=document.getElementById('setOpacityVal'), th=document.getElementById('setTheme');
+  if(sel) sel.value=PANIC_KEY;
+  if(top) top.checked=!!SETTINGS.alwaysOnTop;
+  if(min) min.checked=!!SETTINGS.startMinimized;
+  if(mh) mh.checked=!!MOUSE_HIDE;
+  var md=document.getElementById('setMouseDelay');
+  if(md){ md.value=String(MOUSE_DELAY); md.disabled=!MOUSE_HIDE; md.style.opacity=MOUSE_HIDE?'1':'0.5'; var mo=md.querySelectorAll('option'); for(var oi=0;oi<mo.length;oi++){ mo[oi].textContent=(parseInt(mo[oi].value,10)/1000).toFixed(1)+' '+t('set.secUnit'); } }
+  if(op) op.value=String(Math.round(OPACITY*100));
+  if(opv) opv.textContent=Math.round(OPACITY*100)+'%';
+  if(th) th.value=THEME;
+  var note=document.getElementById('setPanicNote');
+  if(note) note.textContent=t('set.panicNote');
+}
+(function(){
+  var sel=document.getElementById('setPanic'); if(!sel) return;
+  sel.addEventListener('change',function(){
+    var key=sel.value, prev=PANIC_KEY, note=document.getElementById('setPanicNote');
+    function ok(){ PANIC_KEY=key; SETTINGS.panicKey=key; if(note) note.textContent=t('set.panicOk')+' '+key; refreshPanicTexts(); }
+    var p=tauriInvoke('set_panic_key',{key:key});
+    if(p&&p.then){ p.then(ok).catch(function(err){ sel.value=prev; if(note) note.textContent=t('set.panicFail')+' '+err; }); } else ok();
+  });
+  var top=document.getElementById('setTop');
+  if(top) top.addEventListener('change',function(){ SETTINGS.alwaysOnTop=top.checked; tauriInvoke('set_always_on_top',{enabled:top.checked}); });
+  var min=document.getElementById('setMin');
+  if(min) min.addEventListener('change',function(){ SETTINGS.startMinimized=min.checked; tauriInvoke('set_start_minimized',{enabled:min.checked}); });
+  var mh=document.getElementById('setMouseHide');
+  if(mh) mh.addEventListener('change',function(){ MOUSE_HIDE=mh.checked; try{ localStorage.setItem('memo_mouse_hide', MOUSE_HIDE?'1':'0'); }catch(e){} syncSettingsUI(); });
+  var md=document.getElementById('setMouseDelay');
+  if(md) md.addEventListener('change',function(){ MOUSE_DELAY=parseInt(md.value,10)||600; MOUSE_DELAY=Math.max(200,Math.min(3000,MOUSE_DELAY)); try{ localStorage.setItem('memo_mouse_delay', String(MOUSE_DELAY)); }catch(e){} });
+  var op=document.getElementById('setOpacity'), opv=document.getElementById('setOpacityVal');
+  if(op) op.addEventListener('input',function(){
+    OPACITY=Math.max(0.55,Math.min(1,(parseInt(op.value,10)||100)/100));
+    if(opv) opv.textContent=Math.round(OPACITY*100)+'%';
+    try{ localStorage.setItem('memo_opacity', String(OPACITY)); }catch(e){}
+    applyOpacity();
+  });
+  var th=document.getElementById('setTheme');
+  if(th) th.addEventListener('change',function(){
+    THEME=(th.value==='light'||th.value==='dark')?th.value:'auto';
+    try{ localStorage.setItem('memo_theme', THEME); }catch(e){}
+    applyTheme();
+  });
+})();
+(function(){
+  var p=tauriInvoke('get_settings');
+  if(p&&p.then){
+    p.then(function(sv){
+      if(!sv) return;
+      if(sv.panic_key && sv.panic_key!==PANIC_KEY){ PANIC_KEY=sv.panic_key; SETTINGS.panicKey=sv.panic_key; refreshPanicTexts(); }
+      SETTINGS.alwaysOnTop=!!sv.always_on_top; SETTINGS.startMinimized=!!sv.start_minimized;
+      syncSettingsUI();
+    }).catch(function(){});
+  }
+})();
+
 /* ---------- 版本与自动更新（弹窗式） ---------- */
-var APP_VERSION='1.7.0';
+var APP_VERSION='1.8.0';
 (function(){
   var inv=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke;
   if(!inv) return;
@@ -2225,6 +2549,7 @@ var APP_VERSION='1.7.0';
 
 document.addEventListener('keydown',function(e){
   if(e.altKey&&(e.key==='t'||e.key==='T')){ e.preventDefault(); if(window.__moyuHide) window.__moyuHide(); return; }
+  if(openOverlay){ if(e.key==='Escape'){ e.preventDefault(); hideOverlay(); } return; }
   if(e.key==='Escape'){ e.preventDefault(); if(window.__moyuHide) window.__moyuHide(); return; }
   if(e.key==='r'||e.key==='R'){ e.preventDefault(); restartCurrent(); return; }
   var k=e.key.toLowerCase();
@@ -2292,8 +2617,20 @@ document.addEventListener('keyup',function(e){
 });
 
 /* 失焦/隐藏自动暂停（摸鱼防翻车） */
-window.addEventListener('blur',function(){ if(running&&!paused) pauseGame(); document.body.style.opacity='0.72'; });
-window.addEventListener('focus',function(){ document.body.style.opacity='1'; });
+window.addEventListener('blur',function(){ winFocused=false; if(running&&!paused) pauseGame(); applyOpacity(); });
+window.addEventListener('focus',function(){ winFocused=true; applyOpacity(); });
+/* 可选：鼠标移出窗口自动隐藏（默认关闭；隐藏前先暂停，老板键/托盘可恢复） */
+var mouseHideTimer=0;
+document.addEventListener('mouseleave',function(){
+  if(!MOUSE_HIDE) return;
+  clearTimeout(mouseHideTimer);
+  mouseHideTimer=setTimeout(function(){
+    if(!MOUSE_HIDE) return;
+    if(running&&!paused) pauseGame();
+    if(window.__moyuHide) window.__moyuHide(); else tauriInvoke('hide_window');
+  },MOUSE_DELAY);
+});
+document.addEventListener('mouseenter',function(){ clearTimeout(mouseHideTimer); });
 (function(){
   try{
     if(window.__TAURI__ && window.__TAURI__.event && window.__TAURI__.event.listen){
@@ -2318,6 +2655,9 @@ function applyLang(lang){
   try{ if(window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke) window.__TAURI__.core.invoke('set_window_title',{title:wtitle}).catch(function(){}); }catch(e){}
   var tabs=document.querySelectorAll('.tab');
   for(var i=0;i<tabs.length;i++){ var tb=tabs[i]; if(tb.dataset && tb.dataset.t) tb.title=t(tb.dataset.t); }
+  var moreBtn=document.getElementById('moreBtn'); if(moreBtn) moreBtn.title=t('more.btn');
+  var dts=document.querySelectorAll('[data-t]:not(.tab)');
+  for(var di=0;di<dts.length;di++){ var de=dts[di]; if(de.dataset && de.dataset.t) de.textContent=t(de.dataset.t); }
   if(runState==='ready'||runState==='over'){
     refreshForGame();
   } else {
@@ -2328,15 +2668,20 @@ function applyLang(lang){
     if(runState==='paused') setMsg(t('msg.paused'));
     else if(runState==='running') setMsg(t('p.'+game));
     if(game==='hg'){ hgNew(false); hgDraw(); if(runState==='running') setMsg(t('p.hg')); }
+    if(runState==='paused') drawPauseOverlay();
   }
+  if(openOverlay==='helpMask') renderHelp();
+  if(openOverlay==='settingsMask') syncSettingsUI();
+  try{ updateDockVisibility(); }catch(e){}
 }
 document.getElementById('langBtn').addEventListener('click',function(){ applyLang(LANG==='zh'?'en':'zh'); });
 applyLang(LANG);
+try{ applyOpacity(); updateDockVisibility(); }catch(e){}
 
 (function(){
   try{
     if(!localStorage.getItem('moyu_first_tip')){
-      setMsg(t('tip.first'));
+      setMsg(t('tip.first').split('Alt+T').join(PANIC_KEY));
       localStorage.setItem('moyu_first_tip','1');
       setTimeout(function(){ if(!running) setMsg(t('tip.ready')); }, 4000);
     }
