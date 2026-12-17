@@ -3,6 +3,18 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.0.2 — 2026-12-17
+
+### English
+- Enlarged canvas header text on Breakout, Gomoku, Sudoku and Sokoban (12px → 17–18px bold) for readability at the small window scale.
+- Enlarged UI typography one notch: HUD 12px, message line 12px, buttons 12px, bottom hints 10.5px / common line 10px; window height adjusted to 444 to keep breathing room.
+- Minor layout fixes on the Breakout launch hint and Gomoku grid spacing.
+
+### 中文
+- 画布顶部文字放大：打砖块、五子棋、数独、推箱子的状态文字由约 12px 提到 17–18px 加粗，小窗下更清晰；
+- 界面字号整体提一档：HUD 12px、消息行 12px、按钮 12px、底部提示 10.5px / 通用键一行 10px；窗口高度调整到 444 保证留白；
+- 打砖块“点击发射”位置与五子棋棋盘间距微调。
+
 ## v1.0.1 — 2026-12-17
 
 ### English
