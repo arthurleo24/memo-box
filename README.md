@@ -32,7 +32,7 @@ Grab the latest build from **[Releases](https://github.com/arthurleo24/memo-box/
 
 | File | Description |
 |---|---|
-| **MemoBox_1.0.3_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
+| **MemoBox_1.1.0_x64-setup.exe** | Installer (recommended), per-user install, no admin required |
 | **memo-box.exe** | Portable single executable (if WebView2 is already installed) |
 
 **Requirements:** Windows 10 / 11 (64-bit). Windows 11 ships with WebView2; most Windows 10 machines already have it, and the installer will guide you if it is missing.
@@ -63,6 +63,23 @@ A row of monochrome line icons - hover to see the name. Pure rules, no IAP, no e
 <div align="center">
 <img src="docs/preview.png" alt="MemoBox preview" width="480" />
 </div>
+
+---
+
+## Difficulty & endless levels
+
+Before starting a game, pick **Easy / Normal / Hard** right in the ready row (choice is remembered per game).
+
+- Breakout: endless levels — more rows, faster ball, shorter paddle each level
+- Minesweeper: clear the board to advance; every level adds more mines
+- Tetris: level rises every 10 lines, drop speed keeps increasing
+- Sky Shooter: waves speed up every 100 points
+- Flappy Bird: every 5 pipes shrink the gap and speed up pipes
+- Gomoku: Easy AI sometimes plays loose; Hard AI punishes mistakes; win to raise the level
+- Memory: Easy 3×2, Normal 4×3, Hard 4×4, rounds keep coming
+- Sudoku: 4×4 / 6×6 / 9×9 with 6 / 14 / 34 blanks; endless new puzzles
+- Sliding Puzzle: 3×3 / 4×4 / 5×5 with increasing shuffle; endless rounds
+- Sokoban: 3 handcrafted levels per difficulty; Snake & 2048: score-chasing endless runs
 
 ---
 
