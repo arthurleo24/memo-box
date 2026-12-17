@@ -1,11 +1,11 @@
 {
-  "version": "1.0.3",
-  "notes": "准备开始与 EN 间距拉开\n状态文字固定居中列 · 更清爽",
-  "pub_date": "2026-12-17T09:33:49+08:00",
+  "version": "1.1.0",
+  "notes": "12款全部支持简单/普通/困难\n数独4/6/9 · 华容道3/4/5 · 多款无尽关卡",
+  "pub_date": "2026-12-17T10:15:47+08:00",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFhXWU1sVlNhbjhMSkZWSjhKSGUraFlTTVVMWk9KZE1RYmtKM3NPc2hFZTNRaS9RaVV1YzdVdUpCcURQU2lqMGg3WWtaVmxnOXBpaXFPamNuSEhJTkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDcxMTkyCWZpbGU6TWVtb0JveF8xLjAuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjMKaWM1WHhvWXhYVGQ2TCtxWktsZ2psWVlRWlo3VzBSdFhpSUQ5QjVjbWFZenFENEJVcEppRzVtZDBsczQrTkZzVHNraEh4cWVFTWpmWGRkYkNoSk1qQ1E9PQo=",
-      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_1.0.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRek9yVjlVV2VYaFJjMHB6MFBvUTdlR2Q1Rzl1UEhIR09HZHdZbWVqanJBMzBBdFNUYkJ2am4yZVhwNVZFbU9OK01ZN0JlM1Rud3dhV1JuSStqQlliNEE2TFBSczRYWGdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDczNzE0CWZpbGU6TWVtb0JveF8xLjEuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjAKNGJjWFNZYStENzZVNnFwZnlNOG9kZkFkbEN3b3RrYjB3RFlpU09XOWJ4dFJGYlM3Q1RQdklrSDQ1TWtPUVdSTDR1OW4xRW9RRzRQdVV4OWQ5R2ZEREE9PQo=",
+      "url": "https://github.com/arthurleo24/memo-box/releases/latest/download/MemoBox_1.1.0_x64-setup.exe"
     }
   }
 }
