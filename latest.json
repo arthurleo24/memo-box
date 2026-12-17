@@ -1,12 +1,12 @@
 {
-  "version": "1.4.0",
-  "notes": "五子棋升级9/11/13路大棋盘 · 落子光标预览与上一手标记\n重开后可重新选难度 · 画布加大到244",
-  "pub_date": "2026-12-17T12:14:52+08:00",
+  "version": "1.5.0",
+  "notes": "重开=当前关重开 · 推箱子扩到18关 · 深色五子棋黑子修复\n标题统一MemoBox · 五子棋移除虚假关卡 · 关卡显示第x/6关",
+  "pub_date": "2026-12-17T13:24:32+08:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.4.0_portable.exe",
-      "sha256": "d874fb8b6b5f76472a1f8b021b186ac93ae3a513c4459a4ea2225298bebe9a08",
-      "size": 9226240
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.5.0_portable.exe",
+      "sha256": "59f94cacc29465fef10b5744095ca31246f777cfa2e1db20b9cb1585b2d49be7",
+      "size": 9226752
     }
   }
 }
