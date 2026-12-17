@@ -3,6 +3,26 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.3.1 — 2026-12-17
+
+### English
+- **Full difficulty rebalance across all 12 games** (Easy genuinely easy, Normal standard, Hard genuinely hard):
+  - Snake 180/140/100ms with different acceleration curves & speed floors;
+  - 2048 new-tile-4 chance 0% / 10% / 30%, Hard starts with a 4;
+  - Minesweeper 8 / 12 / 18 mines, +2 per cleared level (cap 34); Hard only protects the clicked cell on first click;
+  - Tetris drop 820 / 620 / 380ms with 45 / 35 / 55ms acceleration per line and 220 / 180 / 80ms floors;
+  - Memory Match 3×2 / 4×3 / 4×4 with endless rounds;
+  - Sky Shooter 5 / 3 / 2 lives, spawn 1500 / 950 / 580ms, faster enemies & faster level scaling;
+  - Gomoku Normal 3-ply, Hard **5-ply α-β** (root + 4), still instant; Easy loose heuristic with guaranteed win/block;
+  - Flappy gap 145 / 118 / 90, speed 1.9 / 2.5 / 3.2, spawn 2000 / 1600 / 1300ms, per-level shrink & speedup;
+  - Sudoku 4×4 (6 blanks) / 6×6 (16 blanks) / 9×9 (**44 blanks**);
+  - Sliding Puzzle 3×3 / 4×4 / 5×5 with 35 / 100 / 200 shuffles;
+  - Sokoban: Easy 3 trivial levels, Normal 3 wall/turn levels (12–17 moves), Hard 3 multi-box puzzles (19 / 22 / 29 optimal moves), all verified solvable by BFS;
+  - Breakout lives 4/3/2, rows 3/3/5, speed 2.0/2.2/2.8, paddle 96/84/70 with per-level scaling.
+
+### 中文
+- **12 款游戏难度全面重调**：简单真轻松、普通标准、困难真难（详见上列参数）；推箱子三档共 9 关全部 BFS 验证可解；五子棋困难档升级为 5 层 α-β 搜索。
+
 ## v1.3.0 — 2026-12-17
 
 ### English
