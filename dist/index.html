@@ -88,6 +88,9 @@
   .keys b { color:#fb923c; font-weight:700; }
   #langBtn { justify-self:end; width:28px; height:17px; border:1px solid var(--card-border); background:var(--tab-hover); color:var(--muted); border-radius:6px; font-size:10px; padding:0; cursor:pointer; line-height:1; display:grid; place-items:center; font-family:inherit; }
   #langBtn:hover { color:var(--ink); }
+  .diffRow { display:none; height:21px; align-items:center; justify-content:center; gap:6px; }
+  .diffBtn { border:1px solid var(--card-border); background:var(--tab-hover); color:var(--muted); border-radius:999px; font-size:10px; padding:2px 11px; cursor:pointer; font-family:inherit; line-height:1.25; }
+  .diffBtn.on { background:linear-gradient(135deg,var(--active-a),var(--active-b)); color:#fff; border-color:transparent; font-weight:700; box-shadow:0 2px 6px rgba(249,115,22,.28); }
   #updateMask { display:none; position:fixed; inset:0; z-index:999; background:rgba(2,6,23,.55); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:14px; box-sizing:border-box; }
   #updateMask.show { display:flex; }
   .up-card { width:100%; max-width:270px; background:var(--modal-bg); border:1px solid var(--modal-border); border-radius:16px; box-shadow:0 14px 40px rgba(0,0,0,.35); padding:15px 14px 12px; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink); }
@@ -135,6 +138,11 @@
     <div class="hud"><div class="hud-left"><span><span id="scoreLabel">分数</span> <b id="score">0</b></span><span><span id="bestLabel">最高</span> <b id="best">0</b></span></div><span id="stateLabel">准备开始</span><button id="langBtn" title="切换语言 / Switch language">EN</button></div>
     <canvas id="cv" width="360" height="360"></canvas>
     <div class="msg" id="msg">点开始开玩</div>
+    <div class="diffRow" id="diffRow">
+      <button class="diffBtn" data-diff="easy">简单</button>
+      <button class="diffBtn" data-diff="normal">普通</button>
+      <button class="diffBtn" data-diff="hard">困难</button>
+    </div>
     <div class="btns">
       <button class="act" id="mainBtn">开始</button>
       <button class="act secondary" id="resetBtn">重开</button>
@@ -166,7 +174,7 @@ try{
 }catch(e){}
 
 /* ---------- i18n (中文 / English) ---------- */
-var I18N={"zh": {"game.snake": "贪吃蛇", "game.g2048": "2048", "game.mine": "扫雷", "game.brick": "打砖块", "game.tetris": "俄罗斯方块", "game.memory": "记忆翻牌", "game.shooter": "打飞机", "game.gomoku": "五子棋（人机）", "game.flappy": "Flappy 小鸟", "game.sudoku": "数独 4×4", "ui.score": "分数", "ui.best": "最高", "state.ready": "准备开始", "state.playing": "游戏中", "state.paused": "已暂停", "state.over": "结束", "btn.start": "开始", "btn.pause": "暂停", "btn.resume": "继续", "btn.again": "再来一局", "lang.btn": "EN", "tip.first": "第一次玩？按 Alt+T 一键隐藏/显示", "tip.ready": "点「开始」开玩，帮助在下方", "hint.snake": "WASD / 方向键 转向", "hint.g2048": "WASD / 方向键 合并", "hint.mine": "左键挖开 · 右键插旗", "hint.brick": "鼠标挡板 · 点击发射", "hint.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速", "hint.memory": "点击翻牌 · 配对消除", "hint.shooter": "←→ / A D 移动", "hint.gomoku": "点击落子 · 你执黑先手", "hint.flappy": "空格 / 点击 起飞", "hint.sudoku": "点格子 + 数字键 1-4", "r.snake": "点「开始」或按方向键", "r.g2048": "点「开始」或按方向键合并", "r.mine": "左键挖开 · 右键插旗（首点安全）", "r.brick": "点「开始」或点击画布发射小球", "r.tetris": "点「开始」或按方向键开玩", "r.memory": "点卡片翻开，找成对图案", "r.shooter": "点「开始」自动开火，←→ 移动", "r.gomoku": "点棋盘落黑子，先连五获胜", "r.flappy": "点「开始」，按空格或点击起飞", "r.sudoku": "点空格子填 1-4，每行/列/宫不重复", "p.snake": "WASD/方向键 转向，空格暂停", "p.g2048": "方向键/WASD 移动合并，拼出 2048", "p.mine": "左键挖开（首点安全）· 右键插旗", "p.brick": "点击画布发射小球，鼠标控制挡板", "p.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速 · 空格暂停", "p.memory": "点卡片翻开配对", "p.shooter": "自动开火，←→ 或 A/D 移动", "p.gomoku": "点击棋盘落子", "p.flappy": "按空格/点击起飞，穿过水管", "p.sudoku": "点空格子，按 1-4 填写", "msg.paused": "已暂停 · R 重开", "msg.resume": "继续游戏中", "snake.wall": "撞墙啦！这局 {s} 分", "snake.self": "咬到自己啦！这局 {s} 分", "g2048.win": "🎉 合出 2048 啦！继续冲更高分", "g2048.over": "无路可走啦！最终 {s} 分{done}", "g2048.done": "（已达成 2048）", "g2048.keep": "已达成 2048，继续冲高分！", "g2048.move": "方向键/WASD 移动合并", "mine.boom": "踩到雷啦💥 已挖开 {n} 格", "mine.clear": "全清啦 🎉 用时 {m} 步挖开 {n} 格", "mine.prog": "已挖开 {n} / {total} 格 · 右键插旗", "mine.flag": "旗子 {f} / {m} · 左键挖开", "brick.hud": "生命 {l} · 第 {lv} 关 · 分数 {s}", "brick.launch": "点击发射小球", "brick.level": "过关！第 {lv} 关 · 砖更多/球更快/挡板变短", "brick.lost": "小球掉啦！最终 {s} 分（共 {lv} 关）", "brick.life": "掉了一颗，还剩 {l} 条命，点画布发射", "brick.go": "小球发射！鼠标移动挡板", "tetris.over": "堆到顶啦！这局 {s} 分", "mem.done": "全部配对！用了 {m} 步", "sh.score": "分数 {s}", "sh.over": "被敌机突破啦！这局 {s} 分", "gm.aiwin": "电脑连成五子，再试一局吧", "gm.turn": "轮到你了", "gm.win": "五子连珠！你赢啦 🎉", "gm.thinking": "电脑想一步…", "gm.youblack": "你执黑 · 点棋盘落子", "gm.aithink": "电脑思考中…", "fl.score": "分数 {s}", "fl.over": "撞地/撞顶啦！这局 {s} 分", "fl.pipe": "撞到水管啦！这局 {s} 分", "su.hint": "每行/列/宫 1-4 不重复", "su.bad": "有冲突，再想想～", "su.done": "数独完成！🎉 用了 {s} 次填写", "up.new": "发现新版本 v{v}{note}", "up.now": "立即更新", "up.downloading": "正在下载更新…", "up.installing": "更新中…", "up.done": "更新完成，正在重启…", "up.fail": "更新失败：", "up.retry": "重试", "brick.msg": "点击画布发射小球，鼠标控制挡板", "btn.restart": "重开", "up.found": "发现新版本", "up.later": "稍后", "up.progress": "正在下载并安装，请稍候…", "up.failmsg": "更新失败，请稍后重试", "up.noNotes": "稳定性与体验优化", "game.sokoban": "推箱子", "game.puzzle": "数字华容道", "hint.sokoban": "WASD / 方向键 移动推箱子", "hint.puzzle": "点方块或方向键移动", "r.sokoban": "把箱子推到目标点上，全部归位过关", "r.puzzle": "点相邻方块还原 1-8 顺序", "p.sokoban": "WASD/方向键 移动，把箱子推到目标", "p.puzzle": "点方块或方向键滑动；步数越少越好", "soko.win": "第 {n} 关完成！按 R 或开始下一关", "soko.done": "全部箱子归位，通关啦 🎉", "soko.steps": "第 {n} 关 · 步数 {s}", "puz.win": "还原成功！用了 {m} 步", "puz.steps": "步数 {m}", "hint.common": "<b>Alt+T 隐藏/显示</b> · 空格暂停 · R 重开", "hint.common.flappy": "<b>Alt+T 隐藏/显示</b> · R 重开"}, "en": {"game.snake": "Snake", "game.g2048": "2048", "game.mine": "Minesweeper", "game.brick": "Breakout", "game.tetris": "Tetris", "game.memory": "Memory Match", "game.shooter": "Sky Shooter", "game.gomoku": "Gomoku (vs AI)", "game.flappy": "Flappy Bird", "game.sudoku": "Sudoku 4x4", "ui.score": "Score", "ui.best": "Best", "state.ready": "Ready", "state.playing": "Playing", "state.paused": "Paused", "state.over": "Game Over", "btn.start": "Start", "btn.pause": "Pause", "btn.resume": "Resume", "btn.again": "Play Again", "lang.btn": "中文", "tip.first": "First time? Press Alt+T to hide / show", "tip.ready": "Press Start to play - hints below", "hint.snake": "WASD / Arrows turn", "hint.g2048": "WASD / Arrows merge", "hint.mine": "Left-click dig · Right-click flag", "hint.brick": "Mouse paddle · Click launch", "hint.tetris": "Left/Right move · Up rotate · Down drop", "hint.memory": "Click cards · Match pairs", "hint.shooter": "Left/Right or A D move", "hint.gomoku": "Click to place · You are black", "hint.flappy": "Space / Click flap", "hint.sudoku": "Click cell + press 1-4", "r.snake": "Press Start or arrow keys", "r.g2048": "Press Start or arrow keys to merge", "r.mine": "Left-click dig · Right-click flag (first click safe)", "r.brick": "Press Start or click the board to launch", "r.tetris": "Press Start or arrow keys to play", "r.memory": "Click cards to find matching pairs", "r.shooter": "Press Start - auto fire, Left/Right move", "r.gomoku": "Click the board to place black; five wins", "r.flappy": "Press Start, Space or click to flap", "r.sudoku": "Fill blanks 1-4; no repeats per row, column or box", "p.snake": "WASD/Arrows turn, Space pauses", "p.g2048": "Arrows/WASD merge tiles, reach 2048", "p.mine": "Left-click dig (first safe) · Right-click flag", "p.brick": "Click to launch, move paddle with mouse", "p.tetris": "Left/Right move · Up rotate · Down drop · Space pause", "p.memory": "Click cards to match pairs", "p.shooter": "Auto-fire, Left/Right or A/D to move", "p.gomoku": "Click the board to place a stone", "p.flappy": "Space/click to flap through pipes", "p.sudoku": "Click a blank cell, then press 1-4", "msg.paused": "Paused · R to restart", "msg.resume": "Resuming", "snake.wall": "Hit the wall! Score {s}", "snake.self": "Bit yourself! Score {s}", "g2048.win": "🎉 2048! Keep going for a higher score", "g2048.over": "No moves left! Final score {s}{done}", "g2048.done": " (2048 reached)", "g2048.keep": "2048 reached - keep going!", "g2048.move": "Arrows/WASD to merge", "mine.boom": "Boom! You opened {n} cells", "mine.clear": "Cleared! {n} cells in {m} moves", "mine.prog": "Opened {n} / {total} · right-click to flag", "mine.flag": "Flags {f} / {m} · left-click to dig", "brick.hud": "Lives {l} · Level {lv} · Score {s}", "brick.launch": "Click to launch", "brick.level": "Level {lv}! More bricks / faster ball / shorter paddle", "brick.lost": "Ball lost! Final score {s} (level {lv})", "brick.life": "Lost a ball, {l} lives left. Click to launch", "brick.go": "Ball launched! Move the paddle with your mouse", "tetris.over": "Stack reached the top! Score {s}", "mem.done": "All matched! {m} moves", "sh.score": "Score {s}", "sh.over": "Overrun! Score {s}", "gm.aiwin": "AI got five in a row. Try again", "gm.turn": "Your turn", "gm.win": "Five in a row! You win 🎉", "gm.thinking": "AI thinking…", "gm.youblack": "You are black · click to place", "gm.aithink": "AI thinking…", "fl.score": "Score {s}", "fl.over": "Crashed! Score {s}", "fl.pipe": "Hit a pipe! Score {s}", "su.hint": "1-4: no repeats per row / col / box", "su.bad": "Conflict! Try another number", "su.done": "Sudoku solved! 🎉 {s} entries", "up.new": "New version v{v}{note}", "up.now": "Update now", "up.downloading": "Downloading update…", "up.installing": "Installing…", "up.done": "Updated, restarting…", "up.fail": "Update failed: ", "up.retry": "Retry", "brick.msg": "Click the board to launch, mouse controls paddle", "btn.restart": "Restart", "up.found": "New version available", "up.later": "Later", "up.progress": "Downloading and installing…", "up.failmsg": "Update failed, please try again later", "up.noNotes": "Bug fixes and improvements", "game.sokoban": "Sokoban", "game.puzzle": "Sliding Puzzle", "hint.sokoban": "WASD / Arrows move & push boxes", "hint.puzzle": "Click a tile or use arrow keys", "r.sokoban": "Push every box onto a target", "r.puzzle": "Slide tiles back into 1-8 order", "p.sokoban": "WASD/Arrows move; push boxes onto targets", "p.puzzle": "Click tiles or use arrows; fewer moves is better", "soko.win": "Level {n} solved! Press R for next level", "soko.done": "All boxes on target. You win! 🎉", "soko.steps": "Level {n} · Moves {s}", "puz.win": "Solved! {m} moves", "puz.steps": "Moves {m}", "hint.common": "<b>Alt+T Hide/Show</b> · Space pause · R restart", "hint.common.flappy": "<b>Alt+T Hide/Show</b> · R restart"}};
+var I18N={"zh": {"game.snake": "贪吃蛇", "game.g2048": "2048", "game.mine": "扫雷", "game.brick": "打砖块", "game.tetris": "俄罗斯方块", "game.memory": "记忆翻牌", "game.shooter": "打飞机", "game.gomoku": "五子棋（人机）", "game.flappy": "Flappy 小鸟", "game.sudoku": "数独", "ui.score": "分数", "ui.best": "最高", "state.ready": "准备开始", "state.playing": "游戏中", "state.paused": "已暂停", "state.over": "结束", "btn.start": "开始", "btn.pause": "暂停", "btn.resume": "继续", "btn.again": "再来一局", "lang.btn": "EN", "tip.first": "第一次玩？按 Alt+T 一键隐藏/显示", "tip.ready": "点「开始」开玩，帮助在下方", "hint.snake": "WASD / 方向键 转向", "hint.g2048": "WASD / 方向键 合并", "hint.mine": "左键挖开 · 右键插旗", "hint.brick": "鼠标挡板 · 点击发射", "hint.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速", "hint.memory": "点击翻牌 · 配对消除", "hint.shooter": "←→ / A D 移动", "hint.gomoku": "点击落子 · 你执黑先手", "hint.flappy": "空格 / 点击 起飞", "hint.sudoku": "点格子 + 数字键 1-9", "r.snake": "点「开始」或按方向键", "r.g2048": "点「开始」或按方向键合并", "r.mine": "左键挖开 · 右键插旗（首点安全）", "r.brick": "点「开始」或点击画布发射小球", "r.tetris": "点「开始」或按方向键开玩", "r.memory": "点卡片翻开，找成对图案", "r.shooter": "点「开始」自动开火，←→ 移动", "r.gomoku": "点棋盘落黑子，先连五获胜", "r.flappy": "点「开始」，按空格或点击起飞", "r.sudoku": "点空格子填数字，每行/列/宫不重复", "p.snake": "WASD/方向键 转向，空格暂停", "p.g2048": "方向键/WASD 移动合并，拼出 2048", "p.mine": "左键挖开（首点安全）· 右键插旗", "p.brick": "点击画布发射小球，鼠标控制挡板", "p.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速 · 空格暂停", "p.memory": "点卡片翻开配对", "p.shooter": "自动开火，←→ 或 A/D 移动", "p.gomoku": "点击棋盘落子", "p.flappy": "按空格/点击起飞，穿过水管", "p.sudoku": "点空格子，按数字键填写（4×4 / 6×6 / 9×9）", "msg.paused": "已暂停 · R 重开", "msg.resume": "继续游戏中", "snake.wall": "撞墙啦！这局 {s} 分", "snake.self": "咬到自己啦！这局 {s} 分", "g2048.win": "🎉 合出 2048 啦！继续冲更高分", "g2048.over": "无路可走啦！最终 {s} 分{done}", "g2048.done": "（已达成 2048）", "g2048.keep": "已达成 2048，继续冲高分！", "g2048.move": "方向键/WASD 移动合并", "mine.boom": "踩到雷啦💥 已挖开 {n} 格", "mine.clear": "全清啦 🎉 用时 {m} 步挖开 {n} 格", "mine.prog": "第 {lv} 关 · 已挖开 {n} / {total} 格 · 右键插旗", "mine.flag": "旗子 {f} / {m} · 左键挖开", "brick.hud": "生命 {l} · 第 {lv} 关 · 分数 {s}", "brick.launch": "点击发射小球", "brick.level": "过关！第 {lv} 关 · 砖更多/球更快/挡板变短", "brick.lost": "小球掉啦！最终 {s} 分（共 {lv} 关）", "brick.life": "掉了一颗，还剩 {l} 条命，点画布发射", "brick.go": "小球发射！鼠标移动挡板", "tetris.over": "堆到顶啦！这局 {s} 分", "mem.done": "全部配对！用了 {m} 步", "sh.score": "分数 {s}", "sh.over": "被敌机突破啦！这局 {s} 分", "gm.aiwin": "电脑连成五子，再试一局吧", "gm.turn": "轮到你了", "gm.win": "五子连珠！你赢啦 🎉", "gm.thinking": "电脑想一步…", "gm.youblack": "你执黑 · 点棋盘落子", "gm.aithink": "电脑思考中…", "fl.score": "分数 {s}", "fl.over": "撞地/撞顶啦！这局 {s} 分", "fl.pipe": "撞到水管啦！这局 {s} 分", "su.hint": "每行/列/宫 不重复", "su.bad": "有冲突，再想想～", "su.done": "第 {lv} 题完成！🎉 用了 {s} 次填写", "up.new": "发现新版本 v{v}{note}", "up.now": "立即更新", "up.downloading": "正在下载更新…", "up.installing": "更新中…", "up.done": "更新完成，正在重启…", "up.fail": "更新失败：", "up.retry": "重试", "brick.msg": "点击画布发射小球，鼠标控制挡板", "btn.restart": "重开", "up.found": "发现新版本", "up.later": "稍后", "up.progress": "正在下载并安装，请稍候…", "up.failmsg": "更新失败，请稍后重试", "up.noNotes": "稳定性与体验优化", "game.sokoban": "推箱子", "game.puzzle": "数字华容道", "hint.sokoban": "WASD / 方向键 移动推箱子", "hint.puzzle": "点方块或方向键移动", "r.sokoban": "把箱子推到目标点上，全部归位过关", "r.puzzle": "点相邻方块或方向键，按顺序还原 1 到最后", "p.sokoban": "WASD/方向键 移动，把箱子推到目标", "p.puzzle": "点方块或方向键滑动；越难棋盘越大", "soko.win": "第 {n} 关完成！按 R 或开始下一关", "soko.done": "全部箱子归位，通关啦 🎉", "soko.steps": "第 {n} 关 · 步数 {s}", "puz.win": "还原成功！用了 {m} 步", "puz.steps": "步数 {m}", "hint.common": "<b>Alt+T 隐藏/显示</b> · 空格暂停 · R 重开", "hint.common.flappy": "<b>Alt+T 隐藏/显示</b> · R 重开", "diff.easy": "简单", "diff.normal": "普通", "diff.hard": "困难", "level.n": "第 {n} 关", "mine.next": "第 {lv} 关清盘！下一关雷更多 🎉", "memory.win": "第 {lv} 轮全配对！用了 {m} 步", "memory.hud": "第 {r} 轮 · {m} 步"}, "en": {"game.snake": "Snake", "game.g2048": "2048", "game.mine": "Minesweeper", "game.brick": "Breakout", "game.tetris": "Tetris", "game.memory": "Memory Match", "game.shooter": "Sky Shooter", "game.gomoku": "Gomoku (vs AI)", "game.flappy": "Flappy Bird", "game.sudoku": "Sudoku", "ui.score": "Score", "ui.best": "Best", "state.ready": "Ready", "state.playing": "Playing", "state.paused": "Paused", "state.over": "Game Over", "btn.start": "Start", "btn.pause": "Pause", "btn.resume": "Resume", "btn.again": "Play Again", "lang.btn": "中文", "tip.first": "First time? Press Alt+T to hide / show", "tip.ready": "Press Start to play - hints below", "hint.snake": "WASD / Arrows turn", "hint.g2048": "WASD / Arrows merge", "hint.mine": "Left-click dig · Right-click flag", "hint.brick": "Mouse paddle · Click launch", "hint.tetris": "Left/Right move · Up rotate · Down drop", "hint.memory": "Click cards · Match pairs", "hint.shooter": "Left/Right or A D move", "hint.gomoku": "Click to place · You are black", "hint.flappy": "Space / Click flap", "hint.sudoku": "Click cell + number keys 1-9", "r.snake": "Press Start or arrow keys", "r.g2048": "Press Start or arrow keys to merge", "r.mine": "Left-click dig · Right-click flag (first click safe)", "r.brick": "Press Start or click the board to launch", "r.tetris": "Press Start or arrow keys to play", "r.memory": "Click cards to find matching pairs", "r.shooter": "Press Start - auto fire, Left/Right move", "r.gomoku": "Click the board to place black; five wins", "r.flappy": "Press Start, Space or click to flap", "r.sudoku": "Fill blanks; no repeats in any row, column or box", "p.snake": "WASD/Arrows turn, Space pauses", "p.g2048": "Arrows/WASD merge tiles, reach 2048", "p.mine": "Left-click dig (first safe) · Right-click flag", "p.brick": "Click to launch, move paddle with mouse", "p.tetris": "Left/Right move · Up rotate · Down drop · Space pause", "p.memory": "Click cards to match pairs", "p.shooter": "Auto-fire, Left/Right or A/D to move", "p.gomoku": "Click the board to place a stone", "p.flappy": "Space/click to flap through pipes", "p.sudoku": "Click a blank cell, then press number keys (4x4 / 6x6 / 9x9)", "msg.paused": "Paused · R to restart", "msg.resume": "Resuming", "snake.wall": "Hit the wall! Score {s}", "snake.self": "Bit yourself! Score {s}", "g2048.win": "🎉 2048! Keep going for a higher score", "g2048.over": "No moves left! Final score {s}{done}", "g2048.done": " (2048 reached)", "g2048.keep": "2048 reached - keep going!", "g2048.move": "Arrows/WASD to merge", "mine.boom": "Boom! You opened {n} cells", "mine.clear": "Cleared! {n} cells in {m} moves", "mine.prog": "Level {lv} · Opened {n} / {total} · right-click to flag", "mine.flag": "Flags {f} / {m} · left-click to dig", "brick.hud": "Lives {l} · Level {lv} · Score {s}", "brick.launch": "Click to launch", "brick.level": "Level {lv}! More bricks / faster ball / shorter paddle", "brick.lost": "Ball lost! Final score {s} (level {lv})", "brick.life": "Lost a ball, {l} lives left. Click to launch", "brick.go": "Ball launched! Move the paddle with your mouse", "tetris.over": "Stack reached the top! Score {s}", "mem.done": "All matched! {m} moves", "sh.score": "Score {s}", "sh.over": "Overrun! Score {s}", "gm.aiwin": "AI got five in a row. Try again", "gm.turn": "Your turn", "gm.win": "Five in a row! You win 🎉", "gm.thinking": "AI thinking…", "gm.youblack": "You are black · click to place", "gm.aithink": "AI thinking…", "fl.score": "Score {s}", "fl.over": "Crashed! Score {s}", "fl.pipe": "Hit a pipe! Score {s}", "su.hint": "No repeats per row / col / box", "su.bad": "Conflict! Try another number", "su.done": "Puzzle {lv} solved! 🎉 {s} entries", "up.new": "New version v{v}{note}", "up.now": "Update now", "up.downloading": "Downloading update…", "up.installing": "Installing…", "up.done": "Updated, restarting…", "up.fail": "Update failed: ", "up.retry": "Retry", "brick.msg": "Click the board to launch, mouse controls paddle", "btn.restart": "Restart", "up.found": "New version available", "up.later": "Later", "up.progress": "Downloading and installing…", "up.failmsg": "Update failed, please try again later", "up.noNotes": "Bug fixes and improvements", "game.sokoban": "Sokoban", "game.puzzle": "Sliding Puzzle", "hint.sokoban": "WASD / Arrows move & push boxes", "hint.puzzle": "Click a tile or use arrow keys", "r.sokoban": "Push every box onto a target", "r.puzzle": "Swap tiles into order 1 to last using clicks or arrows", "p.sokoban": "WASD/Arrows move; push boxes onto targets", "p.puzzle": "Click tiles or use arrows; bigger boards on harder levels", "soko.win": "Level {n} solved! Press R for next level", "soko.done": "All boxes on target. You win! 🎉", "soko.steps": "Level {n} · Moves {s}", "puz.win": "Solved! {m} moves", "puz.steps": "Moves {m}", "hint.common": "<b>Alt+T Hide/Show</b> · Space pause · R restart", "hint.common.flappy": "<b>Alt+T Hide/Show</b> · R restart", "diff.easy": "Easy", "diff.normal": "Normal", "diff.hard": "Hard", "level.n": "Lv.{n}", "mine.next": "Level {lv} cleared! More mines next 🎉", "memory.win": "Round {lv} cleared! {m} moves", "memory.hud": "Round {r} · {m} moves"}};
 var LANG='zh';
 try{ LANG = localStorage.getItem('memo_lang') || ((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'); if(LANG!=='zh'&&LANG!=='en') LANG='zh'; }catch(e){}
 function t(k,vars){ var s=((I18N[LANG]&&I18N[LANG][k])||I18N.zh[k]||k); if(vars){ for(var p in vars){ s=s.split('{'+p+'}').join(vars[p]); } } return s; }
@@ -196,6 +204,25 @@ function applyTheme(){
 }
 try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); }catch(e){}
 
+
+/* ---------- 难度设置（每款游戏独立记忆） ---------- */
+var DIFF={}; try{ DIFF=JSON.parse(localStorage.getItem('memo_diff')||'{}')||{}; }catch(e){}
+function getDiff(g){ g=g||game; var v=DIFF[g]; return (v==='easy'||v==='hard')?v:'normal'; }
+function setDiff(g,v){ DIFF[g]=v; try{ localStorage.setItem('memo_diff', JSON.stringify(DIFF)); }catch(e){} }
+function syncDiffUI(){
+  var row=document.getElementById('diffRow'); if(!row) return;
+  var show=(runState==='ready');
+  row.style.display=show?'flex':'none';
+  if(msgEl) msgEl.style.display=show?'none':'block';
+  var btns=row.children;
+  for(var i=0;i<btns.length;i++){ var dd=btns[i].getAttribute('data-diff'); btns[i].textContent=t('diff.'+dd); btns[i].className='diffBtn'+(dd===getDiff()?' on':''); }
+}
+document.getElementById('diffRow').addEventListener('click',function(e){
+  var b=e.target.closest('[data-diff]'); if(!b) return;
+  setDiff(game, b.getAttribute('data-diff'));
+  refreshForGame();
+});
+
 function bestKey(){ return 'moyu_best_'+game; }
 function best(){ try{return +(localStorage.getItem(bestKey())||0);}catch(e){return 0;} }
 function setBest(v){ try{ if(v>best()) localStorage.setItem(bestKey(), v); }catch(e){} }
@@ -204,10 +231,12 @@ function setMsg(t){ msgEl.textContent=t; }
 function setHud(){ scoreEl.textContent=score; showBest(); }
 
 /* ---------- 贪吃蛇 ---------- */
-var S={cols:20,rows:20,snake:[],dir:{x:1,y:0},next:null,food:null,speed:150,acc:0};
+var S={cols:20,rows:20,snake:[],dir:{x:1,y:0},next:null,food:null,speed:150,acc:0,minSpeed:75,stepDec:3};
 function snakeReset(){
   S.snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
-  S.dir={x:1,y:0}; S.next=null; S.acc=0; S.speed=150;
+  var df=getDiff('snake');
+  S.base=df==='easy'?170:(df==='hard'?110:140); S.stepDec=df==='easy'?2:(df==='hard'?5:3.5); S.minSpeed=df==='easy'?95:(df==='hard'?60:75);
+  S.dir={x:1,y:0}; S.next=null; S.acc=0; S.speed=S.base;
   placeFood(); score=0;
 }
 function placeFood(){
@@ -224,7 +253,7 @@ function snakeStep(){
   if(h.x<0||h.y<0||h.x>=S.cols||h.y>=S.rows) return gameOver(t('snake.wall',{s:score}));
   for(var i=0;i<S.snake.length;i++) if(S.snake[i].x===h.x&&S.snake[i].y===h.y) return gameOver(t('snake.self',{s:score}));
   S.snake.unshift(h);
-  if(h.x===S.food.x&&h.y===S.food.y){ score+=10; placeFood(); S.speed=Math.max(70,S.speed-3); }
+  if(h.x===S.food.x&&h.y===S.food.y){ score+=10; placeFood(); S.speed=Math.max(S.minSpeed,S.speed-S.stepDec); }
   else S.snake.pop();
 }
 function drawSnake(){
@@ -267,12 +296,14 @@ function emptyCells(){
 function addRandom(){
   var cells=emptyCells(); if(!cells.length) return;
   var p=cells[(Math.random()*cells.length)|0];
-  G.board[p[0]][p[1]] = Math.random()<0.9?2:4;
+  var df=getDiff('g2048'); var p4=df==='easy'?0.05:(df==='hard'?0.22:0.10);
+  G.board[p[0]][p[1]] = Math.random()<p4?4:2;
 }
 function gReset(){
   G.board=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
   G.over=false; won=false; score=0;
   addRandom(); addRandom();
+  if(getDiff('g2048')==='hard'){ for(var r=0;r<4;r++){ for(var c=0;c<4;c++){ if(G.board[r][c]===2){ G.board[r][c]=4; r=5; break; } } } }
 }
 function slideRow(row){
   var vals=row.filter(function(v){return v;});
@@ -342,8 +373,10 @@ function draw2048(){
 }
 
 /* ---------- 扫雷（9x9，首点安全） ---------- */
-var M={rows:9,cols:9,mines:10,grid:[],started:false,flags:0,openCount:0,over:false};
+var M={rows:9,cols:9,mines:10,grid:[],started:false,flags:0,openCount:0,over:false,level:1};
 function mineReset(){
+  var df=getDiff('mine'); var base=df==='easy'?8:(df==='hard'?15:10);
+  M.mines=Math.min(34, base+(M.level-1)*2);
   M.grid=[]; M.started=false; M.flags=0; M.openCount=0; M.over=false; score=0;
   for(var r=0;r<M.rows;r++){ var row=[]; for(var c=0;c<M.cols;c++) row.push({mine:false,open:false,flag:false,n:0}); M.grid.push(row); }
 }
@@ -405,8 +438,8 @@ cv.addEventListener('click',function(e){
   mineOpen(p.r,p.c);
   drawMine(); setHud();
   if(M.openCount>=M.rows*M.cols-M.mines){
-    M.over=true; gameOver(t('mine.clear',{n:M.openCount,m:score/10}));
-  } else setMsg(t('mine.prog',{n:M.openCount,total:M.rows*M.cols-M.mines}));
+    M.over=true; M.level++; gameOver(t('mine.next',{lv:M.level-1}));
+  } else setMsg(t('mine.prog',{lv:M.level,n:M.openCount,total:M.rows*M.cols-M.mines}));
 });
 function mineToggleFlag(e){
   if(game!=='mine'||paused) return;
@@ -418,6 +451,7 @@ function mineToggleFlag(e){
   M.flags+=cell.flag?1:-1;
   drawMine(); setHud();
   setMsg(t('mine.flag',{f:M.flags,m:M.mines}));
+  if(M.level>1) setMsg(t('mine.prog',{lv:M.level,n:M.openCount,total:M.rows*M.cols-M.mines}));
 }
 cv.addEventListener('contextmenu',function(e){
   if(game==='mine'){ e.preventDefault(); }
@@ -450,14 +484,19 @@ function drawMine(){
 }
 
 /* ---------- 打砖块 ---------- */
-var B={pwdX:150,pwdW:84,ball:{x:180,y:300,vx:2.2,vy:-3.1,r:8},bricks:[],lives:3,level:1,launched:false};
+var B={pwdX:150,pwdW:84,ball:{x:180,y:300,vx:2.2,vy:-3.1,r:8},bricks:[],lives:3,level:1,launched:false,cfg:{speed:2.2,pwd:84,lives:3,rows:3}};
 function brickReset(){
-  B.pwdX=138; B.pwdW=84; B.ball={x:180,y:300,vx:2.2,vy:-3.1,r:8}; B.bricks=[]; B.lives=3; B.level=1; B.launched=false; score=0;
+  var df=getDiff('brick');
+  B.cfg = df==='easy' ? {speed:2.0,pwd:96,lives:4,rows:3} : (df==='hard' ? {speed:2.8,pwd:70,lives:2,rows:5} : {speed:2.2,pwd:84,lives:3,rows:3});
+  B.pwdW=B.cfg.pwd; B.pwdX=(360-B.pwdW)/2;
+  var sp=B.cfg.speed;
+  B.ball={x:180,y:300,vx:sp,vy:-sp*1.41,r:8}; B.bricks=[]; B.lives=B.cfg.lives; B.level=1; B.launched=false; score=0;
   brickBuild();
 }
+function brickSpeed(){ return Math.min(6.8, B.cfg.speed * (1 + (B.level-1)*0.14)); }
 function brickBuild(){
   B.bricks=[];
-  var cols=6, rows=3+Math.min(3,B.level-1);
+  var cols=6, rows=Math.min(7, B.cfg.rows+Math.min(3,B.level-1));
   var bw=52, bh=18, gap=6, ox=(360-(cols*bw+(cols-1)*gap))/2, oy=44;
   var palette=['#f2b179','#f59563','#f67c5f','#f65e3b','#edcf72'];
   for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
@@ -514,8 +553,8 @@ function brickStep(){
   var alive=0;
   for(var j=0;j<B.bricks.length;j++) if(B.bricks[j].alive) alive++;
   if(alive===0){
-    B.level++; B.pwdW=Math.max(56,84-(B.level-1)*6); brickBuild(); B.launched=false;
-    b.x=180;b.y=300;b.vx=2.2+(B.level-1)*0.28;b.vy=-3.1-(B.level-1)*0.2;
+    B.level++; B.pwdW=Math.max(50, B.cfg.pwd-(B.level-1)*6); brickBuild(); B.launched=false;
+    var sp=brickSpeed(); b.x=180;b.y=300;b.vx=sp;b.vy=-sp*1.41;
     setMsg(t('brick.level',{lv:B.level}));
     return;
   }
@@ -523,7 +562,7 @@ function brickStep(){
   if(b.y>360+b.r){
     B.lives--; B.launched=false;
     if(B.lives<=0){ gameOver(t('brick.lost',{s:score,lv:B.level})); return; }
-    b.x=180;b.y=300;b.vx=2.2+(B.level-1)*0.28;b.vy=-3.1-(B.level-1)*0.2;
+    var sp2=brickSpeed(); b.x=180;b.y=300;b.vx=sp2;b.vy=-sp2*1.41;
     setMsg(t('brick.life',{l:B.lives}));
   }
 }
@@ -552,12 +591,14 @@ cv.addEventListener('click',function(){
 
 
 /* ---------- 俄罗斯方块 ---------- */
-var TET={cols:10,rows:16,cell:18,ox:90,oy:36,board:[],cur:null,acc:0,speed:620,lines:0};
+var TET={cols:10,rows:16,cell:18,ox:90,oy:36,board:[],cur:null,acc:0,speed:620,lines:0,minSpeed:180,stepDec:35,level:1};
 var TET_SHAPES=[[[1,1,1,1]],[[1,1,1],[0,1,0]],[[1,1],[1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
 var TET_COLORS=['#22d3ee','#a78bfa','#fbbf24','#60a5fa','#fb923c','#34d399','#f472b6'];
 function tetReset(){
   TET.board=[]; for(var r=0;r<TET.rows;r++){ var row=[]; for(var c=0;c<TET.cols;c++) row.push(0); TET.board.push(row); }
-  TET.acc=0; TET.speed=620; TET.lines=0; TET.cur=null; score=0; tetSpawn();
+  var df=getDiff('tetris');
+  TET.base=df==='easy'?800:(df==='hard'?420:620); TET.stepDec=df==='easy'?40:(df==='hard'?55:35); TET.minSpeed=df==='easy'?200:(df==='hard'?90:180);
+  TET.acc=0; TET.speed=TET.base; TET.lines=0; TET.cur=null; score=0; TET.level=1; tetSpawn();
 }
 function tetSpawn(){
   var i=(Math.random()*TET_SHAPES.length)|0;
@@ -584,7 +625,7 @@ function tetLock(){
       TET.board.splice(rr,1); var empty=[]; for(var cc=0;cc<TET.cols;cc++) empty.push(0); TET.board.unshift(empty); cleared++; rr++;
     }
   }
-  if(cleared){ TET.lines+=cleared; score+=cleared*100; setHud(); TET.speed=Math.max(180,TET.speed-35); }
+  if(cleared){ TET.lines+=cleared; score+=cleared*100; TET.level=1+Math.floor(TET.lines/10); setHud(); TET.speed=Math.max(TET.minSpeed,TET.speed-TET.stepDec); }
   tetSpawn();
 }
 function tetDraw(){
@@ -598,6 +639,7 @@ function tetDraw(){
   for(var rr=0;rr<TET.rows;rr++) for(var cc=0;cc<TET.cols;cc++) if(TET.board[rr][cc]) block(cc,rr,TET.board[rr][cc]);
   if(TET.cur){ var sh=TET.cur.shape; for(var i=0;i<sh.length;i++) for(var j=0;j<sh[i].length;j++) if(sh[i][j]) block(TET.cur.x+j,TET.cur.y+i,TET.cur.color); }
   ctx.restore();
+  ctx.fillStyle=PAL.ink; ctx.font='bold 14px sans-serif'; ctx.textAlign='center'; ctx.fillText(t('level.n',{n:TET.level}), 180, 24); ctx.textAlign='left';
 }
 function tetLoop(now){
   if(!running||paused) return;
@@ -707,8 +749,8 @@ function shLoop(now){
 document.addEventListener('keyup',function(e){ var k=e.key.toLowerCase(); if(game==='shooter'){ if(k==='arrowleft'||k==='a') SH.keys.left=false; if(k==='arrowright'||k==='d') SH.keys.right=false; } });
 
 /* ---------- 五子棋（人机） ---------- */
-var GM={size:9,board:[],turn:'player',over:false,moves:0};
-function gmReset(){ GM.board=[]; for(var i=0;i<9;i++){ var r=[]; for(var j=0;j<9;j++) r.push(0); GM.board.push(r); } GM.turn='player'; GM.over=false; GM.moves=0; score=0; }
+var GM={size:9,board:[],turn:'player',over:false,moves:0,level:1};
+function gmReset(keepLevel){ GM.board=[]; for(var i=0;i<9;i++){ var r=[]; for(var j=0;j<9;j++) r.push(0); GM.board.push(r); } GM.turn='player'; GM.over=false; GM.moves=0; score=0; if(!keepLevel||!GM.level) GM.level=1; }
 function gmDraw(){
   ctx.fillStyle=PAL.bg; ctx.fillRect(0,0,360,360);
   var m=36,cell=32;
@@ -725,8 +767,9 @@ function gmDraw(){
     ctx.strokeStyle = v===1?'#000':'rgba(100,116,139,.7)'; ctx.lineWidth=1;
     ctx.beginPath(); ctx.arc(x,y,12.5,0,7); ctx.fill(); ctx.stroke();
   }
-  ctx.fillStyle=PAL.ink; ctx.font='bold 17px sans-serif'; ctx.textAlign='center';
-  ctx.fillText(GM.turn==='player'?t('gm.youblack'):t('gm.aithink'), 180, 24);
+  ctx.fillStyle=PAL.ink; ctx.font='bold 14px sans-serif'; ctx.textAlign='left'; ctx.fillText(t('level.n',{n:GM.level}), 12, 24);
+  ctx.font='bold 16px sans-serif'; ctx.textAlign='center';
+  ctx.fillText(GM.turn==='player'?t('gm.youblack'):t('gm.aithink'), 192, 24);
   ctx.textAlign='left';
 }
 function gmWin(b,who){
@@ -753,16 +796,24 @@ function gmScoreAt(b,r,c,who){
 }
 function gmAI(){
   if(GM.over) return;
-  var best=-1,bx=-1,by=-1;
-  for(var r=0;r<9;r++) for(var c=0;c<9;c++){
-    if(GM.board[r][c]) continue;
-    var sc = gmScoreAt(GM.board,r,c,2)*1.15 + gmScoreAt(GM.board,r,c,1);
-    if(sc>best){ best=sc; bx=c; by=r; }
+  var df=getDiff('gomoku'), atk=df==='easy'?0.85:(df==='hard'?1.48:1.15), def=df==='easy'?0.9:1.0;
+  var empties=[]; for(var r0=0;r0<9;r0++) for(var c0=0;c0<9;c0++) if(!GM.board[r0][c0]) empties.push([r0,c0]);
+  if(!empties.length) return;
+  var bx=-1,by=-1;
+  if(df==='easy' && Math.random()<0.32){
+    var pick=empties[(Math.random()*empties.length)|0]; by=pick[0]; bx=pick[1];
+  } else {
+    var best=-1;
+    for(var r=0;r<9;r++) for(var c=0;c<9;c++){
+      if(GM.board[r][c]) continue;
+      var sc = gmScoreAt(GM.board,r,c,2)*atk + gmScoreAt(GM.board,r,c,1)*def;
+      if(sc>best){ best=sc; bx=c; by=r; }
+    }
   }
   if(bx<0) return;
   GM.board[by][bx]=2; GM.moves++;
   gmDraw();
-  if(gmWin(GM.board,2)){ GM.over=true; gameOver(t('gm.aiwin')); return; }
+  if(gmWin(GM.board,2)){ GM.over=true; GM.level=1; gameOver(t('gm.aiwin')); return; }
   GM.turn='player'; gmDraw(); setMsg(t('gm.turn')); setHud();
 }
 cv.addEventListener('click',function(e){
@@ -776,7 +827,7 @@ cv.addEventListener('click',function(e){
   if(r<0||r>=9||c<0||c>=9) return;
   if(GM.board[r][c]) return;
   GM.board[r][c]=1; GM.moves++; gmDraw(); setHud();
-  if(gmWin(GM.board,1)){ GM.over=true; gameOver(t('gm.win')); return; }
+  if(gmWin(GM.board,1)){ GM.over=true; var lv=GM.level; GM.level++; gameOver(t('gm.win')+' · '+t('level.n',{n:lv})); return; }
   GM.turn='ai'; gmDraw(); setMsg(t('gm.thinking'));
   setTimeout(gmAI,220);
 });
@@ -828,93 +879,127 @@ function flLoop(now){
 }
 cv.addEventListener('mousedown',function(e){ if(game==='flappy'){ e.preventDefault(); flFlap(); } });
 
-/* ---------- 数独 4×4 ---------- */
-var SU={board:[],given:[],sel:-1,scoreBase:0};
+/* ---------- 数独（4×4 / 6×6 / 9×9） ---------- */
+var SU={n:4,boxR:2,boxC:2,board:[],given:[],sel:-1,round:1,level:1};
+function suCfg(){ var df=getDiff('sudoku'); if(df==='easy') return {n:4,br:2,bc:2,blanks:6}; if(df==='hard') return {n:9,br:3,bc:3,blanks:34}; return {n:6,br:2,bc:3,blanks:14}; }
+function suSolve(n,br,bc){
+  var b=[]; for(var r=0;r<n;r++){ var row=[]; for(var c=0;c<n;c++) row.push(0); b.push(row); }
+  function ok(r,c,v){
+    for(var i=0;i<n;i++){ if(b[r][i]===v||b[i][c]===v) return false; }
+    var tr=(Math.floor(r/br))*br, tc=(Math.floor(c/bc))*bc;
+    for(var rr=tr;rr<tr+br;rr++) for(var cc=tc;cc<tc+bc;cc++) if(b[rr][cc]===v) return false;
+    return true;
+  }
+  function fill(pos){
+    if(pos>=n*n) return true;
+    var r=Math.floor(pos/n), c=pos%n;
+    var cand=[]; for(var v=1;v<=n;v++) cand.push(v);
+    for(var i=n-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var t=cand[i]; cand[i]=cand[j]; cand[j]=t; }
+    for(var k=0;k<cand.length;k++){ var v2=cand[k]; if(ok(r,c,v2)){ b[r][c]=v2; if(fill(pos+1)) return true; b[r][c]=0; } }
+    return false;
+  }
+  return fill(0)?b:null;
+}
 function suGen(){
-  var base=[[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];
-  var perm=[1,2,3,4]; for(var i=3;i>0;i--){ var j=(Math.random()*(i+1))|0; var t=perm[i]; perm[i]=perm[j]; perm[j]=t; }
-  SU.board=base.map(function(r){return r.map(function(v){return perm[v-1];});});
-  SU.given=[]; for(var r=0;r<4;r++){ var row=[]; for(var c=0;c<4;c++) row.push(true); SU.given.push(row); }
-  var blanks=0; while(blanks<7){ var rr=(Math.random()*4)|0, cc=(Math.random()*4)|0; if(SU.given[rr][cc]){ SU.given[rr][cc]=false; SU.board[rr][cc]=0; blanks++; } }
-  SU.sel=-1; score=0; var filled=0; for(var r2=0;r2<4;r2++) for(var c2=0;c2<4;c2++) if(SU.given[r2][c2]) filled++;
-  SU.givenCount=filled;
+  var cfg=suCfg(); SU.n=cfg.n; SU.boxR=cfg.br; SU.boxC=cfg.bc;
+  SU.solution=suSolve(cfg.n,cfg.br,cfg.bc);
+  SU.board=SU.solution.map(function(r){return r.slice();});
+  SU.given=[]; for(var r=0;r<cfg.n;r++){ var row=[]; for(var c=0;c<cfg.n;c++) row.push(true); SU.given.push(row); }
+  var blanks=0;
+  while(blanks<cfg.blanks){
+    var rr=(Math.random()*cfg.n)|0, cc=(Math.random()*cfg.n)|0;
+    if(SU.given[rr][cc]){ SU.given[rr][cc]=false; SU.board[rr][cc]=0; blanks++; }
+  }
+  SU.sel=-1; score=0;
+}
+function suLayout(){
+  var n=SU.n, cell=(n<=4?60:(n<=6?46:34));
+  var total=cell*n; var ox=Math.floor((360-total)/2); var oy=44+Math.floor((360-44-total)/2);
+  return {cell:cell,ox:ox,oy:oy};
 }
 function suDraw(){
   ctx.fillStyle=PAL.bg; ctx.fillRect(0,0,360,360);
-  var cell=64, ox=52, oy=58;
-  for(var r=0;r<4;r++) for(var c=0;c<4;c++){
-    var x=ox+c*cell,y=oy+r*cell;
-    if(SU.sel===r*4+c){ ctx.fillStyle='rgba(251,146,60,.22)'; ctx.fillRect(x+1,y+1,cell-2,cell-2); }
-    ctx.strokeStyle=PAL.ink; ctx.globalAlpha=.18; ctx.lineWidth=1; ctx.strokeRect(x,y,cell,cell); ctx.globalAlpha=1;
+  var L=suLayout(), cell=L.cell, ox=L.ox, oy=L.oy, n=SU.n;
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){
+    var x=ox+c*cell, y=oy+r*cell;
+    if(SU.sel===r*n+c){ ctx.fillStyle='rgba(251,146,60,.22)'; ctx.fillRect(x+1,y+1,cell-2,cell-2); }
+    ctx.strokeStyle=PAL.ink; ctx.globalAlpha=.16; ctx.lineWidth=1; ctx.strokeRect(x,y,cell,cell); ctx.globalAlpha=1;
     var v=SU.board[r][c];
     if(v){
       ctx.fillStyle=SU.given[r][c]?PAL.ink:'#f97316';
-      ctx.font=(SU.given[r][c]?'bold ':'')+'28px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      var fsz=n<=4?30:(n<=6?25:19);
+      ctx.font=(SU.given[r][c]?'bold ':'')+fsz+'px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText(String(v), x+cell/2, y+cell/2+1);
     }
   }
-  ctx.strokeStyle=PAL.ink; ctx.globalAlpha=.65; ctx.lineWidth=2.5;
-  for(var k=0;k<3;k++){
-    var p=k*2;
-    ctx.beginPath(); ctx.moveTo(ox+p*cell,oy); ctx.lineTo(ox+p*cell,oy+4*cell); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(ox,oy+p*cell); ctx.lineTo(ox+4*cell,oy+p*cell); ctx.stroke();
-  }
+  ctx.strokeStyle=PAL.ink; ctx.globalAlpha=.65; ctx.lineWidth=(n<=4?2.5:2);
+  for(var rr=0;rr<=SU.boxR;rr++){ var yy=oy+rr*SU.boxR*cell; if(yy>oy+n*cell+1) yy=oy+n*cell; ctx.beginPath(); ctx.moveTo(ox,yy); ctx.lineTo(ox+n*cell,yy); ctx.stroke(); }
+  for(var cc=0;cc<=SU.boxC;cc++){ var xx=ox+cc*SU.boxC*cell; if(xx>ox+n*cell+1) xx=ox+n*cell; ctx.beginPath(); ctx.moveTo(xx,oy); ctx.lineTo(xx,oy+n*cell); ctx.stroke(); }
   ctx.globalAlpha=1;
-  ctx.strokeStyle=PAL.ink; ctx.lineWidth=2; ctx.strokeRect(ox,oy,4*cell,4*cell);
-  ctx.fillStyle=PAL.ink; ctx.font='12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-  ctx.font='bold 17px sans-serif'; ctx.fillText(t('su.hint'), 180, 32);
-  ctx.textAlign='left';
+  ctx.strokeStyle=PAL.ink; ctx.lineWidth=2; ctx.strokeRect(ox,oy,n*cell,n*cell);
+  ctx.fillStyle=PAL.ink; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.font='bold '+ (n<=6?16:17) +'px sans-serif'; ctx.fillText(t('su.hint'), 180, 30);
+  ctx.font='bold 14px sans-serif'; ctx.textAlign='left'; ctx.fillText(t('level.n',{n:SU.level}), 10, 26);
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
 }
 cv.addEventListener('click',function(e){
   if(game!=='sudoku'||paused) return;
   if(!running){ startGame(); return; }
   var rect=cv.getBoundingClientRect();
   var x=(e.clientX-rect.left)*(360/rect.width), y=(e.clientY-rect.top)*(360/rect.height);
-  var ox=52, oy=58, cell=64;
-  var c=Math.floor((x-ox)/cell), r=Math.floor((y-oy)/cell);
-  if(r<0||r>=4||c<0||c>=4) return;
+  var L=suLayout(); var c=Math.floor((x-L.ox)/L.cell), r=Math.floor((y-L.oy)/L.cell);
+  if(r<0||r>=SU.n||c<0||c>=SU.n) return;
   if(SU.given[r][c]) return;
-  SU.sel=r*4+c; suDraw();
+  SU.sel=r*SU.n+c; suDraw();
 });
-function suInput(n){
+function suInput(v){
   if(game!=='sudoku'||!running||paused||SU.sel<0) return;
-  var r=(SU.sel/4)|0, c=SU.sel%4;
+  if(v<1||v>SU.n) return;
+  var n=SU.n, r=Math.floor(SU.sel/n), c=SU.sel%n;
   if(SU.given[r][c]) return;
-  if(SU.board[r][c]===n) return;
-  // 用原解答校验：直接判断填入是否与已给/最终一致
-  SU.board[r][c]=n; score++; suDraw(); setHud();
-  // 冲突检测（同行/列/宫重复）
+  if(SU.board[r][c]===v) return;
+  SU.board[r][c]=v; score++; suDraw(); setHud();
   var bad=false;
-  for(var i=0;i<4;i++){ if(i!==c&&SU.board[r][i]===n) bad=true; if(i!==r&&SU.board[i][c]===n) bad=true; }
-  var br=(r/2|0)*2, bc=(c/2|0)*2;
-  for(var rr=br;rr<br+2;rr++) for(var cc=bc;cc<bc+2;cc++) if(!(rr===r&&cc===c)&&SU.board[rr][cc]===n) bad=true;
+  for(var i=0;i<n;i++){ if(i!==c&&SU.board[r][i]===v) bad=true; if(i!==r&&SU.board[i][c]===v) bad=true; }
+  var tr=Math.floor(r/SU.boxR)*SU.boxR, tc=Math.floor(c/SU.boxC)*SU.boxC;
+  for(var rr=tr;rr<tr+SU.boxR;rr++) for(var cc=tc;cc<tc+SU.boxC;cc++) if(!(rr===r&&cc===c)&&SU.board[rr][cc]===v) bad=true;
   if(bad) setMsg(t('su.bad'));
-  var full=true; for(var a=0;a<4;a++) for(var b=0;b<4;b++) if(!SU.board[a][b]) full=false;
-  if(full&&!bad){ suDraw(); gameOver(t('su.done',{s:score})); }
+  var full=true; for(var a=0;a<n;a++) for(var b=0;b<n;b++) if(!SU.board[a][b]) full=false;
+  if(full&&!bad){ var rnd=SU.level; SU.level++; suDraw(); gameOver(t('su.done',{lv:rnd,s:score})); }
 }
 
-
-
 /* ---------- 推箱子 ---------- */
-var SK={levels:[
- ["#######","#     #","#  .  #","#  $  #","#  @  #","#######"],
- ["########","# .  . #","# $  $ #","#  @   #","########"],
- ["#########","#       #","# . # . #","# $ # $ #","#   @   #","#       #","#########"]
-],level:0,walls:[],goals:[],boxes:[],px:0,py:0,rows:0,cols:0,steps:0,over:false};
+var SK={packs:{
+ easy:[
+  ["#######","#     #","#  .  #","#  $  #","#  @  #","#######"],
+  ["#######","#     #","# .$  #","#  @  #","#######"],
+  ["########","# .  . #","# $  $ #","#  @   #","########"]
+ ],
+ normal:[
+  ["#######","#     #","#  .  #","#  $  #","#  @  #","#######"],
+  ["########","# .  . #","# $  $ #","#  @   #","########"],
+  ["#########","#       #","# . # . #","# $ # $ #","#   @   #","#       #","#########"]
+ ],
+ hard:[
+  ["#########","# . . . #","# $ $ $ #","#   @   #","#       #","#########"],
+  ["##########","# .    . #","#  $  $  #","#        #","#   @    #","#        #","##########"],
+  ["#########","#  .    #","#  $ #  #","#  @    #","#  . $  #","#       #","#########"]
+ ]
+},pack:[],level:0,walls:[],goals:[],boxes:[],px:0,py:0,rows:0,cols:0,steps:0,over:false};
 function skLoad(idx){
-  var lv=SK.levels[idx]; SK.rows=lv.length; SK.cols=lv[0].length; SK.walls=[]; SK.goals=[]; SK.boxes=[]; SK.steps=0; SK.over=false;
+  var lv=SK.pack[idx]; SK.rows=lv.length; SK.cols=lv[0].length; SK.walls=[]; SK.goals=[]; SK.boxes=[]; SK.steps=0; SK.over=false;
   for(var r=0;r<SK.rows;r++){ var wr=[],gr=[]; for(var c=0;c<SK.cols;c++){
     var ch=lv[r].charAt(c); wr.push(ch==='#'); gr.push(ch==='.'||ch==='*'||ch==='+');
     if(ch==='@'||ch==='+'){ SK.px=c; SK.py=r; }
     if(ch==='$'||ch==='*'){ SK.boxes.push({r:r,c:c}); }
   } SK.walls.push(wr); SK.goals.push(gr); }
 }
-function skReset(){ SK.level=0; score=0; skLoad(0); }
+function skReset(){ var df=getDiff('sokoban'); SK.pack=SK.packs[df]||SK.packs.normal; SK.level=0; score=0; skLoad(0); }
 function skBoxAt(r,c){ for(var i=0;i<SK.boxes.length;i++) if(SK.boxes[i].r===r&&SK.boxes[i].c===c) return SK.boxes[i]; return null; }
 function skDraw(now){
   ctx.fillStyle=PAL.bg; ctx.fillRect(0,0,360,360);
-  var cell=Math.min(42,Math.floor(330/SK.cols),Math.floor(320/SK.rows)); if(cell<20) cell=20;
-  var ox=Math.floor((360-SK.cols*cell)/2), oy=Math.floor((360-SK.rows*cell)/2)+8;
+  var cell=Math.min(42,Math.floor(330/SK.cols),Math.floor(310/SK.rows)); if(cell<20) cell=20;
+  var ox=Math.floor((360-SK.cols*cell)/2), oy=44+Math.floor((360-44-SK.rows*cell)/2);
   for(var r=0;r<SK.rows;r++) for(var c=0;c<SK.cols;c++){
     var x=ox+c*cell, y=oy+r*cell;
     if(SK.walls[r][c]){
@@ -936,7 +1021,7 @@ function skDraw(now){
   ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(px+cell/2,py+cell/2,cell*0.27,0,7); ctx.fill();
   ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(px+cell*0.42,py+cell*0.45,cell*0.05,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(px+cell*0.58,py+cell*0.45,cell*0.05,0,7); ctx.fill();
   ctx.fillStyle=PAL.ink; ctx.font='bold 17px sans-serif'; ctx.textAlign='center';
-  ctx.fillText(t('soko.steps',{n:SK.level+1,s:SK.steps}), 180, 24); ctx.textAlign='left';
+  ctx.fillText(t('soko.steps',{n:SK.level+1,s:SK.steps}), 180, 28); ctx.textAlign='left';
 }
 function skMove(dr,dc){
   if(SK.over||paused) return;
@@ -951,63 +1036,75 @@ function skMove(dr,dc){
   SK.px=nc; SK.py=nr; SK.steps++; setHud(); skDraw();
   var win=true; for(var i=0;i<SK.boxes.length;i++) if(!SK.goals[SK.boxes[i].r][SK.boxes[i].c]) win=false;
   if(win){
-    if(SK.level>=SK.levels.length-1){ SK.over=true; gameOver(t('soko.done')); }
+    if(SK.level>=SK.pack.length-1){ SK.over=true; gameOver(t('soko.done')); }
     else { SK.level++; score+=100; setHud(); skLoad(SK.level); skDraw(); setMsg(t('soko.win',{n:SK.level})); }
   }
 }
 
-/* ---------- 数字华容道 3×3 ---------- */
-var PZ={tiles:[],moves:0,over:false};
-function pzSolved(){ for(var i=0;i<8;i++) if(PZ.tiles[i]!==i+1) return false; return PZ.tiles[8]===0; }
+/* ---------- 数字华容道（3×3 / 4×4 / 5×5） ---------- */
+var PZ={n:3,tiles:[],moves:0,over:false,level:1};
+function pzCfg(){ var df=getDiff('puzzle'); if(df==='easy') return {n:3,shuf:50}; if(df==='hard') return {n:5,shuf:220}; return {n:4,shuf:150}; }
+function pzSolved(){ var last=PZ.n*PZ.n-1; for(var i=0;i<last;i++) if(PZ.tiles[i]!==i+1) return false; return PZ.tiles[last]===0; }
 function pzReset(){
-  PZ.tiles=[1,2,3,4,5,6,7,8,0]; var blank=8, prev=-1;
-  for(var k=0;k<160;k++){
-    var r=(blank/3)|0, c=blank%3, nb=[];
-    if(r>0) nb.push(blank-3); if(r<2) nb.push(blank+3); if(c>0) nb.push(blank-1); if(c<2) nb.push(blank+1);
+  if(!PZ.level) PZ.level=1;
+  var cfg=pzCfg(); PZ.n=cfg.n; var n=cfg.n;
+  PZ.tiles=[]; for(var i=1;i<n*n;i++) PZ.tiles.push(i); PZ.tiles.push(0);
+  var blank=n*n-1, prev=-1;
+  for(var k=0;k<cfg.shuf;k++){
+    var r=Math.floor(blank/n), c=blank%n, nb=[];
+    if(r>0) nb.push(blank-n); if(r<n-1) nb.push(blank+n); if(c>0) nb.push(blank-1); if(c<n-1) nb.push(blank+1);
     var choices=nb.filter(function(x){return x!==prev;}); if(!choices.length) choices=nb;
-    var n=choices[(Math.random()*choices.length)|0]; prev=blank; PZ.tiles[blank]=PZ.tiles[n]; PZ.tiles[n]=0; blank=n;
+    var pick=choices[(Math.random()*choices.length)|0]; prev=blank; PZ.tiles[blank]=PZ.tiles[pick]; PZ.tiles[pick]=0; blank=pick;
   }
   if(pzSolved()) pzReset();
   PZ.moves=0; PZ.over=false; score=0;
 }
-function pzSlide(pos){
-  if(PZ.over||paused) return;
-  var blank=PZ.tiles.indexOf(0); var br=(blank/3)|0, bc=blank%3, pr=(pos/3)|0, pc=pos%3;
-  if(Math.abs(br-pr)+Math.abs(bc-pc)!==1) return;
-  PZ.tiles[blank]=PZ.tiles[pos]; PZ.tiles[pos]=0; PZ.moves++; pzDraw(); setHud();
-  if(pzSolved()){ PZ.over=true; setMsg(t('puz.win',{m:PZ.moves})); gameOver(t('puz.win',{m:PZ.moves})); }
-  else setMsg(t('puz.steps',{m:PZ.moves}));
+function pzLayout(){
+  var n=PZ.n, gap=(n===3?12:(n===4?8:6));
+  var cell=Math.floor((294-(n-1)*gap)/n);
+  var total=n*cell+(n-1)*gap;
+  return {cell:cell,gap:gap,ox:Math.floor((360-total)/2),oy:44+Math.floor((360-44-total)/2),total:total};
 }
 function pzDraw(){
   ctx.fillStyle=PAL.bg; ctx.fillRect(0,0,360,360);
-  var cell=86, gap=10, ox=41, oy=41;
-  for(var i=0;i<9;i++){
-    var r=(i/3)|0, c=i%3, x=ox+c*(cell+gap), y=oy+r*(cell+gap), v=PZ.tiles[i];
-    if(!v){ ctx.fillStyle='rgba(148,163,184,.10)'; ctx.beginPath(); ctx.roundRect(x,y,cell,cell,12); ctx.fill(); continue; }
-    var cols=['#38bdf8','#34d399','#fbbf24','#fb923c','#a78bfa','#f472b6','#22d3ee','#818cf8'];
-    ctx.fillStyle=cols[(v-1)%cols.length]; ctx.beginPath(); ctx.roundRect(x,y,cell,cell,12); ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,.25)'; ctx.beginPath(); ctx.roundRect(x+4,y+4,cell-8,7,4); ctx.fill();
-    ctx.fillStyle='#fff'; ctx.font='bold 34px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(v),x+cell/2,y+cell/2+2);
+  var L=pzLayout(), n=PZ.n, cell=L.cell, gap=L.gap;
+  var cols=['#38bdf8','#34d399','#fbbf24','#fb923c','#a78bfa','#f472b6','#22d3ee','#818cf8','#f87171','#2dd4bf','#c084fc','#facc15'];
+  for(var i=0;i<n*n;i++){
+    var r=Math.floor(i/n), c=i%n, x=L.ox+c*(cell+gap), y=L.oy+r*(cell+gap), v=PZ.tiles[i];
+    if(!v){ ctx.fillStyle='rgba(148,163,184,.10)'; ctx.beginPath(); ctx.roundRect(x,y,cell,cell,n===5?7:11); ctx.fill(); continue; }
+    ctx.fillStyle=cols[(v-1)%cols.length]; ctx.beginPath(); ctx.roundRect(x,y,cell,cell,n===5?7:11); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.25)'; ctx.beginPath(); ctx.roundRect(x+3,y+3,cell-6,Math.max(4,cell*0.08),4); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold '+Math.floor(cell*0.42)+'px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(v),x+cell/2,y+cell/2+1);
   }
-  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle=PAL.ink; ctx.font='bold 15px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillText(t('level.n',{n:PZ.level})+' · '+t('puz.steps',{m:PZ.moves}), 180, 26);
+  ctx.textAlign='left';
+}
+function pzSlide(pos){
+  if(PZ.over||paused) return;
+  var n=PZ.n, blank=PZ.tiles.indexOf(0); var br=Math.floor(blank/n), bc=blank%n, pr=Math.floor(pos/n), pc=pos%n;
+  if(Math.abs(br-pr)+Math.abs(bc-pc)!==1) return;
+  PZ.tiles[blank]=PZ.tiles[pos]; PZ.tiles[pos]=0; PZ.moves++; pzDraw(); setHud();
+  if(pzSolved()){ PZ.over=true; var lv=PZ.level; PZ.level++; gameOver(t('puz.win',{m:PZ.moves})+' · '+t('level.n',{n:lv})); }
+  else setMsg(t('puz.steps',{m:PZ.moves}));
 }
 cv.addEventListener('click',function(e){
   if(game!=='puzzle'||paused) return;
   if(!running){ startGame(); return; }
   if(PZ.over) return;
   var rect=cv.getBoundingClientRect(); var x=(e.clientX-rect.left)*(360/rect.width), y=(e.clientY-rect.top)*(360/rect.height);
-  var cell=86, gap=10, ox=41, oy=41; var c=Math.floor((x-ox)/(cell+gap)), r=Math.floor((y-oy)/(cell+gap));
-  if(r<0||r>=3||c<0||c>=3) return; pzSlide(r*3+c);
+  var L=pzLayout(); var c=Math.floor((x-L.ox)/(L.cell+L.gap)), r=Math.floor((y-L.oy)/(L.cell+L.gap));
+  if(r<0||r>=PZ.n||c<0||c>=PZ.n) return; pzSlide(r*PZ.n+c);
 });
 
-/* ---------- 统一流程：暂停 / 继续 / 重开 ---------- */
+/* ---------- 统一流程：暂停 / 继续 / 重开 ---------- *//* ---------- 统一流程：暂停 / 继续 / 重开 ---------- */
 function hintHTML(g){ var c=t('hint.common'+(g==='flappy'?'.flappy':'')); return t('hint.'+g)+'<br><span class="hint-common">'+c+'</span>'; }
 
 var loopRef=null;
-function gameOver(t){
+function gameOver(msg){
   running=false; paused=false; cancelAnimationFrame(raf);
   setBest(score); showBest();
-  runState='over'; stateEl.textContent=t('state.over'); setMsg(t); mainBtn.textContent=t('btn.again');
+  runState='over'; stateEl.textContent=t('state.over'); setMsg(msg); mainBtn.textContent=t('btn.again'); syncDiffUI();
 }
 function refreshForGame(){
   score=0; running=false; paused=false; loopRef=null; cancelAnimationFrame(raf);
@@ -1015,7 +1112,7 @@ function refreshForGame(){
   runState='ready'; stateEl.textContent=t('state.ready'); mainBtn.textContent=t('btn.start');
   if(game==='snake'){ snakeReset(); drawSnake(); setMsg(t('r.snake')); keysHint.innerHTML=hintHTML('snake'); }
   else if(game==='g2048'){ gReset(); draw2048(); setMsg(t('r.g2048')); keysHint.innerHTML=hintHTML('g2048'); }
-  else if(game==='mine'){ mineReset(); drawMine(); setMsg(t('r.mine')); keysHint.innerHTML=hintHTML('mine'); }
+  else if(game==='mine'){ M.level=1; mineReset(); drawMine(); setMsg(t('r.mine')); keysHint.innerHTML=hintHTML('mine'); }
   else if(game==='brick'){ brickReset(); drawBrick(); setMsg(t('r.brick')); keysHint.innerHTML=hintHTML('brick'); }
   else if(game==='tetris'){ tetReset(); tetDraw(); setMsg(t('r.tetris')); keysHint.innerHTML=hintHTML('tetris'); }
   else if(game==='memory'){ memReset(); memDraw(); setMsg(t('r.memory')); keysHint.innerHTML=hintHTML('memory'); }
@@ -1025,6 +1122,7 @@ function refreshForGame(){
   else if(game==='sudoku'){ suGen(); suDraw(); setMsg(t('r.sudoku')); keysHint.innerHTML=hintHTML('sudoku'); }
   else if(game==='sokoban'){ skReset(); skDraw(); setMsg(t('r.sokoban')); keysHint.innerHTML=hintHTML('sokoban'); }
   else if(game==='puzzle'){ pzReset(); pzDraw(); setMsg(t('r.puzzle')); keysHint.innerHTML=hintHTML('puzzle'); }
+  syncDiffUI();
 }
 function startGame(){
   score=0; scoreEl.textContent='0'; running=true; paused=false;
@@ -1048,7 +1146,7 @@ function startGame(){
     shReset(); shDraw(); setMsg(t('p.shooter'));
     loopRef=shLoop; lastT=performance.now(); raf=requestAnimationFrame(shLoop);
   } else if(game==='gomoku'){
-    gmReset(); gmDraw(); setMsg(t('p.gomoku')); loopRef=null;
+    gmReset(true); gmDraw(); setMsg(t('p.gomoku')); loopRef=null;
   } else if(game==='flappy'){
     flReset(); flDraw(); setMsg(t('p.flappy'));
     loopRef=flLoop; lastT=performance.now(); raf=requestAnimationFrame(flLoop);
@@ -1059,6 +1157,7 @@ function startGame(){
   } else if(game==='puzzle'){
     pzReset(); pzDraw(); setMsg(t('p.puzzle')); loopRef=null;
   }
+  syncDiffUI();
   setHud();
 }
 function pauseGame(){
@@ -1068,7 +1167,7 @@ function pauseGame(){
 }
 function resumeGame(){
   if(!running||!paused) return;
-  paused=false; stateEl.textContent='游戏中'; mainBtn.textContent='暂停'; lastT=performance.now();
+  paused=false; runState='running'; stateEl.textContent=t('state.playing'); mainBtn.textContent=t('btn.pause'); lastT=performance.now();
   if(loopRef){ cancelAnimationFrame(raf); raf=requestAnimationFrame(loopRef); }
   setMsg(t('msg.resume'));
 }
@@ -1098,7 +1197,7 @@ cv.addEventListener('touchend',function(e){
 },{passive:true});
 
 /* ---------- 版本与自动更新（弹窗式） ---------- */
-var APP_VERSION='1.0.3';
+var APP_VERSION='1.1.0';
 (function(){
   var inv=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke;
   if(!inv) return;
@@ -1165,10 +1264,10 @@ document.addEventListener('keydown',function(e){
     return;
   }
   if(game==='puzzle'){
-    var blank=PZ.tiles.indexOf(0), br=(blank/3)|0, bc=blank%3;
-    if(k==='arrowup'||k==='w'){ if(br<2) pzSlide(blank+3); e.preventDefault(); }
-    else if(k==='arrowdown'||k==='s'){ if(br>0) pzSlide(blank-3); e.preventDefault(); }
-    else if(k==='arrowleft'||k==='a'){ if(bc<2) pzSlide(blank+1); e.preventDefault(); }
+    var pn=PZ.n, blank=PZ.tiles.indexOf(0), br=Math.floor(blank/pn), bc=blank%pn;
+    if(k==='arrowup'||k==='w'){ if(br<pn-1) pzSlide(blank+pn); e.preventDefault(); }
+    else if(k==='arrowdown'||k==='s'){ if(br>0) pzSlide(blank-pn); e.preventDefault(); }
+    else if(k==='arrowleft'||k==='a'){ if(bc<pn-1) pzSlide(blank+1); e.preventDefault(); }
     else if(k==='arrowright'||k==='d'){ if(bc>0) pzSlide(blank-1); e.preventDefault(); }
     return;
   }
@@ -1184,7 +1283,7 @@ document.addEventListener('keydown',function(e){
     else if(k==='arrowleft'||k==='a'){ move('left'); e.preventDefault(); }
     else if(k==='arrowright'||k==='d'){ move('right'); e.preventDefault(); }
   } else if(game==='sudoku'){
-    if(k>='1'&&k<='4'){ e.preventDefault(); suInput(+k); }
+    if(k>='1'&&k<='9'){ e.preventDefault(); suInput(+k); }
   }
 });
 document.addEventListener('keyup',function(e){
