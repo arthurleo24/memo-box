@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-f97316?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-3b82f6?style=flat-square)](#download)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/arthurleo24/memo-box/main/latest.json&query=$.version&label=Version&color=f97316&style=flat-square)](https://github.com/arthurleo24/memo-box/releases/latest)
-[![Games](https://img.shields.io/badge/Games-14-10b981?style=flat-square)](#the-14-mini-games)
+[![Games](https://img.shields.io/badge/Games-16-10b981?style=flat-square)](#the-16-mini-games)
 [![Portable](https://img.shields.io/badge/Portable-single%20exe%20%C2%B7%209.3%20MB-8b5cf6?style=flat-square)](#download)
 [![Built with Tauri](https://img.shields.io/badge/Built%20with-Tauri%202-24c8db?style=flat-square)](https://tauri.app)
 
@@ -21,13 +21,13 @@
 
 ## What is MemoBox?
 
-MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in the corner of your desktop and looks like an ordinary office utility. It packs **14 complete mini-games** — each with three difficulties and endless levels — into a single ~9 MB portable executable.
+MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in the corner of your desktop and looks like an ordinary office utility. It packs **16 complete mini-games** — each with three difficulties and endless levels — into a single ~9 MB portable executable.
 
 > **The one-minute pitch:** play for two minutes between tasks. Move the pointer off the window and it hides itself — **paused, with your exact progress kept**. Someone walks up? Press **Alt+T** and the whole window vanishes; press again and you are right back at the same move. Games auto-pause whenever the window loses focus, so you never come back to a *Game Over*.
 
 ### Highlights
 
-- **14 games, 3 difficulties each** — Snake, 2048, Minesweeper, Breakout, Tetris, Memory Match, Sky Shooter, Gomoku vs AI, Flappy Bird, Sudoku, Sokoban, Sliding Puzzle, Word Builder and Character Merge.
+- **16 games, 3 difficulties each** — Snake, 2048, Minesweeper, Breakout, Tetris, Memory Match, Sky Shooter, Gomoku vs AI, Flappy Bird, Sudoku, Sokoban, Sliding Puzzle, Word Builder, Character Merge, Number Code and Bottle Memory.
 - **Quiet by design** — no sound, no ads, no account, no pop-ups; plays fully offline; the title bar always reads `MemoBox` and the icon is a plain calculator.
 - **Stealth that never costs you a run** — turn on *Auto-hide on mouse leave* (0.3–2.0 s delay) and the window hides the moment your pointer leaves, pausing the game first so **not a single move is lost**. Prefer a manual exit? A global panic key (default `Alt+T`, five presets), `Esc` to hide, window opacity 55–100%, always-on-top and start-minimized-to-tray.
 - **Looks like it belongs** — a frosted-glass card that follows your system light / dark theme, a slim dock with 6 pinned games + `⋯`, and a fully bilingual UI (**English / 中文**) with one-click switching.
@@ -55,11 +55,11 @@ MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in th
 
 | Source | Link | Best for |
 |---|---|---|
-| **Tencent COS** (recommended) | **[MemoBox_1.8.0_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.8.0_portable.exe)** | Mainland China — fast direct download, and the primary update source |
+| **Tencent COS** (recommended) | **[MemoBox_1.9.0_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.9.0_portable.exe)** | Mainland China — fast direct download, and the primary update source |
 | **GitHub Releases** | [Latest release](https://github.com/arthurleo24/memo-box/releases/latest) | Mirror, release notes & version history |
 
 **Requirements:** Windows 10 / 11 (64-bit) with WebView2 — built into Windows 11 and preinstalled on most Windows 10 machines.  
-**Size:** 9.27 MB, single portable executable.  
+**Size:** 9.28 MB, single portable executable.  
 **First launch:** the build is not code-signed, so SmartScreen may say *"Windows protected your PC"* → **More info → Run anyway**.
 
 <details>
@@ -71,7 +71,7 @@ Nothing. MemoBox is a single `.exe`. It writes no registry keys and needs no adm
 
 ---
 
-## The 14 mini-games
+## The 16 mini-games
 
 Every game is **untimed** — difficulty comes from counts, decoys, mechanics and speed only. Pick **Easy / Normal / Hard** before starting; each game remembers its own choice, and high scores are stored per game *and* per difficulty.
 
@@ -91,6 +91,8 @@ Every game is **untimed** — difficulty comes from counts, decoys, mechanics an
 | 12 | 🧩 **Sliding Puzzle** | Click a tile or use the arrow keys | 3×3 / 4×4 / 5×5 with 35 / 120 / 260 shuffles |
 | 13 | 🔤 **Word Builder** | Fill 4 slots from shuffled tiles — 4-character idioms / 4-letter English words | 2 / 4 / 6 decoy tiles |
 | 14 | 合 **Character Merge** | **中文:** merge tiles into the orange target characters of a classic poem or passage. **English (Word Hunt):** spell the orange words of a line from letter tiles | CN: 3 / 5 / 7 targets (Hard includes 3-part characters) · EN: 3 shortest / 5 / all words · hints 2 / 2 / 1 per level · **65 Chinese poems + 49 English lines**, endless |
+| 15 | 🔐 **Number Code** | Crack a 4-digit code from `A/B` clues — A = digit and spot right, B = digit right but wrong spot (`1A1B` etc.). Enter digits with the on-canvas keypad or the physical keyboard (0–9, Backspace, Enter); the guess history keeps a 5-row viewport over the full log and scrolls with the mouse wheel, ↑/↓, PageUp/PageDown, Home/End or touch drag | Easy: 0–5, no repeats, 6 tries (base 250) · Normal: 0–9, no repeats, 8 tries (350) · Hard: 0–9, repeats allowed, 9 tries (450); score per level = base − 20 × (guesses − 1), min 50, endless levels |
+| 16 | 🍶 **Bottle Memory** | Bottom shelf shows N colored bottles briefly (thin progress bar), then a wooden cover drops. The shuffled top row is rearranged by tapping two bottles to swap (arc animation) and tapping Check; a wrong order costs one life and reveals the answer | Easy: 4 bottles / 5 lives / 2.0 s · Normal: 4→5 bottles from Lv5 / 3 lives / 1.5 s · Hard: 5→6 bottles from Lv4 / 2 lives / 1.1 s; peek time drops 0.1 s every 5 / 4 / 3 levels; score = bottles × 20 + swap bonus (+10 per swap saved under n−1) |
 
 ---
 
@@ -118,7 +120,7 @@ Every game is **untimed** — difficulty comes from counts, decoys, mechanics an
 - **Auto-hide on mouse leave** — optional and off by default; the headline stealth move: it pauses first (**progress intact**), then hides after the selected delay (**0.3 / 0.6 / 1.0 / 1.5 / 2.0 s**, default 0.6 s). Restore with the panic key or the tray and keep playing from the same spot.
 - **Window opacity** — 55% to 100%.
 - **Theme** — System / Light / Dark.
-- **Dock pins** — the dock shows 6 pinned games plus `⋯`; open `⋯` to see all 14 and pin or unpin any game (keep 3–7 for the most inconspicuous look).
+- **Dock pins** — the dock shows 6 pinned games plus `⋯`; open `⋯` to see all 16 and pin or unpin any game (keep 3–7 for the most inconspicuous look).
 - **Bilingual UI** — the `EN / 中文` button in the HUD switches the entire app instantly.
 
 Other quiet details: fixed **308 × 460** window (canvas 264 × 264), no sound at all, binary named `memo-box.exe`, and a title bar that always reads `MemoBox`.
@@ -164,11 +166,11 @@ npm install
 npx tauri build --no-bundle
 ```
 
-The output is `src-tauri/target/release/memo-box.exe`. The entire frontend — all 14 games, HUD, settings and i18n — lives in the single root file `index.html` (mirrored to `dist/index.html` for Tauri), and the Rust shell lives in `src-tauri/`.
+The output is `src-tauri/target/release/memo-box.exe`. The entire frontend — all 16 games, HUD, settings and i18n — lives in the single root file `index.html` (mirrored to `dist/index.html` for Tauri), and the Rust shell lives in `src-tauri/`.
 
 | Path | Purpose |
 |---|---|
-| `index.html` / `dist/index.html` | Frontend: 14 games, HUD, settings, i18n (中 / EN) |
+| `index.html` / `dist/index.html` | Frontend: 16 games, HUD, settings, i18n (中 / EN) |
 | `src-tauri/src/main.rs` | Tauri shell: tray, global shortcut, hide logic, settings, update check & self-replace |
 | `publish_update.py` · `deploy_cos.py` · `release.ps1` | Release tooling: manifest, COS upload, GitHub release |
 | `docs/` | Banner, showcase and settings images used in these READMEs |

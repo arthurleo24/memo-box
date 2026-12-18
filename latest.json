@@ -1,12 +1,12 @@
 {
-  "version": "1.8.0",
-  "notes": "隐蔽设置：老板键自定义/置顶/启动最小化/透明度/鼠标移出隐藏(延迟可调)\n快捷栏低调化·画布264·推箱子随机关·合字题库65+49",
-  "pub_date": "2026-12-17T16:06:33+08:00",
+  "version": "1.9.0",
+  "notes": "v1.9.0：新增第 15 款「数字密码」（A/B 推理 · 历史可滚动）与第 16 款「瓶瓶记忆」（看→盖→排→确认）；两款默认藏在 ⋯ 面板",
+  "pub_date": "2026-12-18T13:17:29+08:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.8.0_portable.exe",
-      "sha256": "3f94498f72fbb9eee8c0fb829e8c5ab3485af859c56ef60a2f785540776cf800",
-      "size": 9274368
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.9.0_portable.exe",
+      "sha256": "93712d111ae54af4759336c8844099b852009b52104e0ecd8f33fb6a6530004c",
+      "size": 9283072
     }
   }
 }
