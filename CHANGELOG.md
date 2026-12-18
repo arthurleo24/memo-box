@@ -3,6 +3,20 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.9.0 — 2026-12-18
+
+### English
+- **New 15th game: Number Code (数字密码)** — a 4-digit Bulls & Cows puzzle. Guess 4 digits and get `aAbB` feedback (A = digit and spot correct; B = digit correct, wrong spot); crack the code (4A0B) to clear a level and get a new one, run out of tries and the run ends. Easy: 0–5 no repeats, 6 tries, base 250 · Normal: 0–9 no repeats, 8 tries, base 350 · Hard: 0–9 repeats allowed, 9 tries, base 450. Score per level = base − 20 × (guesses used − 1), min 50, endless levels, best per difficulty. On-canvas keypad (1–9, ⌫, 0, ✓) plus physical keyboard (0–9, Backspace, Enter); duplicate guesses don't cost a try; duplicate digits rejected on Easy/Normal. The on-canvas legend spells out the rule in full ("A digit & spot right · B digit right, spot wrong" / "A 数字和位置都对 · B 数字对但位置不对"). **Scrollable history**: the list keeps a 5-row viewport over the full guess log — mouse wheel, ↑/↓ (1 row), PageUp/PageDown (5 rows), Home/End, or touch drag scroll it; a slim scrollbar and edge fades appear only when there are more than 5 guesses; a new guess (or restarting / switching level) snaps back to the newest row.
+- **New 16th game: Bottle Memory (瓶瓶记忆)** — the bottom shelf shows N colored bottles briefly (thin progress bar), then a wooden cover drops. The same bottles appear on the top row shuffled (always at least 2 mismatches); tap two bottles to swap (arc animation), then tap Check. All matching clears the level; a miss costs 1 life and reveals the answer. Easy: 4 bottles / 5 lives / 2.0 s · Normal: 4→5 bottles from Lv5 / 3 lives / 1.5 s · Hard: 5→6 bottles from Lv4 / 2 lives / 1.1 s; peek time drops 0.1 s every 5/4/3 levels (floors 1.3 / 0.9 / 0.6 s). Score = bottles × 20 + swap bonus (+10 per swap saved under n−1). Six bottle colors each carry a distinct label symbol; light/dark aware.
+- **Stealth-first integration**: both games are added to the `⋯` all-games panel only (default dock stays at 6 icons; pin them yourself if you want). No sound, no popups; ready screens are static. Pausing, losing focus, hiding (panic key / Esc / mouse-leave auto-hide) keeps full state; for Bottle Memory, pausing during the peek phase replays the full peek on resume instead of losing time. Space still pauses/resumes, `R` restarts the level, `?` shows bilingual rules cards.
+- Bilingual UI strings and rule cards added; `allGames` panel now lists 16 games; 49 automated assertions pass (feedback edge cases with repeats, win/fail flows, swap/confirm/check, pause/resume, difficulty boundaries).
+
+### 中文
+- **新增第 15 款「数字密码」**：4 位猜数字（Bulls & Cows）。输入 4 位数字，反馈 `A/B`（A = 位置和数字都对；B = 数字对但位置不对）；猜中 4A0B 过关换新密码，机会用完本局结束。简单 0–5 不重复 · 6 次机会 · 基础 250；普通 0–9 不重复 · 8 次 · 350；困难 0–9 可重复 · 9 次 · 450。每关得分 = 基础分 − 20×(已猜次数−1)，最低 50；无尽关卡，最高分按难度分存。画布数字键盘（1–9、⌫、0、✓）+ 实体键盘（0–9、Backspace、Enter）；已猜过的组合不扣次数；简单/普通拒绝重复数字输入。画布图例写全规则（「A 数字和位置都对 · B 数字对但位置不对」）。**历史记录可滚动**：列表固定 5 行视口、底层保留完整猜测记录——鼠标滚轮、↑/↓（1 行）、PageUp/PageDown（5 行）、Home/End 或触屏拖动都能翻；超过 5 条时才显示细滚动条和上下渐隐；提交新猜测 / 重开 / 换关自动回到最新一条。
+- **新增第 16 款「瓶瓶记忆」**：下方 N 个不同颜色的瓶子展示一小会儿（细进度条）后被木板盖住，上方出现同套颜色、打乱顺序的瓶子（保证至少 2 个位置不同）；点两瓶交换（弧线动画），点「确认」判定：全对过关，不对扣 1 条命并亮出答案。简单 4 瓶 / 5 命 / 2.0 s；普通 4→5 瓶（第 5 关起）/ 3 命 / 1.5 s；困难 5→6 瓶（第 4 关起）/ 2 命 / 1.1 s；展示时间每 5/4/3 关 −0.1 s（下限 1.3 / 0.9 / 0.6 s）。过关得分 = 瓶数×20 + 省步奖励（少于 n−1 次交换，每少一次 +10）。6 种瓶色各配一个瓶贴符号；深浅主题适配。
+- **隐蔽优先的接入**：两款新游戏默认只出现在 `⋯` 全部游戏面板里（顶部快捷栏仍只显示 6 个固定图标，想用可自行 ☆ 固定）；无声、无弹窗，准备态为静态画面。暂停、失焦、老板键/Esc/鼠标移出隐藏都会完整保留状态；瓶瓶记忆在「记忆展示」阶段暂停，恢复后会重新给满本关展示时间、不扣命。空格仍为暂停/继续，`R` 重开本关，`?` 查看中英规则卡。
+- 中英文案与规则卡补齐；`⋯` 面板现为 16 款；49 条自动化断言全部通过（含重复数字反馈、过关/失败流程、交换/确认/判定、暂停恢复、难度边界）。
+
 ## v1.8.0 — 2026-12-17
 
 ### English

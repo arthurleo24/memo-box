@@ -188,6 +188,8 @@
       <div class="gameItem" data-pick="puzzle"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M14 17h7M17.5 13.5v7"/></svg></span><span class="giName" data-t="game.puzzle">puzzle</span><span class="pin" data-pin="puzzle" title="置顶">☆</span></div>
       <div class="gameItem" data-pick="word"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg></span><span class="giName" data-t="game.word">word</span><span class="pin" data-pin="word" title="置顶">☆</span></div>
       <div class="gameItem" data-pick="hg"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><path d="M6.5 10v3.2M17.5 10v3.2M6.5 13.2h11M12 13.2V17"/><rect x="8" y="17" width="8" height="5" rx="1.6"/></svg></span><span class="giName" data-t="game.hg">hg</span><span class="pin" data-pin="hg" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="code"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 10v4M12 10v4M16 10v4"/></svg></span><span class="giName" data-t="game.code">code</span><span class="pin" data-pin="code" title="置顶">☆</span></div>
+      <div class="gameItem" data-pick="bottle"><span class="giIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 3h4M10.5 3v3.2c0 .6-.3 1-.8 1.4C8 8.7 7 10 7 11.8V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-7.2c0-1.8-1-3.1-2.7-4.2-.5-.4-.8-.8-.8-1.4V3"/><path d="M7 14h10"/></svg></span><span class="giName" data-t="game.bottle">bottle</span><span class="pin" data-pin="bottle" title="置顶">☆</span></div>
       </div>
       <div class="setNote" data-t="more.note">点游戏开始；点右侧 ☆ 固定到上方快捷栏（最多 7 个）</div>
     </div>
@@ -228,7 +230,8 @@
     <button class="tab" data-game="puzzle" title="数字华容道" data-t="game.puzzle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M14 17h7M17.5 13.5v7"/></svg></button>
     <button class="tab" data-game="word" title="拼字" data-t="game.word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg></button>
     <button class="tab" data-game="hg" title="合字" data-t="game.hg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><path d="M6.5 10v3.2M17.5 10v3.2M6.5 13.2h11M12 13.2V17"/><rect x="8" y="17" width="8" height="5" rx="1.6"/></svg></button>
-  
+    <button class="tab" data-game="code" title="数字密码" data-t="game.code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 10v4M12 10v4M16 10v4"/></svg></button>
+    <button class="tab" data-game="bottle" title="瓶瓶记忆" data-t="game.bottle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 3h4M10.5 3v3.2c0 .6-.3 1-.8 1.4C8 8.7 7 10 7 11.8V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-7.2c0-1.8-1-3.1-2.7-4.2-.5-.4-.8-.8-.8-1.4V3"/><path d="M7 14h10"/></svg></button>
     <button class="tab moreTab" id="moreBtn" title="全部游戏">⋯</button>
   </div>
   <div class="wrap">
@@ -256,12 +259,67 @@ var scoreEl=document.getElementById('score'), bestEl=document.getElementById('be
     mainBtn=document.getElementById('mainBtn'), resetBtn=document.getElementById('resetBtn'),
     keysHint=document.getElementById('keysHint');
 var game='snake', running=false, paused=false, raf=0, lastT=0, score=0, won=false, runState='ready';
-var GAME_IDS=['snake','g2048','mine','brick','tetris','memory','shooter','gomoku','flappy','sudoku','sokoban','puzzle','word','hg'];
+var GAME_IDS=['snake','g2048','mine','brick','tetris','memory','shooter','gomoku','flappy','sudoku','sokoban','puzzle','word','hg','code','bottle'];
 try{ var savedGame=localStorage.getItem('memo_last_game'); if(savedGame&&GAME_IDS.indexOf(savedGame)>=0) game=savedGame; }catch(e){}
 var PANIC_KEY='Alt+T';
 
 /* ---------- i18n (中文 / English) ---------- */
 var I18N={"zh": {"game.snake": "贪吃蛇", "game.g2048": "2048", "game.mine": "扫雷", "game.brick": "打砖块", "game.tetris": "俄罗斯方块", "game.memory": "记忆翻牌", "game.shooter": "打飞机", "game.gomoku": "五子棋（人机）", "game.flappy": "Flappy 小鸟", "game.sudoku": "数独", "ui.score": "分数", "ui.best": "最高", "state.ready": "准备开始", "state.playing": "游戏中", "state.paused": "已暂停", "state.over": "结束", "btn.start": "开始", "btn.pause": "暂停", "btn.resume": "继续", "btn.again": "再来一局", "lang.btn": "EN", "tip.first": "第一次玩？按 Alt+T 一键隐藏/显示", "tip.ready": "点「开始」开玩，帮助在下方", "hint.snake": "WASD / 方向键 转向", "hint.g2048": "WASD / 方向键 合并", "hint.mine": "左键挖开 · 右键插旗", "hint.brick": "鼠标挡板 · 点击发射", "hint.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速", "hint.memory": "点击翻牌 · 配对消除", "hint.shooter": "←→ / A D 移动", "hint.gomoku": "点击落子 · 你执黑先手", "hint.flappy": "空格 / 点击 起飞", "hint.sudoku": "点格子 + 数字键 1-9", "r.snake": "点「开始」或按方向键", "r.g2048": "点「开始」或按方向键合并", "r.mine": "左键挖开 · 右键插旗（首点安全）", "r.brick": "点「开始」或点击画布发射小球", "r.tetris": "点「开始」或按方向键开玩", "r.memory": "点卡片翻开，找成对图案", "r.shooter": "点「开始」自动开火，←→ 移动", "r.gomoku": "点棋盘落黑子，先连五获胜", "r.flappy": "点「开始」，按空格或点击起飞", "r.sudoku": "点空格子填数字，每行/列/宫不重复", "p.snake": "WASD/方向键 转向，空格暂停", "p.g2048": "方向键/WASD 移动合并，拼出 2048", "p.mine": "左键挖开（首点安全）· 右键插旗", "p.brick": "点击画布发射小球，鼠标控制挡板", "p.tetris": "←→ 移动 · ↑ 旋转 · ↓ 加速 · 空格暂停", "p.memory": "点卡片翻开配对", "p.shooter": "自动开火，←→ 或 A/D 移动", "p.gomoku": "点击棋盘落子", "p.flappy": "按空格/点击起飞，穿过水管", "p.sudoku": "点空格子，按数字键填写（4×4 / 6×6 / 9×9）", "msg.paused": "已暂停 · R 重开", "msg.resume": "继续游戏中", "snake.wall": "撞墙啦！这局 {s} 分", "snake.self": "咬到自己啦！这局 {s} 分", "g2048.win": "🎉 合出 2048 啦！继续冲更高分", "g2048.over": "无路可走啦！最终 {s} 分{done}", "g2048.done": "（已达成 2048）", "g2048.keep": "已达成 2048，继续冲高分！", "g2048.move": "方向键/WASD 移动合并", "mine.boom": "踩到雷啦💥 已挖开 {n} 格", "mine.clear": "全清啦 🎉 用时 {m} 步挖开 {n} 格", "mine.prog": "第 {lv} 关 · 已挖开 {n} / {total} 格 · 右键插旗", "mine.flag": "旗子 {f} / {m} · 左键挖开", "brick.hud": "生命 {l} · 第 {lv} 关 · 分数 {s}", "brick.launch": "点击发射小球", "brick.level": "过关！第 {lv} 关 · 砖更多/球更快/挡板变短", "brick.lost": "小球掉啦！最终 {s} 分（共 {lv} 关）", "brick.life": "掉了一颗，还剩 {l} 条命，点画布发射", "brick.go": "小球发射！鼠标移动挡板", "tetris.over": "堆到顶啦！这局 {s} 分", "mem.done": "全部配对！用了 {m} 步", "sh.score": "分数 {s}", "sh.over": "被敌机突破啦！这局 {s} 分", "gm.aiwin": "电脑连成五子，再试一局吧", "gm.turn": "轮到你了", "gm.win": "五子连珠！你赢啦 🎉", "gm.thinking": "电脑思考中…", "gm.youblack": "你执黑 · 点棋盘落子", "gm.aithink": "电脑思考中…", "fl.score": "分数 {s}", "fl.over": "撞地/撞顶啦！这局 {s} 分", "fl.pipe": "撞到水管啦！这局 {s} 分", "su.hint": "每行/列/宫 不重复", "su.bad": "有冲突，再想想～", "su.done": "第 {lv} 题完成！🎉 用了 {s} 次填写", "up.new": "发现新版本 v{v}{note}", "up.now": "立即更新", "up.downloading": "正在下载更新…", "up.installing": "更新中…", "up.done": "更新完成，正在重启…", "up.fail": "更新失败：", "up.retry": "重试", "brick.msg": "点击画布发射小球，鼠标控制挡板", "btn.restart": "重开", "up.found": "发现新版本", "up.later": "稍后", "up.progress": "正在下载并安装，请稍候…", "up.failmsg": "更新失败，请稍后重试", "up.noNotes": "稳定性与体验优化", "game.sokoban": "推箱子", "game.puzzle": "数字华容道", "hint.sokoban": "WASD / 方向键 移动推箱子", "hint.puzzle": "点方块或方向键移动", "r.sokoban": "把箱子推到目标点上，全部归位过关", "r.puzzle": "点相邻方块或方向键，按顺序还原 1 到最后", "p.sokoban": "WASD/方向键 移动，把箱子推到目标", "p.puzzle": "点方块或方向键滑动；越难棋盘越大", "soko.win": "第 {n} 关完成！", "soko.done": "全部箱子归位，通关啦 🎉", "soko.steps": "第 {n} / {total} 关 · 步数 {s}", "puz.win": "还原成功！用了 {m} 步", "puz.steps": "步数 {m}", "hint.common": "<b>Alt+T 隐藏/显示</b> · 空格暂停 · R 重开", "hint.common.flappy": "<b>Alt+T 隐藏/显示</b> · R 重开", "diff.easy": "简单", "diff.normal": "普通", "diff.hard": "困难", "level.n": "第 {n} 关", "mine.next": "第 {lv} 关清盘！下一关雷更多 🎉", "memory.win": "第 {lv} 轮全配对！用了 {m} 步", "memory.hud": "第 {r} 轮 · {m} 步", "gm.draw": "平局！棋盘满了", "brick.retry": "重开第 {lv} 关", "soko.retry": "重开第 {n} 关", "game.word": "拼字", "hint.word": "点字块填入下方槽位", "r.word": "看提示，用字块拼出四字成语", "p.word": "点字块填入槽位，点槽位可取回", "wb.done": "拼对啦！", "wb.bad": "顺序不对，再试试", "wb.level": "第 {n} 题", "game.hg": "合字", "hint.hg": "点字块合成文章里的字", "r.hg": "看文章里的橙色字，用下方字块合成它", "p.hg": "点字块组成橙色目标 · 点已选可取消", "hg.level": "第 {n} 关", "hg.hintbtn": "提示 {n}", "hg.empty": "点两个字块合成汉字", "hg.emptyEn": "点字母拼出橙色单词", "hg.done": "合出「{c}」！", "hg.bad": "拼不成本关的字", "hg.need": "还差一个部件", "hg.hint": "提示：高亮了一组部件", "hg.hintNone": "提示用完了", "hg.win": "第 {n} 关完成！进入下一关", "hg.typing": "当前：{w}", "hg.enlabel": "Word Hunt", "snake.rock": "撞到石头啦！这局 {s} 分", "soko.round": "第 {n} 轮完成！重新洗牌再来", "snake.rocktip": "石头出现！注意绕开", "tetris.gab": "垃圾行出现，小心！", "sh.hit": "被击中！还剩 {l} 条命", "more.btn": "全部游戏", "more.title": "全部游戏", "more.note": "点游戏开始；点右侧 ☆ 固定到上方快捷栏（最多 7 个）", "set.title": "设置", "set.panic": "老板键（隐藏/显示）", "set.panicNote": "按此键整窗隐藏并自动暂停，再按显示；托盘图标作为兜底。", "set.panicOk": "老板键已切换为", "set.panicFail": "切换失败（可能被占用）：", "set.top": "窗口置顶", "set.min": "启动时最小化到托盘", "set.opacity": "窗口透明度", "set.theme": "界面主题", "set.themeAuto": "跟随系统", "set.themeLight": "浅色", "set.themeDark": "深色", "set.stealth": "失焦或隐藏时自动暂停并变淡；鼠标移出隐藏为可选项，延迟可调（默认 0.6 秒），隐藏前会先暂停游戏。", "help.title": "玩法说明", "help.foot": "空格 暂停/继续 · R 重开当前关 · Esc 隐藏窗口", "pause.tip": "空格 继续 · R 重开当前关", "rule.snake": "方向键 / WASD 转向，吃红豆得分并加速。\n困难模式每 50 分出现石头障碍；撞墙、撞自己或撞石头都会结束。", "rule.g2048": "方向键 / WASD 移动并合并相同数字，尽量合成 2048 及以上。\n困难模式更容易出现 4，并且每 8 次有效移动会额外生成一个方块。", "rule.mine": "左键挖开格子，右键插旗；数字表示周围 8 格的雷数。\n首点安全（困难只保点击格）；清盘进入下一关，棋盘 9×9 → 11×11 → 12×12，雷密度逐关提高。", "rule.brick": "鼠标移动挡板，点击画布发射小球；打光所有砖过下一关。\n每关球更快、挡板更短、砖排更多；第 4 关起（困难第 3 关）出现需要打 2 次的钢砖。", "rule.tetris": "←→ 移动，↑ 旋转，↓ 加速下落，空格直落；消行得分并提速。\n普通第 3 级、困难第 2 级起，每升一级底部会加入 1 行带洞的垃圾行。", "rule.memory": "点击卡片翻开，找到两张相同图案即可配对，步数越少越好。\n难度决定牌数：3×2 / 4×3 / 4×5；越难翻错后盖回越快。", "rule.shooter": "自动开火；←→ 或 A/D 移动战机，别让敌机飞过底线。\n第 3 级起敌机会曲线飞行，第 6 级起会发射子弹。", "rule.gomoku": "点击棋盘交叉点落黑子，先连成五子获胜。\n简单 9×9 / 普通 11×11 / 困难 13×13；AI 为本地 α-β 搜索，困难档 6 层。", "rule.flappy": "按空格或点击画布起飞，穿过水管得分，撞到管子/地面/顶部结束。\n每过 5 分升一级，缝隙变窄、速度变快；困难 10 分后水管会上下摆动。", "rule.sudoku": "点空格子，再按键盘 1–9 填数字；每行、每列、每个宫不能重复。\n简单 4×4 / 普通 6×6 / 困难 9×9（挖 50 空，保证唯一解）；填满且无冲突即过关。", "rule.sokoban": "方向键 / WASD 移动，把箱子推到橙色目标点；所有箱子归位过关。\n每档 6 个手工关卡，之后进入随机生成的无尽模式；重开 = 当前关重开。", "rule.puzzle": "点击空格相邻的方块（或方向键）滑动，把数字按顺序还原，空格留在最后。\n简单 3×3 / 普通 4×4 / 困难 5×5；点「重开」重新打乱本关。", "rule.word": "看顶部提示，从下方字块中选出组成成语/单词的字，依次填入 4 个槽位。\n中文为四字成语，英文为 4 字母单词；难度决定干扰字块 2/4/6 个；点已填槽位可取回。", "rule.hg": "顶部文章里橙色的字是本关目标，点下方两个字块合成它；拼对后字变绿，全部完成过关。\n困难档有少数三部件字；英文模式改为点字母拼出橙色单词（3–7 个字母）。\n拼错只会抖动清空，不扣分不限时；右上角「提示」每关 1–2 次，会高亮一组正确字块。", "soko.endless": "手工关卡全部完成！进入随机无尽模式", "soko.endlesshud": "无尽第 {n} 关 · 步数 {s}", "set.mouseHide": "鼠标移出窗口自动隐藏", "set.mouseDelay": "移出后延迟", "set.secUnit": "秒"}, "en": {"game.snake": "Snake", "game.g2048": "2048", "game.mine": "Minesweeper", "game.brick": "Breakout", "game.tetris": "Tetris", "game.memory": "Memory Match", "game.shooter": "Sky Shooter", "game.gomoku": "Gomoku (vs AI)", "game.flappy": "Flappy Bird", "game.sudoku": "Sudoku", "ui.score": "Score", "ui.best": "Best", "state.ready": "Ready", "state.playing": "Playing", "state.paused": "Paused", "state.over": "Game Over", "btn.start": "Start", "btn.pause": "Pause", "btn.resume": "Resume", "btn.again": "Play Again", "lang.btn": "中文", "tip.first": "First time? Press Alt+T to hide / show", "tip.ready": "Press Start to play - hints below", "hint.snake": "WASD / Arrows turn", "hint.g2048": "WASD / Arrows merge", "hint.mine": "Left-click dig · Right-click flag", "hint.brick": "Mouse paddle · Click launch", "hint.tetris": "Left/Right move · Up rotate · Down drop", "hint.memory": "Click cards · Match pairs", "hint.shooter": "Left/Right or A D move", "hint.gomoku": "Click to place · You are black", "hint.flappy": "Space / Click flap", "hint.sudoku": "Click cell + number keys 1-9", "r.snake": "Press Start or arrow keys", "r.g2048": "Press Start or arrow keys to merge", "r.mine": "Left-click dig · Right-click flag (first click safe)", "r.brick": "Press Start or click the board to launch", "r.tetris": "Press Start or arrow keys to play", "r.memory": "Click cards to find matching pairs", "r.shooter": "Press Start - auto fire, Left/Right move", "r.gomoku": "Click the board to place black; five wins", "r.flappy": "Press Start, Space or click to flap", "r.sudoku": "Fill blanks; no repeats in any row, column or box", "p.snake": "WASD/Arrows turn, Space pauses", "p.g2048": "Arrows/WASD merge tiles, reach 2048", "p.mine": "Left-click dig (first safe) · Right-click flag", "p.brick": "Click to launch, move paddle with mouse", "p.tetris": "Left/Right move · Up rotate · Down drop · Space pause", "p.memory": "Click cards to match pairs", "p.shooter": "Auto-fire, Left/Right or A/D to move", "p.gomoku": "Click the board to place a stone", "p.flappy": "Space/click to flap through pipes", "p.sudoku": "Click a blank cell, then press number keys (4x4 / 6x6 / 9x9)", "msg.paused": "Paused · R to restart", "msg.resume": "Resuming", "snake.wall": "Hit the wall! Score {s}", "snake.self": "Bit yourself! Score {s}", "g2048.win": "🎉 2048! Keep going for a higher score", "g2048.over": "No moves left! Final score {s}{done}", "g2048.done": " (2048 reached)", "g2048.keep": "2048 reached - keep going!", "g2048.move": "Arrows/WASD to merge", "mine.boom": "Boom! You opened {n} cells", "mine.clear": "Cleared! {n} cells in {m} moves", "mine.prog": "Level {lv} · Opened {n} / {total} · right-click to flag", "mine.flag": "Flags {f} / {m} · left-click to dig", "brick.hud": "Lives {l} · Level {lv} · Score {s}", "brick.launch": "Click to launch", "brick.level": "Level {lv}! More bricks / faster ball / shorter paddle", "brick.lost": "Ball lost! Final score {s} (level {lv})", "brick.life": "Lost a ball, {l} lives left. Click to launch", "brick.go": "Ball launched! Move the paddle with your mouse", "tetris.over": "Stack reached the top! Score {s}", "mem.done": "All matched! {m} moves", "sh.score": "Score {s}", "sh.over": "Overrun! Score {s}", "gm.aiwin": "AI got five in a row. Try again", "gm.turn": "Your turn", "gm.win": "Five in a row! You win 🎉", "gm.thinking": "AI thinking…", "gm.youblack": "You are black · click to place", "gm.aithink": "AI thinking…", "fl.score": "Score {s}", "fl.over": "Crashed! Score {s}", "fl.pipe": "Hit a pipe! Score {s}", "su.hint": "No repeats per row / col / box", "su.bad": "Conflict! Try another number", "su.done": "Puzzle {lv} solved! 🎉 {s} entries", "up.new": "New version v{v}{note}", "up.now": "Update now", "up.downloading": "Downloading update…", "up.installing": "Installing…", "up.done": "Updated, restarting…", "up.fail": "Update failed: ", "up.retry": "Retry", "brick.msg": "Click the board to launch, mouse controls paddle", "btn.restart": "Restart", "up.found": "New version available", "up.later": "Later", "up.progress": "Downloading and installing…", "up.failmsg": "Update failed, please try again later", "up.noNotes": "Bug fixes and improvements", "game.sokoban": "Sokoban", "game.puzzle": "Sliding Puzzle", "hint.sokoban": "WASD / Arrows move & push boxes", "hint.puzzle": "Click a tile or use arrow keys", "r.sokoban": "Push every box onto a target", "r.puzzle": "Swap tiles into order 1 to last using clicks or arrows", "p.sokoban": "WASD/Arrows move; push boxes onto targets", "p.puzzle": "Click tiles or use arrows; bigger boards on harder levels", "soko.win": "Level {n} solved!", "soko.done": "All boxes on target. You win! 🎉", "soko.steps": "Level {n} / {total} · Moves {s}", "puz.win": "Solved! {m} moves", "puz.steps": "Moves {m}", "hint.common": "<b>Alt+T Hide/Show</b> · Space pause · R restart", "hint.common.flappy": "<b>Alt+T Hide/Show</b> · R restart", "diff.easy": "Easy", "diff.normal": "Normal", "diff.hard": "Hard", "level.n": "Lv.{n}", "mine.next": "Level {lv} cleared! More mines next 🎉", "memory.win": "Round {lv} cleared! {m} moves", "memory.hud": "Round {r} · {m} moves", "gm.draw": "Draw! Board is full", "brick.retry": "Restarting level {lv}", "soko.retry": "Restarting level {n}", "game.word": "Word Builder", "hint.word": "Tap tiles to fill the slots", "r.word": "Read the clue and build the 4-letter word", "p.word": "Tap tiles to fill slots; tap a slot to take it back", "wb.done": "Correct!", "wb.bad": "Wrong order, try again", "wb.level": "Puzzle {n}", "game.hg": "Character Merge", "hint.hg": "Tap letter tiles to spell the words", "r.hg": "Merge the orange characters in the passage using the tiles below", "p.hg": "Tap tiles to build the orange target", "hg.level": "Lv.{n}", "hg.hintbtn": "Hint {n}", "hg.empty": "Tap two tiles to merge a character", "hg.emptyEn": "Tap letters to spell an orange word", "hg.done": "Made “{c}”!", "hg.bad": "Not a target here", "hg.need": "Need one more part", "hg.hint": "Hint: highlighted a set of tiles", "hg.hintNone": "No hints left", "hg.win": "Level {n} cleared! Next...", "hg.typing": "Word: {w}", "hg.enlabel": "Word Hunt", "snake.rock": "Hit a rock! Score {s}", "soko.round": "Round {n} complete! Shuffled again", "snake.rocktip": "Rocks appeared! Avoid them", "tetris.gab": "Garbage row added!", "sh.hit": "Hit! {l} lives left", "more.btn": "All games", "more.title": "All Games", "more.note": "Click a game to play; click ☆ to pin it to the top dock (up to 7).", "set.title": "Settings", "set.panic": "Panic key (hide/show)", "set.panicNote": "Press to hide the whole window and auto-pause; press again to show. Tray icon is the fallback.", "set.panicOk": "Panic key changed to", "set.panicFail": "Failed (maybe in use): ", "set.top": "Always on top", "set.min": "Start minimized to tray", "set.opacity": "Window opacity", "set.theme": "Theme", "set.themeAuto": "System", "set.themeLight": "Light", "set.themeDark": "Dark", "set.stealth": "Auto-pauses and fades when unfocused or hidden. Optional mouse-leave auto-hide with adjustable delay (default 0.6s); the game pauses before hiding.", "help.title": "How to play", "help.foot": "Space pause/resume · R restart level · Esc hide window", "pause.tip": "Space to resume · R to restart level", "rule.snake": "Arrow keys / WASD to turn; eat to score and speed up.\nHard spawns a rock every 50 points; hitting a wall, yourself or a rock ends the run.", "rule.g2048": "Arrow keys / WASD to slide and merge equal tiles; aim for 2048 and beyond.\nHard spawns 4s more often and adds an extra tile every 8 valid moves.", "rule.mine": "Left-click to dig, right-click to flag; numbers count mines in the 8 neighbours.\nFirst click is safe (Hard protects only that cell). Clear the board to advance: 9×9 → 11×11 → 12×12 with rising mine density.", "rule.brick": "Move the paddle with the mouse, click the board to launch; clear all bricks to advance.\nEach level is faster, with a shorter paddle and more rows; from Lv4 (Hard Lv3) steel bricks need 2 hits.", "rule.tetris": "Left/Right move, Up rotate, Down soft drop, Space hard drop; clearing lines scores and speeds up.\nNormal gets garbage rows from Lv3, Hard from Lv2 — one row with holes per level-up.", "rule.memory": "Click cards to flip; matching pairs stay open. Fewer moves is better.\nEasy 3×2 / Normal 4×3 / Hard 4×5; harder tiers hide mismatches sooner.", "rule.shooter": "Auto-fire; move with Left/Right or A/D. Do not let enemies cross the bottom.\nFrom Lv3 enemies weave; from Lv6 they shoot back.", "rule.gomoku": "Click an intersection to place a black stone; first to five in a row wins.\nEasy 9×9 / Normal 11×11 / Hard 13×13; local α-β search AI, Hard searches 6 plies.", "rule.flappy": "Press Space or click to flap through the pipes; hitting a pipe, ground or ceiling ends the run.\nEvery 5 points raises the level (narrower gap, faster pipes); Hard pipes sway after 10 points.", "rule.sudoku": "Click a blank cell, then press 1–9. No repeats in any row, column or box.\nEasy 4×4 / Normal 6×6 / Hard 9×9 (50 blanks, unique solution). Fill the board without conflicts to clear it.", "rule.sokoban": "Move with arrows / WASD and push every box onto an orange goal. All boxes placed clears the level.\n6 handcrafted levels per difficulty, then endless randomly generated levels; Restart retries the current level.", "rule.puzzle": "Click a tile next to the blank (or use arrow keys) to slide it; restore numbers in order with the blank last.\nEasy 3×3 / Normal 4×4 / Hard 5×5; Restart reshuffles this level.", "rule.word": "Read the clue, tap tiles to fill the 4 slots in order.\nChinese mode builds 4-character idioms, English builds 4-letter words; difficulty adds 2/4/6 decoy tiles; tap a filled slot to take a tile back.", "rule.hg": "Orange characters in the passage are this level's targets. Tap two tiles below to merge a target — solved characters turn green; solve all to clear the level.\nHard has a few 3-part targets. English mode switches to letter tiles: spell the orange words (3–7 letters).\nWrong picks only shake and clear — no score or life penalty; the Hint button (1–2 per level) glows a correct set of tiles.", "soko.endless": "All handcrafted levels cleared! Endless random mode starts", "soko.endlesshud": "Endless {n} · Moves {s}", "set.mouseHide": "Auto-hide on mouse leave", "set.mouseDelay": "Delay after leaving", "set.secUnit": "s"}};
+/* ---------- v1.9.0 new games i18n ---------- */
+(function(){
+  var zh={
+    "game.code":"数字密码","game.bottle":"瓶瓶记忆",
+    "hint.code":"点数字键输入 · Enter 提交","hint.bottle":"点两瓶交换位置 · 摆好点确认",
+    "r.code":"看历史里的 A/B 提示，推出 4 位密码","r.bottle":"点「开始」记住下方瓶子，再调整上方与之一致",
+    "p.code":"输入 4 位数字，看 A/B 提示推理密码","p.bottle":"记住下方瓶子顺序…",
+    "rule.code":"系统生成 4 位数字密码，你每次输入 4 位猜一次。\n反馈：A = 位置和数字都对；B = 数字对但位置不对（例：密码 1234，猜 3344 → 1A1B；猜 1243 → 2A2B）。\n猜中 4A0B 过关进入下一关；机会用完本局结束。简单 0–5 不重复 · 6 次机会；普通 0–9 不重复 · 8 次；困难 0–9 可重复 · 9 次。\n每关得分 = 基础分 − 20×(已猜次数−1)，最低 50，累计计分；最高分按难度分开记录。\n历史超过 5 条后可用滚轮、↑↓ 键或拖动滚动查看。",
+    "rule.bottle":"下方 N 个瓶子会展示一小会儿（细进度条走完即盖住），记住它们的顺序。\n盖住后，上方出现同样颜色、顺序打乱的瓶子：点第一瓶再点第二瓶即可交换，摆好后点「确认」。\n全对过关；不对扣 1 条命并亮出正确答案。简单 4 瓶 / 5 命；普通 4→5 瓶 / 3 命；困难 5→6 瓶 / 2 命，关数越高展示越快。\n过关得分 = 瓶数×20 + 省步奖励（少于 n−1 次交换，每少一次 +10），累计计分。",
+    "code.tip":"还剩 {left} 次机会 · 输入 4 位数字",
+    "code.dup":"这个数字已经用过了",
+    "code.need4":"需要 4 位数字",
+    "code.tried":"这组已经猜过了",
+    "code.level":"第 {n} 关","code.left":"剩 {n} 次",
+    "code.legend":"A 数字和位置都对 · B 数字对但位置不对",
+    "code.empty":"输入 4 位数字，用 A / B 推出密码",
+    "code.fb":"{a}A {b}B · 还剩 {left} 次",
+    "code.win":"密码正确！+{pts} 分",
+    "code.fail":"机会用尽，密码是 {ans}",
+    "bottle.level":"第 {n} 关",
+    "bottle.arrange":"点两瓶交换 · 摆好点「确认」",
+    "bottle.confirm":"确认",
+    "bottle.win":"全部对上！+{pts} 分",
+    "bottle.miss":"位置不对 · 剩 {left} 条命",
+    "bottle.last":"位置不对 · 正确答案如下",
+    "bottle.over":"生命用尽 · 止步第 {lv} 关"
+  };
+  var en={
+    "game.code":"Number Code","game.bottle":"Bottle Memory",
+    "hint.code":"Tap digits · Enter to submit","hint.bottle":"Tap two bottles to swap · tap ✓ to check",
+    "r.code":"Use the A/B clues to crack the 4-digit code","r.bottle":"Press Start, memorize the bottom row, then match the top row",
+    "p.code":"Type 4 digits and use the A/B clues","p.bottle":"Memorize the bottom row…",
+    "rule.code":"A 4-digit secret code is generated; you get one 4-digit guess at a time.\nFeedback: A = right digit in the right spot; B = right digit in the wrong spot (e.g. secret 1234, guess 3344 → 1A1B; guess 1243 → 2A2B).\nCrack it (4A0B) to clear the level and get a new code; run out of tries and the run ends. Easy: 0–5, no repeats, 6 tries · Normal: 0–9, no repeats, 8 tries · Hard: 0–9, repeats allowed, 9 tries.\nScore per level = base − 20 × (guesses used − 1), minimum 50, accumulating across levels; best per difficulty.\nAfter 5 guesses, scroll the history with the mouse wheel, ↑/↓ keys, or drag.",
+    "rule.bottle":"The N bottles on the bottom shelf are shown briefly (a thin progress bar runs out, then a cover drops). Memorize their order.\nOnce covered, the same bottles appear on the top row shuffled: tap one bottle, then another, to swap them — then tap Check.\nAll matching clears the level; a miss costs 1 life and reveals the answer. Easy: 4 bottles, 5 lives · Normal: 4→5 bottles, 3 lives · Hard: 5→6 bottles, 2 lives; higher levels peek for less time.\nScore = bottles × 20 + swap bonus (+10 per swap saved under n−1), accumulating across levels.",
+    "code.tip":"{left} tries left · enter 4 digits",
+    "code.dup":"Digit already used",
+    "code.need4":"Enter all 4 digits",
+    "code.tried":"Already guessed that",
+    "code.level":"Level {n}","code.left":"{n} left",
+    "code.legend":"A digit & spot right · B digit right, spot wrong",
+    "code.empty":"Enter 4 digits and crack the code with A / B",
+    "code.fb":"{a}A {b}B · {left} tries left",
+    "code.win":"Cracked! +{pts} pts",
+    "code.fail":"Out of tries — the code was {ans}",
+    "bottle.level":"Level {n}",
+    "bottle.arrange":"Tap two bottles to swap · tap ✓ to Check",
+    "bottle.confirm":"Check",
+    "bottle.win":"All matched! +{pts} pts",
+    "bottle.miss":"Not quite · {left} lives left",
+    "bottle.last":"Missed — here's the answer",
+    "bottle.over":"No lives left · stopped at level {lv}"
+  };
+  for(var k in zh) I18N.zh[k]=zh[k];
+  for(var k2 in en) I18N.en[k2]=en[k2];
+})();
 var LANG='zh';
 try{ LANG = localStorage.getItem('memo_lang') || ((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'); if(LANG!=='zh'&&LANG!=='en') LANG='zh'; }catch(e){}
 function t(k,vars){ var s=((I18N[LANG]&&I18N[LANG][k])||I18N.zh[k]||k); if(vars){ for(var p in vars){ s=s.split('{'+p+'}').join(vars[p]); } } return s; }
@@ -292,6 +350,8 @@ function redrawGame(){
   else if(game==='puzzle') pzDraw();
   else if(game==='word') wbDraw();
   else if(game==='hg') hgDraw();
+  else if(game==='code') drawCode();
+  else if(game==='bottle') drawBottle();
 }
 function applyTheme(){
   var dark=currentDark();
@@ -2208,6 +2268,555 @@ cv.addEventListener('click',function(e){
   }
 });
 
+/* ---------- 数字密码（4 位猜密码 · A 位置对 / B 数字对位置错） ---------- */
+var CODE={secret:[],input:[],guesses:[],level:1,left:8,max:8,phase:'ready',pts:0,t0:0,scroll:0,wheelAcc:0};
+function codeCfg(){ var df=getDiff('code'); if(df==='easy') return {maxDigits:6,rep:false,tries:6,base:250}; if(df==='hard') return {maxDigits:10,rep:true,tries:9,base:450}; return {maxDigits:10,rep:false,tries:8,base:350}; }
+function codeSecret(){
+  var c=codeCfg(), out=[], pool=[];
+  for(var i=0;i<c.maxDigits;i++) pool.push(i);
+  if(c.rep){ for(var k=0;k<4;k++) out.push(pool[(Math.random()*pool.length)|0]); return out; }
+  for(var n=0;n<4;n++){ var idx=(Math.random()*pool.length)|0; out.push(pool.splice(idx,1)[0]); }
+  return out;
+}
+function codeReset(){
+  var c=codeCfg();
+  CODE.secret=[]; CODE.input=[]; CODE.guesses=[]; CODE.level=1; CODE.left=c.tries; CODE.max=c.tries; CODE.phase='ready'; CODE.pts=0; CODE.t0=0; CODE.scroll=0; CODE.wheelAcc=0;
+}
+function codeNewRound(){
+  var c=codeCfg();
+  CODE.secret=codeSecret(); CODE.input=[]; CODE.guesses=[]; CODE.left=c.tries; CODE.max=c.tries; CODE.phase='input'; CODE.pts=0; CODE.t0=0; CODE.scroll=0; CODE.wheelAcc=0;
+}
+function codeStart(){
+  CODE.level=1;
+  codeNewRound();
+  setMsg(t('p.code')+' · '+t('code.level',{n:1}));
+  setHud(); drawCode();
+}
+function codeRestart(){
+  if(CODE.phase==='ready'||CODE.phase==='over'||!CODE.secret.length){ CODE.level=1; score=0; scoreEl.textContent='0'; }
+  codeNewRound(); loopRef=null;
+  setMsg(t('p.code')+' · '+t('code.level',{n:CODE.level}));
+  setHud(); drawCode();
+}
+function codeFeedback(g,s){
+  var a=0,b=0,used={},i;
+  for(i=0;i<4;i++){ if(g[i]===s[i]){ a++; } else { used[s[i]]=(used[s[i]]||0)+1; } }
+  for(i=0;i<4;i++){ if(g[i]!==s[i] && used[g[i]]>0){ b++; used[g[i]]--; } }
+  return {a:a,b:b};
+}
+function codeInput(d){
+  if(game!=='code'||!running||paused||CODE.phase!=='input') return;
+  if(CODE.input.length>=4) return;
+  var c=codeCfg();
+  if(!c.rep && CODE.input.indexOf(d)>=0){ setMsg(t('code.dup')); return; }
+  CODE.input.push(d);
+  setMsg(t('code.tip',{left:CODE.left}));
+  drawCode();
+}
+function codeBack(){ if(game!=='code'||!running||paused||CODE.phase!=='input') return; if(CODE.input.length){ CODE.input.pop(); drawCode(); } }
+function codeSubmit(){
+  if(game!=='code'||!running||paused||CODE.phase!=='input') return;
+  if(CODE.input.length<4){ setMsg(t('code.need4')); return; }
+  var g=CODE.input.slice(), gs=g.join('');
+  for(var i=0;i<CODE.guesses.length;i++){ if(CODE.guesses[i].s===gs){ CODE.input=[]; drawCode(); setMsg(t('code.tried')); return; } }
+  var fb=codeFeedback(g,CODE.secret);
+  CODE.guesses.push({d:g.slice(),s:gs,a:fb.a,b:fb.b});
+  CODE.left--;
+  CODE.input=[];
+  CODE.scroll=0; CODE.wheelAcc=0;
+  if(fb.a===4){
+    var c=codeCfg();
+    var pts=Math.max(50, c.base-20*(CODE.guesses.length-1));
+    score+=pts; setBest(score); setHud();
+    CODE.pts=pts; CODE.phase='win'; CODE.t0=performance.now();
+    setMsg(t('code.win',{pts:pts}));
+    drawCode();
+    loopRef=codeLoop; cancelAnimationFrame(raf); raf=requestAnimationFrame(codeLoop);
+    return;
+  }
+  if(CODE.left<=0){
+    CODE.phase='fail';
+    drawCode();
+    gameOver(t('code.fail',{ans:CODE.secret.join('')}));
+    return;
+  }
+  setMsg(t('code.fb',{a:fb.a,b:fb.b,left:CODE.left}));
+  drawCode(); setHud();
+}
+function codeLoop(now){
+  if(!running||paused||game!=='code') return;
+  if(CODE.phase==='win'){
+    if(now-CODE.t0<700){ drawCode(); raf=requestAnimationFrame(codeLoop); return; }
+    CODE.level++;
+    codeNewRound();
+    setMsg(t('p.code')+' · '+t('code.level',{n:CODE.level}));
+    drawCode(); setHud();
+    loopRef=null; return;
+  }
+  loopRef=null;
+}
+function codeKeyRect(i){
+  var keys=['1','2','3','4','5','6','7','8','9','back','0','ok'];
+  var col=i%3,row=(i/3)|0,w=72,h=25,gx=8,gy=4,bx=64,by=230;
+  return {k:keys[i],x:bx+col*(w+gx),y:by+row*(h+gy),w:w,h:h};
+}
+function codeScrollMax(){ return Math.max(0,CODE.guesses.length-5); }
+function codeScrollBy(d){
+  if(game!=='code') return;
+  var m=codeScrollMax(), ns=Math.max(0,Math.min(m,CODE.scroll+d));
+  if(ns!==CODE.scroll){ CODE.scroll=ns; drawCode(); }
+}
+function codeScrollTo(top){
+  if(game!=='code') return;
+  CODE.scroll=top?codeScrollMax():0;
+  drawCode();
+}
+function drawCode(){
+  if(game!=='code') return;
+  var dark=(document.documentElement.getAttribute('data-theme')==='dark');
+  var muted=dark?'#94a3b8':'#6b7280';
+  ctx.fillStyle=PAL.bg; ctx.fillRect(0,0,360,360);
+  ctx.textBaseline='middle';
+  ctx.font='bold 12px "Microsoft YaHei",sans-serif'; ctx.fillStyle=muted;
+  ctx.textAlign='left'; ctx.fillText(t('code.level',{n:CODE.level}), 14, 20);
+  ctx.textAlign='right'; ctx.fillText(t('code.left',{n:CODE.left}), 346, 20);
+  var sx=76, sy=38, sw=46, sh=46, gap=8;
+  var showDigits=(CODE.phase==='fail')?CODE.secret:CODE.input;
+  for(var i=0;i<4;i++){
+    var x=sx+i*(sw+gap);
+    var active=(CODE.phase==='input' && i===CODE.input.length);
+    ctx.fillStyle=dark?'rgba(255,255,255,.05)':'rgba(15,23,42,.035)';
+    ctx.beginPath(); ctx.roundRect(x,sy,sw,sh,11); ctx.fill();
+    ctx.lineWidth=active?2:1.2;
+    ctx.strokeStyle=active?'#f97316':(CODE.phase==='win'?'#16a34a':(CODE.phase==='fail'?'#dc2626':(dark?'rgba(255,255,255,.14)':'rgba(15,23,42,.12)')));
+    ctx.stroke();
+    if(i<showDigits.length){
+      ctx.fillStyle=CODE.phase==='fail'?'#dc2626':PAL.ink;
+      ctx.font='bold 26px "Segoe UI",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(String(showDigits[i]), x+sw/2, sy+sh/2+1);
+    } else if(active){
+      ctx.fillStyle='#f97316'; ctx.fillRect(x+sw/2-1, sy+sh/2-9, 2, 18);
+    }
+  }
+  ctx.font='11px "Microsoft YaHei",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle=muted;
+  ctx.fillText(t('code.legend'), 180, 99);
+  var total=CODE.guesses.length;
+  var maxScroll=Math.max(0,total-5);
+  if(CODE.scroll>maxScroll) CODE.scroll=maxScroll;
+  if(CODE.scroll<0) CODE.scroll=0;
+  if(!total){
+    ctx.font='12px "Microsoft YaHei",sans-serif'; ctx.fillStyle=muted; ctx.globalAlpha=.7;
+    ctx.fillText(t('code.empty'), 180, 160); ctx.globalAlpha=1;
+  }
+  var start=Math.max(0,total-5-CODE.scroll);
+  var visible=CODE.guesses.slice(start,start+5);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(30,107,300,120); ctx.clip();
+  for(var h=0;h<visible.length;h++){
+    var row=visible[h], y=112+h*22;
+    for(var k=0;k<4;k++){
+      var bx=44+k*26;
+      ctx.fillStyle=dark?'rgba(255,255,255,.07)':'rgba(15,23,42,.06)';
+      ctx.beginPath(); ctx.roundRect(bx,y,23,19,6); ctx.fill();
+      ctx.fillStyle=PAL.ink; ctx.font='bold 13px "Segoe UI",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(String(row.d[k]), bx+11.5, y+10);
+    }
+    var bx2=160, bw=92, bh=19;
+    ctx.fillStyle=dark?'rgba(255,255,255,.05)':'rgba(15,23,42,.04)';
+    ctx.beginPath(); ctx.roundRect(bx2,y,bw,bh,6); ctx.fill();
+    ctx.textAlign='left'; ctx.font='bold 12.5px "Segoe UI",sans-serif'; ctx.textBaseline='middle';
+    ctx.fillStyle=row.a>0?'#16a34a':muted; ctx.fillText(row.a+'A', bx2+11, y+10);
+    ctx.fillStyle=muted; ctx.fillText('·', bx2+35, y+10);
+    ctx.fillStyle=row.b>0?'#ea580c':muted; ctx.fillText(row.b+'B', bx2+47, y+10);
+  }
+  ctx.restore();
+  if(total>5){
+    var fg=dark?'17,24,39':'253,250,243';
+    if(CODE.scroll<maxScroll){
+      var gtop=ctx.createLinearGradient(0,107,0,117);
+      gtop.addColorStop(0,'rgba('+fg+',1)'); gtop.addColorStop(1,'rgba('+fg+',0)');
+      ctx.fillStyle=gtop; ctx.fillRect(30,107,300,10);
+    }
+    if(CODE.scroll>0){
+      var gbot=ctx.createLinearGradient(0,217,0,227);
+      gbot.addColorStop(0,'rgba('+fg+',0)'); gbot.addColorStop(1,'rgba('+fg+',1)');
+      ctx.fillStyle=gbot; ctx.fillRect(30,217,300,10);
+    }
+    var sbx=342, sby=112, sbw=3, sbh=110;
+    ctx.fillStyle=dark?'rgba(255,255,255,.08)':'rgba(15,23,42,.07)';
+    ctx.beginPath(); ctx.roundRect(sbx,sby,sbw,sbh,2); ctx.fill();
+    var thumbH=Math.max(18,sbh*5/total);
+    var thumbY=sby+(sbh-thumbH)*(maxScroll?start/maxScroll:0);
+    ctx.fillStyle=dark?'rgba(148,163,184,.65)':'rgba(100,116,139,.55)';
+    ctx.beginPath(); ctx.roundRect(sbx,thumbY,sbw,thumbH,2); ctx.fill();
+  }
+  for(var ki=0;ki<12;ki++){
+    var kr=codeKeyRect(ki), ok=(kr.k==='ok'), bk=(kr.k==='back');
+    ctx.fillStyle=ok?'rgba(249,115,22,.94)':(dark?'rgba(255,255,255,.07)':'rgba(15,23,42,.055)');
+    ctx.beginPath(); ctx.roundRect(kr.x,kr.y,kr.w,kr.h,8); ctx.fill();
+    if(!ok){ ctx.lineWidth=1; ctx.strokeStyle=dark?'rgba(255,255,255,.10)':'rgba(15,23,42,.09)'; ctx.stroke(); }
+    ctx.fillStyle=ok?'#fff':PAL.ink;
+    ctx.font=bk?'bold 13px "Segoe UI Symbol","Microsoft YaHei",sans-serif':'bold 14px "Segoe UI",sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(kr.k==='back'?'⌫':(kr.k==='ok'?'✓':kr.k), kr.x+kr.w/2, kr.y+kr.h/2+1);
+  }
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+}
+cv.addEventListener('click',function(e){
+  if(game!=='code'||paused) return;
+  if(!running){ if(runState!=='over') startGame(); return; }
+  if(CODE.phase!=='input') return;
+  var rect=cv.getBoundingClientRect();
+  var x=(e.clientX-rect.left)*(360/rect.width), y=(e.clientY-rect.top)*(360/rect.height);
+  for(var i=0;i<12;i++){
+    var kr=codeKeyRect(i);
+    if(x>=kr.x&&x<=kr.x+kr.w&&y>=kr.y&&y<=kr.y+kr.h){
+      if(kr.k==='ok') codeSubmit();
+      else if(kr.k==='back') codeBack();
+      else codeInput(parseInt(kr.k,10));
+      return;
+    }
+  }
+});
+cv.addEventListener('wheel',function(e){
+  if(game!=='code'||!running||paused) return;
+  if(CODE.guesses.length<=5) return;
+  e.preventDefault();
+  var rows=(e.deltaMode===1)?e.deltaY:(e.deltaMode===2?e.deltaY*5:e.deltaY/100);
+  CODE.wheelAcc+=rows;
+  var step=CODE.wheelAcc>0?Math.floor(CODE.wheelAcc):Math.ceil(CODE.wheelAcc);
+  if(step){ CODE.wheelAcc-=step; codeScrollBy(-step); }
+},{passive:false});
+var codeTouch=null;
+cv.addEventListener('touchstart',function(e){
+  if(game!=='code'||!running||paused||CODE.guesses.length<=5) return;
+  var t0=e.touches[0]; if(!t0) return;
+  var rect=cv.getBoundingClientRect();
+  var y=(t0.clientY-rect.top)*(360/rect.height);
+  if(y>=105&&y<=226) codeTouch={y:y,scroll:CODE.scroll};
+},{passive:true});
+cv.addEventListener('touchmove',function(e){
+  if(!codeTouch||game!=='code') return;
+  var t0=e.touches[0]; if(!t0) return;
+  if(e.cancelable) e.preventDefault();
+  var rect=cv.getBoundingClientRect();
+  var y=(t0.clientY-rect.top)*(360/rect.height);
+  var step=Math.round((y-codeTouch.y)/22);
+  var ns=Math.max(0,Math.min(codeScrollMax(),codeTouch.scroll+step));
+  if(ns!==CODE.scroll){ CODE.scroll=ns; drawCode(); }
+},{passive:false});
+cv.addEventListener('touchend',function(){ codeTouch=null; });
+cv.addEventListener('touchcancel',function(){ codeTouch=null; });
+
+/* ---------- 瓶瓶记忆（看下方瓶子顺序 → 盖住 → 调整上方对应） ---------- */
+var BOT={n:4,answer:[],top:[],sel:-1,phase:'ready',level:1,lives:0,maxLives:0,peekMs:1500,peekStart:0,coverT0:0,checkT0:0,winT0:0,missT0:0,anim:null,swaps:0,wrong:null,pts:0,restartPeek:false,pausedAt:0};
+var BOT_COLORS=[
+  {c1:'#f08a8a',c2:'#d9534f'},
+  {c1:'#f7b267',c2:'#e8882d'},
+  {c1:'#f0cf6b',c2:'#d1a52f'},
+  {c1:'#7fd1a8',c2:'#3fa97a'},
+  {c1:'#7fb6ee',c2:'#3f82cc'},
+  {c1:'#b79ae8',c2:'#8a64cf'}
+];
+function bottleCfg(){
+  var df=getDiff('bottle');
+  if(df==='easy') return {lives:5,baseN:4,peek:2000,decEvery:5,minPeek:1300,switchAt:0,switchN:0};
+  if(df==='hard') return {lives:2,baseN:5,peek:1100,decEvery:3,minPeek:600,switchAt:4,switchN:6};
+  return {lives:3,baseN:4,peek:1500,decEvery:4,minPeek:900,switchAt:5,switchN:5};
+}
+function bottleLevelCfg(level){
+  var c=bottleCfg();
+  var n=(c.switchAt&&level>=c.switchAt)?c.switchN:c.baseN;
+  var peek=Math.max(c.minPeek, c.peek-Math.floor((level-1)/c.decEvery)*100);
+  return {n:n,peek:peek};
+}
+function bottleLayout(n){
+  var w=n<=4?52:(n===5?46:40), gap=n<=4?18:(n===5?14:11);
+  var total=n*w+(n-1)*gap;
+  return {w:w,gap:gap,x0:Math.floor((360-total)/2),yTop:44,yBot:202,h:70};
+}
+function bottleShuffleArr(a){
+  a=a.slice();
+  for(var i=a.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var tt=a[i]; a[i]=a[j]; a[j]=tt; }
+  return a;
+}
+function bottlePerm(n){ var a=[]; for(var i=0;i<n;i++) a.push(i); return bottleShuffleArr(a); }
+function bottleMismatch(a,b){ var c=0; for(var i=0;i<a.length;i++) if(a[i]!==b[i]) c++; return c; }
+function bottleMakeTop(ans){
+  for(var tr=0;tr<20;tr++){ var t=bottleShuffleArr(ans); if(bottleMismatch(t,ans)>=2) return t; }
+  var t2=bottleShuffleArr(ans);
+  if(t2.length>1 && bottleMismatch(t2,ans)<2){ var tmp=t2[0]; t2[0]=t2[1]; t2[1]=tmp; }
+  return t2;
+}
+function bottleReset(){
+  var cfg=bottleCfg(), lc=bottleLevelCfg(1);
+  BOT.level=1; BOT.n=lc.n; BOT.peekMs=lc.peek; BOT.lives=cfg.lives; BOT.maxLives=cfg.lives;
+  BOT.answer=bottlePerm(lc.n); BOT.top=bottlePerm(lc.n);
+  BOT.sel=-1; BOT.anim=null; BOT.wrong=null; BOT.swaps=0; BOT.pts=0; BOT.restartPeek=false; BOT.pausedAt=0;
+  BOT.phase='ready';
+}
+function bottlePrepare(level){
+  var lc=bottleLevelCfg(level);
+  BOT.level=level; BOT.n=lc.n; BOT.peekMs=lc.peek;
+  BOT.answer=bottlePerm(lc.n); BOT.top=bottleMakeTop(BOT.answer);
+  BOT.sel=-1; BOT.anim=null; BOT.wrong=null; BOT.swaps=0; BOT.restartPeek=false;
+}
+function bottleStart(){
+  var cfg=bottleCfg();
+  BOT.lives=cfg.lives; BOT.maxLives=cfg.lives; BOT.pausedAt=0;
+  bottlePrepare(1);
+  BOT.phase='peek'; BOT.peekStart=performance.now(); BOT.coverT0=0;
+  loopRef=bottleLoop; cancelAnimationFrame(raf); raf=requestAnimationFrame(bottleLoop);
+  setMsg(t('p.bottle')+' · '+t('bottle.level',{n:1}));
+  setHud(); drawBottle();
+}
+function bottleRestartLevel(){
+  var cfg=bottleCfg();
+  if(BOT.phase==='ready'||BOT.phase==='over'||!BOT.answer.length){
+    score=0; scoreEl.textContent='0'; BOT.lives=cfg.lives; BOT.maxLives=cfg.lives; bottlePrepare(1);
+  } else {
+    var lc=bottleLevelCfg(BOT.level);
+    if(BOT.answer.length!==lc.n){ bottlePrepare(BOT.level); }
+    else {
+      BOT.n=lc.n; BOT.peekMs=lc.peek; BOT.top=bottleMakeTop(BOT.answer);
+      BOT.sel=-1; BOT.anim=null; BOT.wrong=null; BOT.swaps=0;
+    }
+  }
+  BOT.pausedAt=0; BOT.restartPeek=false;
+  BOT.phase='peek'; BOT.peekStart=performance.now(); BOT.coverT0=0;
+  loopRef=bottleLoop; cancelAnimationFrame(raf); raf=requestAnimationFrame(bottleLoop);
+  setMsg(t('p.bottle')+' · '+t('bottle.level',{n:BOT.level})); setHud(); drawBottle();
+}
+function bottleOnPause(){
+  BOT.pausedAt=performance.now();
+  if(BOT.phase==='peek'||BOT.phase==='cover') BOT.restartPeek=true;
+}
+function bottleNext(now){
+  bottlePrepare(BOT.level+1);
+  BOT.phase='peek'; BOT.peekStart=now; BOT.coverT0=0;
+  setMsg(t('p.bottle')+' · '+t('bottle.level',{n:BOT.level}));
+}
+function bottleCoverP(){
+  var B=BOT;
+  if(B.phase==='ready'||B.phase==='arrange') return 1;
+  if(B.phase==='peek'||B.phase==='win'||B.phase==='miss') return 0;
+  if(B.phase==='cover') return Math.max(0,Math.min(1,(performance.now()-B.coverT0)/280));
+  if(B.phase==='check') return Math.max(0,1-Math.min(1,(performance.now()-B.checkT0)/320));
+  return 0;
+}
+function bottleLoop(now){
+  if(!running||paused||game!=='bottle') return;
+  var B=BOT, i, j;
+  if(B.pausedAt){
+    var dt=now-B.pausedAt; B.pausedAt=0;
+    if(B.phase==='check') B.checkT0+=dt;
+    if(B.phase==='win') B.winT0+=dt;
+    if(B.phase==='miss') B.missT0+=dt;
+    if(B.anim) B.anim.t0+=dt;
+  }
+  if(B.restartPeek){ B.restartPeek=false; B.phase='peek'; B.peekStart=now; B.coverT0=0; B.anim=null; }
+  if(B.phase==='peek'||B.phase==='cover'){
+    if(B.phase==='peek'){
+      if(now-B.peekStart>=B.peekMs){ B.phase='cover'; B.coverT0=now; drawBottle(); raf=requestAnimationFrame(bottleLoop); return; }
+    } else if(now-B.coverT0>=280){
+      B.phase='arrange'; B.sel=-1; drawBottle(); setMsg(t('bottle.arrange')); loopRef=null; return;
+    }
+    drawBottle(); raf=requestAnimationFrame(bottleLoop); return;
+  }
+  if(B.anim){
+    if(now-B.anim.t0>=B.anim.dur){
+      i=B.anim.i; j=B.anim.j;
+      var tmp=B.top[i]; B.top[i]=B.top[j]; B.top[j]=tmp;
+      B.anim=null; drawBottle(); loopRef=null; return;
+    }
+    drawBottle(); raf=requestAnimationFrame(bottleLoop); return;
+  }
+  if(B.phase==='check'){
+    if(now-B.checkT0>=320){
+      var ok=(bottleMismatch(B.top,B.answer)===0);
+      if(ok){
+        var pts=B.n*20+Math.max(0,(B.n-1)-(B.swaps||0))*10;
+        B.pts=pts; score+=pts; setBest(score); setHud();
+        B.phase='win'; B.winT0=now; setMsg(t('bottle.win',{pts:pts}));
+      } else {
+        B.lives--; B.wrong=[];
+        for(var k=0;k<B.n;k++) B.wrong.push(B.top[k]===B.answer[k]);
+        B.phase='miss'; B.missT0=now;
+        setMsg(B.lives>0?t('bottle.miss',{left:B.lives}):t('bottle.last'));
+      }
+      drawBottle();
+    } else drawBottle();
+    raf=requestAnimationFrame(bottleLoop); return;
+  }
+  if(B.phase==='win'){
+    if(now-B.winT0>=800) bottleNext(now);
+    drawBottle(); raf=requestAnimationFrame(bottleLoop); return;
+  }
+  if(B.phase==='miss'){
+    if(now-B.missT0>=1300){
+      if(B.lives<=0){ loopRef=null; drawBottle(); gameOver(t('bottle.over',{lv:B.level})); return; }
+      bottleNext(now);
+    }
+    drawBottle(); raf=requestAnimationFrame(bottleLoop); return;
+  }
+  loopRef=null;
+}
+function bottleSym(cx,cy,r,idx,col){
+  ctx.fillStyle=col; ctx.beginPath();
+  if(idx===0){ ctx.arc(cx,cy,r,0,7); }
+  else if(idx===1){ ctx.moveTo(cx,cy-r); ctx.lineTo(cx+r*0.9,cy+r*0.8); ctx.lineTo(cx-r*0.9,cy+r*0.8); ctx.closePath(); }
+  else if(idx===2){ ctx.rect(cx-r*0.82,cy-r*0.82,r*1.64,r*1.64); }
+  else if(idx===3){
+    for(var i=0;i<10;i++){ var ang=-Math.PI/2+i*Math.PI/5; var rr=(i%2)?r*0.45:r; var px=cx+Math.cos(ang)*rr, py=cy+Math.sin(ang)*rr; if(i) ctx.lineTo(px,py); else ctx.moveTo(px,py); }
+    ctx.closePath();
+  }
+  else if(idx===4){ ctx.moveTo(cx,cy-r); ctx.lineTo(cx+r*0.8,cy); ctx.lineTo(cx,cy+r); ctx.lineTo(cx-r*0.8,cy); ctx.closePath(); }
+  else { var t=r*0.34; ctx.rect(cx-t,cy-r,t*2,r*2); ctx.rect(cx-r,cy-t,r*2,t*2); }
+  ctx.fill();
+}
+function bottleDraw(x,y,w,h,ci,opts){
+  opts=opts||{};
+  var col=BOT_COLORS[ci%BOT_COLORS.length];
+  var cx=x+w/2, r=Math.round(w*0.26);
+  var capH=Math.max(6,Math.round(h*0.11)), capW=Math.round(w*0.36);
+  var bodyTop=y+Math.round(h*0.30), bodyH=h-Math.round(h*0.30);
+  var g=ctx.createLinearGradient(0,bodyTop,0,y+h);
+  g.addColorStop(0,col.c1); g.addColorStop(1,col.c2);
+  ctx.fillStyle=g;
+  ctx.beginPath(); ctx.roundRect(cx-w*0.15, y+capH-2, w*0.30, h*0.30-capH+12, 3); ctx.fill();
+  ctx.fillStyle=opts.dim?'#94a3b8':'#475569';
+  ctx.beginPath(); ctx.roundRect(cx-capW/2, y, capW, capH, 3); ctx.fill();
+  ctx.fillStyle=g;
+  ctx.beginPath(); ctx.roundRect(x, bodyTop, w, bodyH, r); ctx.fill();
+  ctx.lineWidth=1; ctx.strokeStyle='rgba(255,255,255,.35)';
+  ctx.beginPath(); ctx.roundRect(x+0.5, bodyTop+0.5, w-1, bodyH-1, r); ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.38)';
+  ctx.beginPath(); ctx.roundRect(x+w*0.14, bodyTop+bodyH*0.16, Math.max(3,w*0.12), bodyH*0.48, 4); ctx.fill();
+  var ly=bodyTop+bodyH*0.54, lr=Math.round(w*0.25);
+  ctx.fillStyle='rgba(255,255,255,.88)';
+  ctx.beginPath(); ctx.arc(cx,ly,lr,0,7); ctx.fill();
+  bottleSym(cx,ly,lr*0.62,ci,col.c2);
+  if(opts.ring){ ctx.lineWidth=2.2; ctx.strokeStyle=opts.ring; ctx.beginPath(); ctx.roundRect(x-2.5,y-2.5,w+5,h+5,r+3); ctx.stroke(); }
+  if(opts.mark){
+    ctx.fillStyle=opts.mark==='ok'?'#16a34a':'#dc2626';
+    ctx.beginPath(); ctx.arc(x+w-3,y+7,5.5,0,7); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 8px "Segoe UI Symbol",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(opts.mark==='ok'?'✓':'✕', x+w-3, y+7.5);
+  }
+}
+function bottleCoverPanel(py,panelH,dark){
+  var g=ctx.createLinearGradient(0,py,0,py+panelH);
+  if(dark){ g.addColorStop(0,'#4a3b2c'); g.addColorStop(1,'#33281e'); } else { g.addColorStop(0,'#d9b78a'); g.addColorStop(1,'#c19a6b'); }
+  ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(14,py,332,panelH,10); ctx.fill();
+  ctx.strokeStyle=dark?'rgba(255,255,255,.08)':'rgba(90,60,30,.25)'; ctx.lineWidth=1;
+  for(var pl=1;pl<=2;pl++){ var yy=py+panelH*pl/3; ctx.beginPath(); ctx.moveTo(20,yy); ctx.lineTo(340,yy); ctx.stroke(); }
+  ctx.fillStyle=dark?'rgba(0,0,0,.28)':'rgba(120,80,40,.18)';
+  ctx.beginPath(); ctx.roundRect(168,py+panelH/2-3,24,6,3); ctx.fill();
+}
+function drawBottle(){
+  if(game!=='bottle') return;
+  var B=BOT, dark=(document.documentElement.getAttribute('data-theme')==='dark');
+  var muted=dark?'#94a3b8':'#6b7280';
+  ctx.fillStyle=PAL.bg; ctx.fillRect(0,0,360,360);
+  var L=bottleLayout(B.n);
+  ctx.font='bold 12px "Microsoft YaHei",sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillStyle=muted;
+  ctx.fillText(t('bottle.level',{n:B.level}), 14, 20);
+  if(B.maxLives){
+    for(var li=0;li<B.maxLives;li++){
+      var lx=346-li*14;
+      ctx.beginPath(); ctx.arc(lx,20,4,0,7);
+      ctx.fillStyle=li<B.lives?'#f97316':(dark?'rgba(255,255,255,.18)':'rgba(15,23,42,.14)'); ctx.fill();
+    }
+  }
+  ctx.fillStyle=dark?'rgba(255,255,255,.06)':'rgba(120,90,50,.12)';
+  ctx.beginPath(); ctx.roundRect(16,L.yBot+L.h-2,328,8,4); ctx.fill();
+  var showTop=(B.phase==='arrange'||B.phase==='check'||B.phase==='win'||B.phase==='miss');
+  for(var i=0;i<B.n;i++){
+    var tx=L.x0+i*(L.w+L.gap), ty=L.yTop;
+    if(showTop){
+      var isSel=(B.sel===i && B.phase==='arrange');
+      var ax=tx, ay=ty+(isSel?-6:0);
+      if(B.anim && (B.anim.i===i||B.anim.j===i)){
+        var tp=Math.min(1,Math.max(0,(performance.now()-B.anim.t0)/B.anim.dur));
+        tp=tp<.5?2*tp*tp:1-Math.pow(-2*tp+2,2)/2;
+        var fromIdx=(B.anim.i===i)?B.anim.i:B.anim.j, toIdx=(B.anim.i===i)?B.anim.j:B.anim.i;
+        ax=L.x0+fromIdx*(L.w+L.gap)+(toIdx-fromIdx)*(L.w+L.gap)*tp;
+        ay=L.yTop-6-Math.sin(Math.PI*tp)*20;
+      }
+      var opts={};
+      if(isSel) opts.ring='#f97316';
+      if(B.phase==='miss' && B.wrong) opts.mark=B.wrong[i]?'ok':'bad';
+      if(B.phase==='win') opts.mark='ok';
+      bottleDraw(ax,ay,L.w,L.h,B.top[i],opts);
+    } else {
+      ctx.fillStyle=dark?'rgba(255,255,255,.04)':'rgba(15,23,42,.035)';
+      ctx.beginPath(); ctx.roundRect(tx+4,ty+8,L.w-8,L.h-8,12); ctx.fill();
+      ctx.strokeStyle=dark?'rgba(255,255,255,.10)':'rgba(15,23,42,.09)'; ctx.lineWidth=1.2; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=muted; ctx.globalAlpha=.55; ctx.font='bold 18px "Segoe UI",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('?', tx+L.w/2, ty+L.h/2+6); ctx.globalAlpha=1;
+    }
+  }
+  var cp=bottleCoverP();
+  var panelH=L.h+22, baseY=L.yBot-10;
+  if(cp<1){
+    ctx.save();
+    ctx.beginPath(); ctx.rect(12,L.yBot-12,336,L.h+28); ctx.clip();
+    for(var k=0;k<B.n;k++) bottleDraw(L.x0+k*(L.w+L.gap),L.yBot,L.w,L.h,B.answer[k],{});
+    if(cp>0) bottleCoverPanel(baseY-(1-cp)*panelH,panelH,dark);
+    ctx.restore();
+  } else {
+    bottleCoverPanel(baseY,panelH,dark);
+  }
+  if(B.phase==='peek'||B.phase==='cover'){
+    var pr=Math.min(1,Math.max(0,(performance.now()-B.peekStart)/B.peekMs));
+    ctx.fillStyle=dark?'rgba(255,255,255,.10)':'rgba(15,23,42,.08)';
+    ctx.beginPath(); ctx.roundRect(60,290,240,4,2); ctx.fill();
+    ctx.fillStyle='#f97316';
+    ctx.beginPath(); ctx.roundRect(60,290,Math.max(4,240*(1-pr)),4,2); ctx.fill();
+  }
+  if(B.phase==='arrange'){
+    var bw=104,bh=30,bx=128,by=306;
+    ctx.fillStyle='rgba(249,115,22,.94)';
+    ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,15); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 13px "Microsoft YaHei",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(t('bottle.confirm'), bx+bw/2, by+bh/2+1);
+  }
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+}
+function bottleConfirm(){
+  if(game!=='bottle'||!running||paused||BOT.phase!=='arrange'||BOT.anim) return;
+  BOT.phase='check'; BOT.checkT0=performance.now(); BOT.sel=-1;
+  loopRef=bottleLoop; cancelAnimationFrame(raf); raf=requestAnimationFrame(bottleLoop);
+  drawBottle();
+}
+cv.addEventListener('click',function(e){
+  if(game!=='bottle'||paused) return;
+  if(!running){ if(runState!=='over') startGame(); return; }
+  if(BOT.phase!=='arrange') return;
+  var rect=cv.getBoundingClientRect();
+  var x=(e.clientX-rect.left)*(360/rect.width), y=(e.clientY-rect.top)*(360/rect.height);
+  if(x>=128&&x<=232&&y>=306&&y<=336){ bottleConfirm(); return; }
+  if(BOT.anim) return;
+  var L=bottleLayout(BOT.n);
+  if(y>=L.yTop-12&&y<=L.yTop+L.h+8){
+    for(var i=0;i<BOT.n;i++){
+      var bx=L.x0+i*(L.w+L.gap);
+      if(x>=bx-4&&x<=bx+L.w+4){
+        if(BOT.sel<0){ BOT.sel=i; drawBottle(); }
+        else if(BOT.sel===i){ BOT.sel=-1; drawBottle(); }
+        else {
+          var a=BOT.sel; BOT.sel=-1;
+          BOT.anim={i:a,j:i,t0:performance.now(),dur:230};
+          BOT.swaps=(BOT.swaps||0)+1;
+          loopRef=bottleLoop; cancelAnimationFrame(raf); raf=requestAnimationFrame(bottleLoop);
+          drawBottle();
+        }
+        return;
+      }
+    }
+  }
+});
+
 /* ---------- 统一流程：暂停 / 继续 / 重开 ---------- *//* ---------- 统一流程：暂停 / 继续 / 重开 ---------- */
 function hintHTML(g){ var c=t('hint.common'+(g==='flappy'?'.flappy':'')).split('Alt+T').join(PANIC_KEY); return t('hint.'+g).split('Alt+T').join(PANIC_KEY)+'<br><span class="hint-common">'+c+'</span>'; }
 function refreshPanicTexts(){ try{ keysHint.innerHTML=hintHTML(game); }catch(e){} }
@@ -2236,6 +2845,8 @@ function refreshForGame(){
   else if(game==='puzzle'){ PZ.level=1; pzReset(); pzDraw(); setMsg(t('r.puzzle')); keysHint.innerHTML=hintHTML('puzzle'); }
   else if(game==='word'){ wbNew(true); wbDraw(); setMsg(t('r.word')); keysHint.innerHTML=hintHTML('word'); }
   else if(game==='hg'){ hgNew(true); hgDraw(); setMsg(t('r.hg')); keysHint.innerHTML=hintHTML('hg'); }
+  else if(game==='code'){ codeReset(); drawCode(); setMsg(t('r.code')); keysHint.innerHTML=hintHTML('code'); }
+  else if(game==='bottle'){ bottleReset(); drawBottle(); setMsg(t('r.bottle')); keysHint.innerHTML=hintHTML('bottle'); }
   syncDiffUI();
 }
 function startGame(){
@@ -2274,6 +2885,10 @@ function startGame(){
     WB.lock=false; WB.flash=0; WB.shake=0; WB.level=WB.level||1; wbDraw(); setMsg(t('p.word')); loopRef=null;
   } else if(game==='hg'){
     HG.lock=false; HG.shakeT=0; HG.flashT=0; HG.sel=[]; HG.hintIds=[]; hgDraw(); setMsg(t('p.hg')); loopRef=null;
+  } else if(game==='code'){
+    codeStart(); loopRef=null;
+  } else if(game==='bottle'){
+    bottleStart();
   }
   syncDiffUI();
   setHud();
@@ -2320,6 +2935,10 @@ function restartCurrent(){
     WB.lock=false; WB.flash=0; WB.shake=0; WB.level=WB.level||1; wbDraw(); setMsg(t('p.word')); loopRef=null;
   } else if(game==='hg'){
     hgRestartSame(); hgDraw(); setMsg(t('p.hg')); loopRef=null;
+  } else if(game==='code'){
+    codeRestart();
+  } else if(game==='bottle'){
+    bottleRestartLevel();
   }
   syncDiffUI(); setHud();
 }
@@ -2327,6 +2946,7 @@ function pauseGame(){
   if(!running||paused) return;
   paused=true; cancelAnimationFrame(raf);
   if(game==='g2048'&&G.anim){ stop2048Anim(); draw2048(); }
+  if(game==='bottle') bottleOnPause();
   runState='paused'; stateEl.textContent=t('state.paused'); mainBtn.textContent=t('btn.resume'); setMsg(t('msg.paused')); drawPauseOverlay();
 }
 function drawPauseOverlay(){
@@ -2514,7 +3134,7 @@ function syncSettingsUI(){
 })();
 
 /* ---------- 版本与自动更新（弹窗式） ---------- */
-var APP_VERSION='1.8.0';
+var APP_VERSION='1.9.0';
 (function(){
   var inv=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke;
   if(!inv) return;
@@ -2564,6 +3184,18 @@ document.addEventListener('keydown',function(e){
   }
   if(!running||paused){
     // 暂停时禁止操作（除流式游戏的移动键可忽略）
+    return;
+  }
+  if(game==='code'){
+    if(k>='0'&&k<='9'){ e.preventDefault(); codeInput(+k); }
+    else if(k==='backspace'){ e.preventDefault(); codeBack(); }
+    else if(k==='enter'){ e.preventDefault(); codeSubmit(); }
+    else if(k==='arrowup'){ e.preventDefault(); codeScrollBy(1); }
+    else if(k==='arrowdown'){ e.preventDefault(); codeScrollBy(-1); }
+    else if(k==='pageup'){ e.preventDefault(); codeScrollBy(5); }
+    else if(k==='pagedown'){ e.preventDefault(); codeScrollBy(-5); }
+    else if(k==='home'){ e.preventDefault(); codeScrollTo(true); }
+    else if(k==='end'){ e.preventDefault(); codeScrollTo(false); }
     return;
   }
   if(game==='shooter'){
