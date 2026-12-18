@@ -57,6 +57,7 @@ MemoBox 是一块 **308 × 460 的磨砂玻璃小卡片**，安安静静待在�
 |---|---|---|
 | **腾讯云 COS**（推荐） | **[MemoBox_1.9.0_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.9.0_portable.exe)** | 国内直连、下载快，同时也是自动更新的首选源 |
 | **GitHub Releases** | [最新 Release](https://github.com/arthurleo24/memo-box/releases/latest) | 海外备用、版本记录与更新说明 |
+| **itch.io** | [arthurleo24.itch.io/memo-box](https://arthurleo24.itch.io/memo-box) | 独立游戏站页面：截图、介绍和下载，适合海外玩家 |
 
 **系统要求：** Windows 10 / 11 64 位，带 WebView2（Win11 自带，Win10 大多已预装）。  
 **体积：** 9.28 MB，单个绿色可执行文件。  

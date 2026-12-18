@@ -57,6 +57,7 @@ MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in th
 |---|---|---|
 | **Tencent COS** (recommended) | **[MemoBox_1.9.0_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.9.0_portable.exe)** | Mainland China — fast direct download, and the primary update source |
 | **GitHub Releases** | [Latest release](https://github.com/arthurleo24/memo-box/releases/latest) | Mirror, release notes & version history |
+| **itch.io** | [arthurleo24.itch.io/memo-box](https://arthurleo24.itch.io/memo-box) | Game page — screenshots, details and downloads for indie-game players |
 
 **Requirements:** Windows 10 / 11 (64-bit) with WebView2 — built into Windows 11 and preinstalled on most Windows 10 machines.  
 **Size:** 9.28 MB, single portable executable.  
