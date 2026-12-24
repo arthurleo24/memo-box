@@ -60,7 +60,7 @@ MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in th
 | **itch.io** | [arthurleo24.itch.io/memo-box](https://arthurleo24.itch.io/memo-box) | Game page — screenshots, details and downloads for indie-game players |
 
 **Requirements:** Windows 10 / 11 (64-bit) with WebView2 — built into Windows 11 and preinstalled on most Windows 10 machines.  
-**Size:** 9.29 MB, single portable executable.  
+**Size:** 9.28 MB, single portable executable.  
 **First launch:** the build is not code-signed, so SmartScreen may say *"Windows protected your PC"* → **More info → Run anyway**.
 
 <details>

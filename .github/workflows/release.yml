@@ -71,6 +71,22 @@ jobs:
           # Once all clients are >= 1.10.1 (108px scrollable box), this can be raised to 6.
           python publish_update.py "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo" auto --max-lines 4
 
+      - name: Install Tencent COS Python SDK
+        run: python -m pip install cos-python-sdk-v5
+
+      - name: Write COS credentials from GitHub Secret
+        shell: bash
+        env:
+          COS_CONFIG_JSON: ${{ secrets.COS_CONFIG_JSON }}
+        run: |
+          set -euo pipefail
+          if [ -z "${COS_CONFIG_JSON:-}" ]; then echo "Missing GitHub Actions Secret: COS_CONFIG_JSON"; exit 1; fi
+          mkdir -p "$HOME/.memo_box"
+          printf '%s' "$COS_CONFIG_JSON" > "$HOME/.memo_box/cos.json"
+
+      - name: Upload to Tencent COS and verify public SHA-256
+        run: python deploy_cos.py
+
       - name: Create or update GitHub Release and upload assets
         shell: bash
         env:
@@ -88,19 +104,3 @@ jobs:
             gh release create "$TAG" "$ASSET" latest.json --repo "$REPO" --target "$TARGET" --title "MemoBox ${VER}" --notes-file release_body.md
           fi
           gh release view "$TAG" --repo "$REPO"
-
-      - name: Install Tencent COS Python SDK
-        run: python -m pip install cos-python-sdk-v5
-
-      - name: Write COS credentials from GitHub Secret
-        shell: bash
-        env:
-          COS_CONFIG_JSON: ${{ secrets.COS_CONFIG_JSON }}
-        run: |
-          set -euo pipefail
-          if [ -z "${COS_CONFIG_JSON:-}" ]; then echo "Missing GitHub Actions Secret: COS_CONFIG_JSON"; exit 1; fi
-          mkdir -p "$HOME/.memo_box"
-          printf '%s' "$COS_CONFIG_JSON" > "$HOME/.memo_box/cos.json"
-
-      - name: Upload to Tencent COS and verify public SHA-256
-        run: python deploy_cos.py

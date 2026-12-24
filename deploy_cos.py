@@ -10,10 +10,11 @@ import os, json, hashlib, urllib.request
 cfg_path = os.path.expanduser('~/.memo_box/cos.json')
 if not os.path.exists(cfg_path):
     raise SystemExit('缺少 ~/.memo_box/cos.json')
+import time
 cfg = json.load(open(cfg_path, encoding='utf-8'))
 
 from qcloud_cos import CosConfig, CosS3Client
-conf = CosConfig(Region=cfg['region'], SecretId=cfg['secret_id'], SecretKey=cfg['secret_key'], Scheme='https')
+conf = CosConfig(Region=cfg['region'], SecretId=cfg['secret_id'], SecretKey=cfg['secret_key'], Scheme='https', Timeout=120)
 client = CosS3Client(conf)
 
 root = os.path.dirname(os.path.abspath(__file__))
@@ -34,13 +35,24 @@ exe_key = f'{prefix}/{exe_name}'
 latest_key = f'{prefix}/latest.json'
 base = cfg['base_url'].rstrip('/')
 
-# 上传 exe
-client.put_object(Bucket=cfg['bucket'], Key=exe_key, Body=exe_data,
-                  ContentType='application/x-msdownload')
+# 上传（带重试，避免跨境 CI 偶发写超时导致整轮失败；先传 exe 后传 latest.json 保证清单指向的文件已就位）
+def put_with_retry(key, body, ctype, cache=None):
+    for attempt in range(1, 5):
+        try:
+            kwargs = dict(Bucket=cfg['bucket'], Key=key, Body=body, ContentType=ctype)
+            if cache:
+                kwargs['CacheControl'] = cache
+            client.put_object(**kwargs)
+            return
+        except Exception as e:
+            print(f'上传 {key} 第 {attempt} 次失败，准备重试: {e}')
+            time.sleep(4 * attempt)
+    raise SystemExit(f'上传失败（已重试 4 次）: {key}')
+
+put_with_retry(exe_key, exe_data, 'application/x-msdownload')
 print('上传 exe:', exe_key, f'{len(exe_data)/1024/1024:.2f} MB', 'sha256', sha[:16])
-# 上传 latest.json（禁止缓存，保证旧客户端立刻看到新版本）
-client.put_object(Bucket=cfg['bucket'], Key=latest_key, Body=json.dumps(latest, ensure_ascii=False, indent=2).encode('utf-8'),
-                  ContentType='application/json; charset=utf-8', CacheControl='no-cache, no-store, max-age=0')
+put_with_retry(latest_key, json.dumps(latest, ensure_ascii=False, indent=2).encode('utf-8'),
+               'application/json; charset=utf-8', 'no-cache, no-store, max-age=0')
 print('上传清单:', latest_key, 'version', ver)
 
 # 公网验证
@@ -49,7 +61,17 @@ def fetch(url):
     with urllib.request.urlopen(req, timeout=40) as r:
         return r.status, r.read()
 
-st, lb = fetch(f'{base}/{latest_key}?t={sha[:8]}')
+lb = None
+for attempt in range(1, 7):
+    try:
+        st, lb = fetch(f'{base}/{latest_key}?t={sha[:8]}&r={attempt}')
+        if st == 200:
+            break
+    except Exception as e:
+        print(f'公网读取清单重试 {attempt}: {e}')
+    time.sleep(3)
+if lb is None:
+    raise SystemExit('公网清单读取失败')
 rj = json.loads(lb.decode('utf-8'))
 p = rj['platforms']['windows-x86_64']
 print('公网 latest.json:', st, 'version', rj['version'], 'url', p['url'])

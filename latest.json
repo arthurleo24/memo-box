@@ -1,12 +1,12 @@
 {
-  "version": "1.10.0",
-  "notes": "数字密码「地狱」：只报正确个数\n数独候选笔记：按 N 随时记录\n扫雷快速展开：双击或按中键\n俄罗斯方块：暂存与落点幽灵",
-  "pub_date": "2026-12-24T09:49:24+08:00",
+  "version": "1.10.1",
+  "notes": "• 地狱机会增至 28 次\n• 新功能引导提示\n• 定时静默检查更新\n• 更新弹窗左对齐与滚动",
+  "pub_date": "2026-12-24T03:19:20+00:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.10.0_portable.exe",
-      "sha256": "b8202d81e8c5a9f337c879c88ebbb04011379da25cb13100f4a6369adb464e4a",
-      "size": 9287168
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.10.1_portable.exe",
+      "sha256": "79e29d782ea200300e7917e93e5df7d35934a6dd948527c6487275aa12a9ab71",
+      "size": 9275904
     }
   }
 }

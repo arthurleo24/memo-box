@@ -60,7 +60,7 @@ MemoBox 是一块 **308 × 460 的磨砂玻璃小卡片**，安安静静待在�
 | **itch.io** | [arthurleo24.itch.io/memo-box](https://arthurleo24.itch.io/memo-box) | 独立游戏站页面：截图、介绍和下载，适合海外玩家 |
 
 **系统要求：** Windows 10 / 11 64 位，带 WebView2（Win11 自带，Win10 大多已预装）。  
-**体积：** 9.29 MB，单个绿色可执行文件。  
+**体积：** 9.28 MB，单个绿色可执行文件。  
 **首次启动：** 由于未做代码签名，SmartScreen 可能提示 *"Windows 已保护你的电脑"* → 点 **更多信息 → 仍要运行** 即可。
 
 <details>
