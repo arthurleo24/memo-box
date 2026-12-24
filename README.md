@@ -21,13 +21,13 @@
 
 ## What is MemoBox?
 
-MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in the corner of your desktop and looks like an ordinary office utility. It packs **16 complete mini-games** — each with three difficulties and endless levels — into a single ~9 MB portable executable.
+MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in the corner of your desktop and looks like an ordinary office utility. It packs **16 complete mini-games** — each with multiple difficulties (plus a 4th "Hell" tier for Number Code) and endless levels — into a single ~9 MB portable executable.
 
 > **The one-minute pitch:** play for two minutes between tasks. Move the pointer off the window and it hides itself — **paused, with your exact progress kept**. Someone walks up? Press **Alt+T** and the whole window vanishes; press again and you are right back at the same move. Games auto-pause whenever the window loses focus, so you never come back to a *Game Over*.
 
 ### Highlights
 
-- **16 games, 3 difficulties each** — Snake, 2048, Minesweeper, Breakout, Tetris, Memory Match, Sky Shooter, Gomoku vs AI, Flappy Bird, Sudoku, Sokoban, Sliding Puzzle, Word Builder, Character Merge, Number Code and Bottle Memory.
+- **16 games, 3 difficulties each (plus a 4th "Hell" tier for Number Code)** — Snake, 2048, Minesweeper, Breakout, Tetris, Memory Match, Sky Shooter, Gomoku vs AI, Flappy Bird, Sudoku, Sokoban, Sliding Puzzle, Word Builder, Character Merge, Number Code and Bottle Memory.
 - **Quiet by design** — no sound, no ads, no account, no pop-ups; plays fully offline; the title bar always reads `MemoBox` and the icon is a plain calculator.
 - **Stealth that never costs you a run** — turn on *Auto-hide on mouse leave* (0.3–2.0 s delay) and the window hides the moment your pointer leaves, pausing the game first so **not a single move is lost**. Prefer a manual exit? A global panic key (default `Alt+T`, five presets), `Esc` to hide, window opacity 55–100%, always-on-top and start-minimized-to-tray.
 - **Looks like it belongs** — a frosted-glass card that follows your system light / dark theme, a slim dock with 6 pinned games + `⋯`, and a fully bilingual UI (**English / 中文**) with one-click switching.
@@ -55,12 +55,12 @@ MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in th
 
 | Source | Link | Best for |
 |---|---|---|
-| **Tencent COS** (recommended) | **[MemoBox_1.9.0_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.9.0_portable.exe)** | Mainland China — fast direct download, and the primary update source |
+| **Tencent COS** (recommended) | **[MemoBox_1.10.0_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.10.0_portable.exe)** | Mainland China — fast direct download, and the primary update source |
 | **GitHub Releases** | [Latest release](https://github.com/arthurleo24/memo-box/releases/latest) | Mirror, release notes & version history |
 | **itch.io** | [arthurleo24.itch.io/memo-box](https://arthurleo24.itch.io/memo-box) | Game page — screenshots, details and downloads for indie-game players |
 
 **Requirements:** Windows 10 / 11 (64-bit) with WebView2 — built into Windows 11 and preinstalled on most Windows 10 machines.  
-**Size:** 9.28 MB, single portable executable.  
+**Size:** 9.29 MB, single portable executable.  
 **First launch:** the build is not code-signed, so SmartScreen may say *"Windows protected your PC"* → **More info → Run anyway**.
 
 <details>
@@ -74,25 +74,25 @@ Nothing. MemoBox is a single `.exe`. It writes no registry keys and needs no adm
 
 ## The 16 mini-games
 
-Every game is **untimed** — difficulty comes from counts, decoys, mechanics and speed only. Pick **Easy / Normal / Hard** before starting; each game remembers its own choice, and high scores are stored per game *and* per difficulty.
+Every game is **untimed** — difficulty comes from counts, decoys, mechanics and speed only. Pick **Easy / Normal / Hard** before starting (Number Code also has **Hell**); each game remembers its own choice, and high scores are stored per game *and* per difficulty.
 
 | # | Game | How it plays | Difficulty differences |
 |---|---|---|---|
 | 1 | 🐍 **Snake** | Arrow keys / WASD to turn | Speed 180 / 140 / 100 ms; Hard spawns rocks every 50 pts (max 8) |
 | 2 | 🔢 **2048** | Slide & merge tiles, with slide / merge / pop animations | 4-spawn chance 0 / 12 / 35%; Hard injects an extra tile every 8 moves |
-| 3 | 💣 **Minesweeper** | Left-click dig (first click safe), right-click flag | Board 9×9 → 11×11 → 12×12; mine density 12 / 16 / 20% (+0.8% per level, cap 27%) |
+| 3 | 💣 **Minesweeper** | Left-click dig (first click safe), right-click flag, double-click or middle-click a number to chord-reveal neighbours | Board 9×9 → 11×11 → 12×12; mine density 12 / 16 / 20% (+0.8% per level, cap 27%) |
 | 4 | 🧱 **Breakout** | Mouse paddle, click to launch; steel bricks take two hits | Faster ball, more rows and a shorter paddle each level; moving bricks from mid levels |
-| 5 | 🧩 **Tetris** | ←→ move, ↑ rotate, ↓ soft drop, Space hard drop | Drop speed 820 / 620 / 380 ms; garbage rows from Lv3 (Hard Lv2) |
+| 5 | 🧩 **Tetris** | ←→ move, ↑ rotate, ↓ soft drop, Space hard drop, `C` or click HOLD to hold a piece, with landing ghost | Drop speed 820 / 620 / 380 ms; garbage rows from Lv3 (Hard Lv2) |
 | 6 | 🃏 **Memory Match** | Flip cards to find pairs; endless rounds | 3×2 / 4×3 / 4×5 grids; mismatch peek 800 / 520 / 380 ms |
 | 7 | ✈ **Sky Shooter** | Auto-fire; ←→ or A/D to dodge | 5 / 3 / 2 lives; curving enemies from Lv3, enemy bullets from Lv6 |
 | 8 | ⚫ **Gomoku vs AI** | Click to place; you are black and move first | 9 / 11 / 13 boards; local α-β engine (Normal 3-ply, Hard 6-ply); ghost cursor & last-move dot |
 | 9 | 🐤 **Flappy Bird** | Space / click to flap | Gap 145 / 118 / 90; Hard pipes sway after 10 points |
-| 10 | 🔢 **Sudoku** | Click a cell and type 1–9; every puzzle has a unique solution | 4×4 (6 blanks) / 6×6 (18 blanks) / 9×9 (50 blanks) |
+| 10 | 🔢 **Sudoku** | Click a cell and type 1–9; unique solution per puzzle; `N` or the Notes button toggles candidate notes | 4×4 (6 blanks) / 6×6 (18 blanks) / 9×9 (50 blanks) |
 | 11 | 📦 **Sokoban** | Push boxes onto targets; `R` restarts the level | 6 handcrafted levels per difficulty, then **endless randomly generated, always-solvable levels** |
 | 12 | 🧩 **Sliding Puzzle** | Click a tile or use the arrow keys | 3×3 / 4×4 / 5×5 with 35 / 120 / 260 shuffles |
 | 13 | 🔤 **Word Builder** | Fill 4 slots from shuffled tiles — 4-character idioms / 4-letter English words | 2 / 4 / 6 decoy tiles |
 | 14 | 合 **Character Merge** | **中文:** merge tiles into the orange target characters of a classic poem or passage. **English (Word Hunt):** spell the orange words of a line from letter tiles | CN: 3 / 5 / 7 targets (Hard includes 3-part characters) · EN: 3 shortest / 5 / all words · hints 2 / 2 / 1 per level · **65 Chinese poems + 49 English lines**, endless |
-| 15 | 🔐 **Number Code** | Crack a 4-digit code from `A/B` clues — A = digit and spot right, B = digit right but wrong spot (`1A1B` etc.). Enter digits with the on-canvas keypad or the physical keyboard (0–9, Backspace, Enter); the guess history keeps a 5-row viewport over the full log and scrolls with the mouse wheel, ↑/↓, PageUp/PageDown, Home/End or touch drag | Easy: 0–5, no repeats, 6 tries (base 250) · Normal: 0–9, no repeats, 8 tries (350) · Hard: 0–9, repeats allowed, 9 tries (450); score per level = base − 20 × (guesses − 1), min 50, endless levels |
+| 15 | 🔐 **Number Code** | Crack a 4-digit code from `A/B` clues — A = digit and spot right, B = digit right but wrong spot (`1A1B` etc.). Enter digits with the on-canvas keypad or the physical keyboard (0–9, Backspace, Enter); the guess history keeps a 5-row viewport over the full log and scrolls with the mouse wheel, ↑/↓, PageUp/PageDown, Home/End or touch drag | Easy: 0–5, no repeats, 6 tries (base 250) · Normal: 0–9, no repeats, 8 tries (350) · Hard: 0–9, repeats allowed, 9 tries (450) · **Hell: 0–9, repeats allowed, 20 tries (base 600) — reports ONLY the exact digit+position count, never B or which spots** (`1234` vs `1243` → 2 correct; `3344` vs `4433` → 0; `3344` vs `3435` → 1); score per level = base − 20 × (guesses − 1), min 50, endless levels |
 | 16 | 🍶 **Bottle Memory** | Bottom shelf shows N colored bottles briefly (thin progress bar), then a wooden cover drops. The shuffled top row is rearranged by tapping two bottles to swap (arc animation) and tapping Check; a wrong order costs one life and reveals the answer | Easy: 4 bottles / 5 lives / 2.0 s · Normal: 4→5 bottles from Lv5 / 3 lives / 1.5 s · Hard: 5→6 bottles from Lv4 / 2 lives / 1.1 s; peek time drops 0.1 s every 5 / 4 / 3 levels; score = bottles × 20 + swap bonus (+10 per swap saved under n−1) |
 
 ---
@@ -165,6 +165,7 @@ On launch, MemoBox looks for `latest.json` — **Tencent COS first** (fast insid
 # prerequisites: Node.js 18+, Rust (stable), Tauri 2 CLI, WebView2
 npm install
 npx tauri build --no-bundle
+npm test    # Headless Edge assertion suite (37 checks: Hell rules, notes, chording, hold)
 ```
 
 The output is `src-tauri/target/release/memo-box.exe`. The entire frontend — all 16 games, HUD, settings and i18n — lives in the single root file `index.html` (mirrored to `dist/index.html` for Tauri), and the Rust shell lives in `src-tauri/`.
@@ -174,6 +175,7 @@ The output is `src-tauri/target/release/memo-box.exe`. The entire frontend — a
 | `index.html` / `dist/index.html` | Frontend: 16 games, HUD, settings, i18n (中 / EN) |
 | `src-tauri/src/main.rs` | Tauri shell: tray, global shortcut, hide logic, settings, update check & self-replace |
 | `publish_update.py` · `deploy_cos.py` · `release.ps1` | Release tooling: manifest, COS upload, GitHub release |
+| `tests/headless_tests.py` | Headless Edge assertion tests (`npm test`) |
 | `docs/` | Banner, showcase and settings images used in these READMEs |
 
 ---

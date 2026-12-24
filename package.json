@@ -1,10 +1,11 @@
 {
   "name": "moyu-box",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "private": true,
   "description": "摸鱼小游戏盒 - 小窗摸鱼合集（贪吃蛇/2048/扫雷/打砖块）",
   "scripts": {
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "test": "python tests/headless_tests.py"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.2.7"

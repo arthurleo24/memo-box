@@ -3,6 +3,22 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.10.0 — 2026-12-24
+
+### English
+- **Number Code — new "Hell" difficulty** — Digits 0–9 with repeats allowed, 20 guesses per code, base score 600. Only the count of exact matches (right digit AND right position) is reported — no B count and no hint about which positions matched. Rule card includes worked examples (`1234` vs `1243` → 2 correct; `3344` vs `4433` → 0 correct; `3344` vs `3435` → 1 correct). History capsules show the exact-match count centered.
+- **Sudoku — candidate notes mode** — Press `N` or tap the on-canvas **Notes / 笔记** toggle (works both before starting and mid-game; selection is kept across restarts) to pencil in 1–9 candidates. Placing a correct digit or clearing a cell automatically prunes the placed digit from peers' notes, and notes are cleared on placement. Deleting or editing entries now recalculates the score from the board so scores can no longer be farmed by repeated edits.
+- **Minesweeper — quick chord** — Double-click or middle-click an open number cell to reveal all unflagged neighbours when the flag count matches (chording into a mine or triggering a win is handled cleanly).
+- **Tetris — hold piece & landing polish** — Press `C` or click the HOLD box to hold/swap the current piece (once per drop, orange border shows hold availability, hold timer resets cleanly); a landing ghost piece shows where the current piece will drop. `Ctrl`/`Cmd` shortcuts no longer trigger in-game hotkeys.
+- **Polish & engineering** — Localized hints and rule cards for all new features (including `Ctrl`/`Cmd` guard and fixed clipped status hints); added a `window.__moyu` test hook and a reproducible headless Edge test suite (`tests/headless_tests.py`, `npm test`) covering 37 assertions.
+
+### 中文
+- **数字密码新增第 4 档「地狱」难度** —— 0–9 可重复，每题 20 次机会，基础分 600。只提示「数字和位置均正确」的个数，不报 B、也不告诉你是哪几位对。规则卡内置示例（`1234` 猜 `1243` → 2 个正确；`3344` 猜 `4433` → 0 个正确；`3344` 猜 `3435` → 1 个正确），历史胶囊居中显示「N 个正确」。
+- **数独新增候选「笔记」模式** —— 按 `N` 或点画布上的「笔记」按钮（开局前和游戏中均可切换，重开/换关保留选择），用 1–9 在格内记录候选小字；填入或擦除数字时自动清理关联候选/当前候选。修复了反复填删数字可刷高分的计分漏洞，改为按盘面实际已填格实时计分。
+- **扫雷新增双击 / 中键快速展开（chord）** —— 在已翻开的数字格上双击或按鼠标中键，当周围旗帜数等于数字时一键展开其余未插旗邻格；踩雷或触发过关均能正确处理（修复了局部变量遮蔽 `t()` 导致的异常）。
+- **俄罗斯方块新增暂存（HOLD）与落点幽灵优化** —— 按 `C` 或点击左上角 HOLD 框即可暂存/交换当前方块（每次下落限一次，橙色描边表示可暂存，切换后重置下落计时），并显示落点幽灵轮廓；`Ctrl`/`Cmd` 组合键不再误触游戏内快捷键。
+- **细节与工程化** —— 补齐全部新功能的中英提示与规则说明，精简超宽状态栏提示避免截断；新增 `window.__moyu` 测试钩子与可复现的无头 Edge 测试脚本（`tests/headless_tests.py`，运行 `npm test`），共 37 条断言。
+
 ## v1.9.0 — 2026-12-18
 
 ### English

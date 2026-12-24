@@ -1,12 +1,12 @@
 {
-  "version": "1.9.0",
-  "notes": "v1.9.0：新增第 15 款「数字密码」（A/B 推理 · 历史可滚动）与第 16 款「瓶瓶记忆」（看→盖→排→确认）；两款默认藏在 ⋯ 面板",
-  "pub_date": "2026-12-18T13:17:29+08:00",
+  "version": "1.10.0",
+  "notes": "v1.10.0：数字密码新增「地狱」难度（只报位置+数字都对的个数，20 次机会）；数独候选笔记（N）、扫雷双击/中键快速展开、俄罗斯方块暂存（C）与落点幽灵",
+  "pub_date": "2026-12-24T09:49:24+08:00",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.9.0_portable.exe",
-      "sha256": "93712d111ae54af4759336c8844099b852009b52104e0ecd8f33fb6a6530004c",
-      "size": 9283072
+      "url": "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.10.0_portable.exe",
+      "sha256": "b8202d81e8c5a9f337c879c88ebbb04011379da25cb13100f4a6369adb464e4a",
+      "size": 9287168
     }
   }
 }
