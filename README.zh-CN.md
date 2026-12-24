@@ -165,7 +165,7 @@ MemoBox 是一块 **308 × 460 的磨砂玻璃小卡片**，安安静静待在�
 # 前置：Node.js 18+、Rust stable、Tauri 2 CLI、WebView2
 npm install
 npx tauri build --no-bundle
-npm test    # 无头 Edge 断言测试（37 项，覆盖地狱规则、数独笔记、扫雷 chord、方块暂存）
+npm test    # 无头 Edge 断言测试（48 项，覆盖地狱规则、数独笔记、扫雷 chord、方块暂存、更新与提示体验）
 ```
 
 产物在 `src-tauri/target/release/memo-box.exe`。全部前端——16 款游戏、HUD、设置、中英双语——都在根目录的单个 `index.html` 里（同步一份到 `dist/index.html` 给 Tauri 用），Rust 壳在 `src-tauri/`。

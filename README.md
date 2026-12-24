@@ -165,7 +165,7 @@ On launch, MemoBox looks for `latest.json` — **Tencent COS first** (fast insid
 # prerequisites: Node.js 18+, Rust (stable), Tauri 2 CLI, WebView2
 npm install
 npx tauri build --no-bundle
-npm test    # Headless Edge assertion suite (37 checks: Hell rules, notes, chording, hold)
+npm test    # Headless Edge assertion suite (48 checks: Hell rules, notes, chording, hold, update UX)
 ```
 
 The output is `src-tauri/target/release/memo-box.exe`. The entire frontend — all 16 games, HUD, settings and i18n — lives in the single root file `index.html` (mirrored to `dist/index.html` for Tauri), and the Rust shell lives in `src-tauri/`.
