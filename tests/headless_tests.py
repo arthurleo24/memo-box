@@ -52,7 +52,7 @@ window.addEventListener('load', function(){
       M_API.setDiff('code', 'hell');
       M_API.start();
       var cfg = M_API.code.cfg();
-      assert('hell cfg: 0-9 repeat, 20 tries, base 600, aOnly', cfg.maxDigits===10 && cfg.rep===true && cfg.tries===20 && cfg.base===600 && cfg.aOnly===true && M_API.CODE.left===20 && M_API.CODE.aOnly===true, JSON.stringify(cfg));
+      assert('hell cfg: 0-9 repeat, 28 tries, base 600, aOnly', cfg.maxDigits===10 && cfg.rep===true && cfg.tries===28 && cfg.base===600 && cfg.aOnly===true && M_API.CODE.left===28 && M_API.CODE.aOnly===true, JSON.stringify(cfg));
 
       // Boss's 3 exact examples
       M_API.CODE.secret = [1,2,3,4];
@@ -85,8 +85,8 @@ window.addEventListener('load', function(){
       assert('switch back to zh keeps hell hint not A/B legend', M_API.msg().indexOf('位置+数字都对')>=0 && M_API.msg().indexOf('A/B')===-1, M_API.msg());
 
       // Rule card contains hell explanation
-      assert('rule.code (zh) documents hell rule & examples', M_API.t('rule.code').indexOf('地狱')>=0 && M_API.t('rule.code').indexOf('4433')>=0 && M_API.t('rule.code').indexOf('20 次')>=0);
-      assert('rule.code (en) documents hell rule', (function(){ M_API.lang('en'); var s=M_API.t('rule.code'); M_API.lang('zh'); return s.indexOf('Hell')>=0 && s.indexOf('4433')>=0 && s.indexOf('20 tries')>=0; })());
+      assert('rule.code (zh) documents hell rule & examples', M_API.t('rule.code').indexOf('地狱')>=0 && M_API.t('rule.code').indexOf('4433')>=0 && M_API.t('rule.code').indexOf('28 次')>=0 && M_API.t('rule.code').indexOf('20 次')===-1);
+      assert('rule.code (en) documents hell rule', (function(){ M_API.lang('en'); var s=M_API.t('rule.code'); M_API.lang('zh'); return s.indexOf('Hell')>=0 && s.indexOf('4433')>=0 && s.indexOf('28 tries')>=0 && s.indexOf('20 tries')===-1; })());
 
       // Hell win scoring: first-try win = base 600
       M_API.switchGame('code'); M_API.setDiff('code','hell'); M_API.start();
@@ -309,6 +309,86 @@ window.addEventListener('load', function(){
       canvasMouseDown((7+0.5)*cs, (7+0.5)*cs, 1); // middle-click at row 7 col 7 -> (r=7,c=7)
       var midOpenOk = M.grid[6][6].open===true && M.grid[6][7].open===true;
       assert('middle-click (button 1) on revealed number triggers chord', midOpenOk);
+
+      // ---- E. Feature discovery hints (NEW badge until used once) ----
+      M_API.lang('zh');
+      ['note','chord','hold'].forEach(function(f){ M_API.resetFeat(f); });
+
+      M_API.switchGame('sudoku'); M_API.setDiff('sudoku', 'normal');
+      var suHint0 = M_API.keysHintHTML();
+      assert('feature tip: sudoku NEW badge shown in ready state before notes used', suHint0.indexOf('new-pill')>=0 && suHint0.indexOf('N 笔记')>=0, suHint0);
+      M_API.su.noteToggle();
+      assert('feature tip: using notes once removes NEW badge and persists flag', M_API.keysHintHTML().indexOf('new-pill')===-1 && M_API.featUsed('note')===true);
+      M_API.switchGame('sudoku');
+      assert('feature tip: re-entering sudoku ready state keeps NEW badge hidden after use', M_API.keysHintHTML().indexOf('new-pill')===-1);
+      M_API.resetFeat('note');
+      assert('feature tip: clearing stored flag brings NEW badge back', M_API.keysHintHTML().indexOf('new-pill')>=0);
+
+      M_API.resetFeat('chord'); M_API.switchGame('mine');
+      var mineBadgeReady = M_API.keysHintHTML().indexOf('new-pill')>=0;
+      M_API.start();
+      var MG = M_API.M;
+      var cring = [[1,1],[1,3],[1,5],[3,5],[5,5],[5,3],[5,1],[3,1],[4,4]];
+      var cringMap = {}; cring.forEach(function(p){ cringMap[p[0]+','+p[1]] = true; });
+      for(var r=0;r<9;r++) for(var c=0;c<9;c++) MG.grid[r][c] = {mine:!!cringMap[r+','+c], open:false, flag:false, n:0};
+      for(var r=0;r<9;r++) for(var c=0;c<9;c++){
+        if(MG.grid[r][c].mine) continue;
+        var nb = M_API.mine.neighbors(r,c), cnt=0;
+        for(var k=0;k<nb.length;k++) if(MG.grid[nb[k][0]][nb[k][1]].mine) cnt++;
+        MG.grid[r][c].n = cnt;
+      }
+      MG.mines = 9; MG.started = true; MG.over = false; MG.flags = 1;
+      MG.grid[3][3].open = true; MG.grid[4][4].flag = true;
+      var rcFeat = M_API.mine.chord(3,3);
+      M_API.switchGame('mine');
+      assert('feature tip: mine NEW badge shown before use and removed after real chord', mineBadgeReady && rcFeat===true && M_API.featUsed('chord')===true && M_API.keysHintHTML().indexOf('new-pill')===-1);
+
+      M_API.resetFeat('hold'); M_API.switchGame('tetris');
+      var tetBadgeReady = M_API.keysHintHTML().indexOf('new-pill')>=0;
+      M_API.start();
+      var thFeat = M_API.tet.hold();
+      M_API.switchGame('tetris');
+      assert('feature tip: tetris NEW badge shown before use and removed after hold used', tetBadgeReady && thFeat===true && M_API.featUsed('hold')===true && M_API.keysHintHTML().indexOf('new-pill')===-1);
+
+      M_API.switchGame('snake');
+      assert('feature tip: other games (snake) never show NEW badge', M_API.keysHintHTML().indexOf('new-pill')===-1);
+
+      // ---- F. Update card notes layout & periodic-check snooze helpers ----
+      var csUp = window.getComputedStyle(document.getElementById('upNotes'));
+      assert('update notes CSS: left-aligned, vertically scrollable, relaxed max-height', csUp.textAlign==='left' && csUp.overflowY==='auto' && parseInt(csUp.maxHeight,10)>=100, csUp.textAlign+' '+csUp.overflowY+' '+csUp.maxHeight);
+
+      var U = window.__moyuUpd;
+      U.clearLater();
+      var baseT = 1000000000;
+      var rBefore = U.shouldRemind({version:'1.10.2'}, baseT);
+      U.markLater('1.10.2', baseT);
+      var rSnoozed = !U.shouldRemind({version:'1.10.2'}, baseT + 3600*1000);
+      var rExpired = U.shouldRemind({version:'1.10.2'}, baseT + 25*3600*1000);
+      var rNewVer = U.shouldRemind({version:'1.10.3'}, baseT + 3600*1000);
+      assert('update snooze: Later snoozes same version for 24h but not newer versions', rBefore && rSnoozed && rExpired && rNewVer);
+      assert('update snooze: canAutoShow suppresses popup mid-game / with other overlays, allows when paused or ready',
+        U.canAutoShow(true,false,false,false)===false &&
+        U.canAutoShow(true,true,false,false)===true &&
+        U.canAutoShow(false,false,false,false)===true &&
+        U.canAutoShow(true,true,true,false)===false &&
+        U.canAutoShow(false,false,false,true)===false);
+      U.clearLater();
+
+      // all 16 games x 2 languages hints must fit inside fixed .keys box without wrapping/clipping
+      var hintBad = [];
+      var allGames = ['snake','g2048','mine','brick','tetris','memory','shooter','gomoku','flappy','sudoku','sokoban','puzzle','word','hg','code','bottle'];
+      allGames.forEach(function(g){
+        ['zh','en'].forEach(function(lg){
+          M_API.lang(lg); M_API.switchGame(g);
+          var kh = document.getElementById('keysHint');
+          if(kh.scrollHeight > kh.clientHeight + 1 || kh.scrollWidth > kh.clientWidth) hintBad.push(g+'_'+lg+'(sh='+kh.scrollHeight+')');
+        });
+      });
+      M_API.lang('zh'); M_API.switchGame('snake');
+      assert('all 32 game/language hint lines fit without overflow', hintBad.length===0, hintBad.join(','));
+
+      // clean localStorage flags left by tests
+      ['note','chord','hold'].forEach(function(f){ M_API.resetFeat(f); });
 
       // reset clean state for user (don't leave test dirt in localStorage of test profile only - it's isolated anyway)
     }catch(err){

@@ -3,6 +3,22 @@
 All notable changes to MemoBox are documented here.  
 Each entry also corresponds to a GitHub Release with downloadable assets.
 
+## v1.10.1 — 2026-12-24
+
+### English
+- **Hell mode: 28 tries (base 600)** — Monte Carlo simulation (50,000 games of single-position coordinate probing) showed a 4-digit exact-match-only code averages 19.3 tries for a human solver (~58% win rate at 20 tries). Bumped tries to 28 (~95% win rate for practiced solvers) while keeping base score 600; rules card and hints updated.
+- **Feature discovery hints** — Ready-state hint lines for Sudoku notes, Minesweeper chording and Tetris hold now show a small orange NEW badge with the shortcut highlighted; the badge disappears automatically once you use that feature (persisted in `localStorage`).
+- **Periodic update checks** — MemoBox re-checks silently every 12 hours while left running (local check every minute) and defers the prompt until you are not mid-game or in another dialog. Clicking **Later** snoozes the same version for 24 hours.
+- **Update card notes layout** — Notes area now uses left-aligned text with a 108px scrollable region (`overflow-y: auto`) instead of a hard 80px clip, so multi-line `• ` bullet notes never get silently cut off.
+- **GitHub Actions release pipeline & auto notes** — New `.github/workflows/release.yml` triggered by `v*` tags: runs headless tests, builds the Windows portable exe, generates `latest.json` (notes extracted from CHANGELOG via `publish_update.py ... auto --max-lines`), creates/updates the GitHub Release and uploads to Tencent COS (`deploy_cos.py` with public SHA-256 verification). `publish_update.py` now defaults to the COS base URL and supports `auto` notes.
+
+### 中文
+- **地狱机会增至 28 次**：5 万局「逐位探测」蒙特卡洛模拟显示，只报正确个数时人类平均需 19.3 步解出（原 20 次通关率仅约 58%）。现调整为 **28 次机会、基础分仍为 600**（熟练方法通关率约 95%），规则卡与提示已同步。
+- **新功能引导提示**：数独笔记、扫雷双击展开、俄罗斯方块暂存准备态提示新增橙色「新」小胶囊与高亮快捷键；每用一次该新功能后提示自动恢复常规样式（记录保存在本地）。
+- **定时静默检查更新**：长时间挂着不关软件也会每 12 小时静默联网检查一次（每分钟检查本地条件）；正在对局或开着其他弹窗时不弹窗，等暂停/回到准备态再提示；点「稍后」后同一版本 24 小时内不再自动打扰。
+- **更新弹窗左对齐与滚动**：更新说明改为左对齐（配 `•` 列表圆点对齐整齐），高度上限放宽到 108px 且超出可滚动，不再静默截断长公告。
+- **云端自动发版与自动公告**：新增 `.github/workflows/release.yml`（推 `v*` tag 自动跑测试、构建、生成 `latest.json`、发 GitHub Release 并上传腾讯云 COS）；`publish_update.py` 支持 `auto` 自动从 CHANGELOG 提取公告并默认 COS 地址。
+
 ## v1.10.0 — 2026-12-24
 
 ### English

@@ -55,7 +55,7 @@ MemoBox is a **308 × 460 frosted-glass mini-game card** that sits quietly in th
 
 | Source | Link | Best for |
 |---|---|---|
-| **Tencent COS** (recommended) | **[MemoBox_1.10.0_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.10.0_portable.exe)** | Mainland China — fast direct download, and the primary update source |
+| **Tencent COS** (recommended) | **[MemoBox_1.10.1_portable.exe](https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo/MemoBox_1.10.1_portable.exe)** | Mainland China — fast direct download, and the primary update source |
 | **GitHub Releases** | [Latest release](https://github.com/arthurleo24/memo-box/releases/latest) | Mirror, release notes & version history |
 | **itch.io** | [arthurleo24.itch.io/memo-box](https://arthurleo24.itch.io/memo-box) | Game page — screenshots, details and downloads for indie-game players |
 
@@ -92,7 +92,7 @@ Every game is **untimed** — difficulty comes from counts, decoys, mechanics an
 | 12 | 🧩 **Sliding Puzzle** | Click a tile or use the arrow keys | 3×3 / 4×4 / 5×5 with 35 / 120 / 260 shuffles |
 | 13 | 🔤 **Word Builder** | Fill 4 slots from shuffled tiles — 4-character idioms / 4-letter English words | 2 / 4 / 6 decoy tiles |
 | 14 | 合 **Character Merge** | **中文:** merge tiles into the orange target characters of a classic poem or passage. **English (Word Hunt):** spell the orange words of a line from letter tiles | CN: 3 / 5 / 7 targets (Hard includes 3-part characters) · EN: 3 shortest / 5 / all words · hints 2 / 2 / 1 per level · **65 Chinese poems + 49 English lines**, endless |
-| 15 | 🔐 **Number Code** | Crack a 4-digit code from `A/B` clues — A = digit and spot right, B = digit right but wrong spot (`1A1B` etc.). Enter digits with the on-canvas keypad or the physical keyboard (0–9, Backspace, Enter); the guess history keeps a 5-row viewport over the full log and scrolls with the mouse wheel, ↑/↓, PageUp/PageDown, Home/End or touch drag | Easy: 0–5, no repeats, 6 tries (base 250) · Normal: 0–9, no repeats, 8 tries (350) · Hard: 0–9, repeats allowed, 9 tries (450) · **Hell: 0–9, repeats allowed, 20 tries (base 600) — reports ONLY the exact digit+position count, never B or which spots** (`1234` vs `1243` → 2 correct; `3344` vs `4433` → 0; `3344` vs `3435` → 1); score per level = base − 20 × (guesses − 1), min 50, endless levels |
+| 15 | 🔐 **Number Code** | Crack a 4-digit code from `A/B` clues — A = digit and spot right, B = digit right but wrong spot (`1A1B` etc.). Enter digits with the on-canvas keypad or the physical keyboard (0–9, Backspace, Enter); the guess history keeps a 5-row viewport over the full log and scrolls with the mouse wheel, ↑/↓, PageUp/PageDown, Home/End or touch drag | Easy: 0–5, no repeats, 6 tries (base 250) · Normal: 0–9, no repeats, 8 tries (350) · Hard: 0–9, repeats allowed, 9 tries (450) · **Hell: 0–9, repeats allowed, 28 tries (base 600) — reports ONLY the exact digit+position count, never B or which spots** (`1234` vs `1243` → 2 correct; `3344` vs `4433` → 0; `3344` vs `3435` → 1); score per level = base − 20 × (guesses − 1), min 50, endless levels |
 | 16 | 🍶 **Bottle Memory** | Bottom shelf shows N colored bottles briefly (thin progress bar), then a wooden cover drops. The shuffled top row is rearranged by tapping two bottles to swap (arc animation) and tapping Check; a wrong order costs one life and reveals the answer | Easy: 4 bottles / 5 lives / 2.0 s · Normal: 4→5 bottles from Lv5 / 3 lives / 1.5 s · Hard: 5→6 bottles from Lv4 / 2 lives / 1.1 s; peek time drops 0.1 s every 5 / 4 / 3 levels; score = bottles × 20 + swap bonus (+10 per swap saved under n−1) |
 
 ---
@@ -132,7 +132,7 @@ Other quiet details: fixed **308 × 460** window (canvas 264 × 264), no sound a
 
 On launch, MemoBox looks for `latest.json` — **Tencent COS first** (fast inside mainland China), **GitHub Releases as a fallback**:
 
-1. If a newer version exists, an update card shows the version and release notes;
+1. On launch — and periodically while running (a silent check every 12 hours) — if a newer version exists, an update card shows the version and line-by-line notes when you are not mid-game or in another dialog. Clicking **Later** snoozes that version for 24 hours;
 2. **Update now** downloads the new portable exe, verifies its **SHA-256**, swaps itself out after exit and restarts in place;
 3. No update, or no network? It skips silently — the app never nags and works fully offline;
 4. Settings, pinned games, difficulties and high scores survive the update.

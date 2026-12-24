@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to release, e.g. v1.10.1 (leave empty to use current ref)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag != '' && github.event.inputs.tag || github.ref }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run headless test suite
+        run: npm test
+
+      - name: Build Tauri release binary (no bundle)
+        env:
+          CI: 'true'
+        run: npx tauri build --no-bundle
+
+      - name: Generate portable exe, latest.json and release body
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER=$(python -c "import json; print(json.load(open('src-tauri/tauri.conf.json'))['version'])")
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          # 4 lines max so v1.10.0 clients (old 80px note box) also render every line without clipping.
+          # Once all clients are >= 1.10.1 (108px scrollable box), this can be raised to 6.
+          python publish_update.py "https://memobox-0224-1363372533.cos.ap-shanghai.myqcloud.com/memo" auto --max-lines 4
+
+      - name: Create or update GitHub Release and upload assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO="${{ github.repository }}"
+          TAG="v${VER}"
+          ASSET="MemoBox_${VER}_portable.exe"
+          TARGET=$(git rev-parse HEAD)
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" latest.json --repo "$REPO" --clobber
+            gh release edit "$TAG" --repo "$REPO" --title "MemoBox ${VER}" --notes-file release_body.md
+          else
+            gh release create "$TAG" "$ASSET" latest.json --repo "$REPO" --target "$TARGET" --title "MemoBox ${VER}" --notes-file release_body.md
+          fi
+          gh release view "$TAG" --repo "$REPO"
+
+      - name: Install Tencent COS Python SDK
+        run: python -m pip install cos-python-sdk-v5
+
+      - name: Write COS credentials from GitHub Secret
+        shell: bash
+        env:
+          COS_CONFIG_JSON: ${{ secrets.COS_CONFIG_JSON }}
+        run: |
+          set -euo pipefail
+          if [ -z "${COS_CONFIG_JSON:-}" ]; then echo "Missing GitHub Actions Secret: COS_CONFIG_JSON"; exit 1; fi
+          mkdir -p "$HOME/.memo_box"
+          printf '%s' "$COS_CONFIG_JSON" > "$HOME/.memo_box/cos.json"
+
+      - name: Upload to Tencent COS and verify public SHA-256
+        run: python deploy_cos.py
